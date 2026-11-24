@@ -1,0 +1,3310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PCC Provider 1:1 Dashboard &mdash; 2026 YTD</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{
+  --cbp:#ffffff;--cbs:#f8f9fa;--ctp:#1a202c;--cts:#4a5568;
+  --cbt:.5px solid #e2e8f0;--cbs2:#cbd5e0;
+  --rm:8px;--rl:12px;
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:#f7f8fa;color:var(--ctp);font-size:14px;line-height:1.5}
+.topbar{background:#0F6E56;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200}
+.topbar-t{font-size:15px;font-weight:600;color:#fff}
+.topbar-s{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px}
+.topbar-r{font-size:11px;color:rgba(255,255,255,.6)}
+.shell{max-width:1280px;margin:0 auto;padding:0 24px 3rem}
+.tabs{display:flex;border-bottom:.5px solid #e2e8f0;margin-bottom:1.25rem;overflow-x:auto;background:#fff;padding:0 24px;margin-left:-24px;margin-right:-24px;position:sticky;top:57px;z-index:100}
+.tab{padding:10px 20px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:none;color:var(--cts);border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s}
+.tab.on{color:#0F6E56;border-bottom-color:#0F6E56}
+.tab:hover:not(.on){color:var(--ctp)}
+.pane{display:none}.pane.on{display:block}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.25rem}
+.kc{background:var(--cbs);border-radius:var(--rm);padding:13px 14px;text-align:center}
+.kl{font-size:11px;color:var(--cts);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.kv{font-size:24px;font-weight:500;line-height:1;color:var(--ctp)}
+.kv.g{color:#0F6E56}.kv.a{color:#D4830A}.kv.r{color:#A32D2D}
+.ks{font-size:11px;color:var(--cts);margin-top:3px}
+.sh{font-size:11px;font-weight:500;color:var(--cts);text-transform:uppercase;letter-spacing:.06em;margin:1.5rem 0 .75rem;padding-bottom:5px;border-bottom:.5px solid #e2e8f0}
+.sh.wi{color:#D4830A;border-bottom-color:#FAC775}
+.cg1{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:1.25rem}
+.cg2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:1.25rem}
+@media(max-width:800px){.cg2{grid-template-columns:1fr}.rcg{grid-template-columns:1fr!important}}
+.cc{background:var(--cbp);border:.5px solid #e2e8f0;border-radius:var(--rl);padding:16px}
+.cc.wi{border-color:#FAC775}
+.ct{font-size:12px;font-weight:500;color:var(--cts);margin-bottom:12px}
+.cw{position:relative;width:100%}
+.leg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:11px;color:var(--cts)}
+.li{display:flex;align-items:center;gap:4px}
+.ls{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px;margin-bottom:1.25rem}
+.gh{grid-column:1/-1;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--cts);padding:6px 0 3px;border-bottom:.5px solid #e2e8f0;margin-bottom:2px}
+.gh.wi{color:#D4830A;border-bottom-color:#FAC775}
+.pb{background:var(--cbs);border:.5px solid #e2e8f0;border-radius:var(--rm);padding:11px 13px;cursor:pointer;text-align:left;transition:all .12s;display:block;width:100%}
+.pb:hover,.pb.on{background:#E1F5EE;border-color:#1D9E75}
+.pb.wis{border-color:#FAC775}.pb.wis:hover{background:#FAEEDA;border-color:#D4830A}
+.pn{font-size:13px;font-weight:500;color:var(--ctp)}
+.pr{font-size:11px;color:var(--cts);margin-top:1px}
+.ps{font-size:10px;color:var(--cts);font-style:italic;margin-top:1px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle}
+#rpt{display:none}#rpt.on{display:block}
+.rh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:1rem;padding-bottom:1rem;border-bottom:.5px solid #e2e8f0}
+.rn{font-size:19px;font-weight:500;color:var(--ctp)}
+.rm{font-size:12px;color:var(--cts);margin-top:3px;line-height:1.6}
+.rs{font-size:11px;font-weight:500;padding:4px 11px;border-radius:99px}
+.rkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:1.25rem}
+.rkc{border-radius:var(--rm);padding:12px 13px;text-align:center;border:.5px solid #e2e8f0;background:var(--cbs)}
+.rkl{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:var(--cts);margin-bottom:4px}
+.rkv{font-size:20px;font-weight:500;line-height:1;color:var(--ctp)}
+.rkv.g{color:#0F6E56}.rkv.a{color:#D4830A}.rkv.r{color:#A32D2D}
+.rks{font-size:10px;color:var(--cts);margin-top:3px}
+.mt{width:100%;border-collapse:collapse;font-size:12px}
+.mt th{text-align:center;padding:6px 8px;font-weight:500;font-size:11px;color:var(--cts);background:var(--cbs);border-bottom:.5px solid #e2e8f0}
+.mt th:first-child{text-align:left}
+.mt td{padding:7px 8px;border-bottom:.5px solid #e2e8f0;text-align:center}
+.mt td:first-child{text-align:left;font-weight:500;font-size:11px;color:var(--cts)}
+.tu{color:#0F6E56;font-weight:500}.td2{color:#A32D2D;font-weight:500}.ts{color:#D4830A}
+.rcg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.25rem}
+.rcc{background:var(--cbp);border:.5px solid #e2e8f0;border-radius:var(--rl);padding:14px}
+.qb{border:.5px solid #e2e8f0;border-radius:var(--rl);overflow:hidden;margin-bottom:1rem}
+.qr{display:grid;grid-template-columns:130px 1fr;border-bottom:.5px solid #e2e8f0}
+.qr:last-child{border-bottom:none}
+.qk{font-size:11px;font-weight:500;color:var(--cts);padding:9px 10px;background:var(--cbs)}
+.qv{font-size:12px;color:var(--ctp);padding:9px 12px;line-height:1.5}
+.back{background:none;border:.5px solid var(--cbs2);border-radius:var(--rm);padding:6px 13px;font-size:12px;cursor:pointer;color:var(--cts);display:inline-flex;align-items:center;gap:5px;margin-bottom:1rem}
+.back:hover{background:var(--cbs)}
+.ac{border-radius:var(--rl);padding:15px 17px;border:.5px solid;margin-bottom:10px}
+.ah{font-size:13px;font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.ait{font-size:12px;line-height:1.7;padding-left:14px;position:relative;margin-bottom:6px;color:var(--ctp)}
+.ait::before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%}
+.ait strong{font-weight:500}
+.tr2{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.tn{font-size:12px;min-width:200px;color:var(--ctp)}
+.tbw{flex:1;height:6px;background:var(--cbs);border-radius:3px;overflow:hidden}
+.tbar{height:6px;border-radius:3px;background:#1D9E75}
+.tc{font-size:12px;font-weight:500;color:#0F6E56;min-width:20px;text-align:right}
+.tcat{font-size:10px;padding:2px 7px;border-radius:99px;font-weight:500}
+.bsc{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.bsl{font-size:12px;color:var(--cts);min-width:80px}
+.bsb{flex:1;height:7px;background:var(--cbs);border-radius:4px;overflow:hidden}
+.bsf{height:7px;border-radius:4px}
+.bsv{font-size:12px;font-weight:500;min-width:32px;text-align:right}
+.win{background:#FAEEDA;border:.5px solid #FAC775;border-radius:var(--rm);padding:10px 14px;font-size:12px;color:#854F0B;margin-bottom:1rem;line-height:1.6}
+@media print{
+  .wb-bf,.wb-sc,.wb-dir-sc,.wb-bar-fill,.wb-open-text{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .wb-bt,.wb-bar-track{background:#e8e8e8!important}
+  .topbar,.tabs,.sel-bar,.peer-intro,.back{display:none!important}
+  body{background:#fff;font-size:12px}
+  .shell{padding:0;max-width:100%}
+  #pane-col,#pane-cmp,#pane-peer{display:none!important}
+  #pane-ind{display:block!important}
+  #sel{display:none!important}
+  #rpt{display:block!important}
+  .rcg{grid-template-columns:1fr 1fr}
+  .rcc,.qb,.rkc{break-inside:avoid}
+  .sh{margin-top:12px}
+  .print-rpt-btn{display:none!important}
+  .print-rpt-header{display:block!important;padding:6px 0 10px;border-bottom:2px solid #0F6E56;margin-bottom:14px;font-size:13px;color:#4A5568}
+}
+.print-rpt-header{display:none}
+
+.wb-section{background:var(--cbp);border:.5px solid var(--cbt);border-radius:var(--rl);padding:18px 20px;margin-bottom:1.25rem}
+.wb-intro{font-size:12px;color:var(--cts);margin-bottom:14px;line-height:1.6;padding:9px 13px;background:#F0FDF9;border-radius:var(--rm);border:.5px solid #9FE1CB}
+.wb-scores{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.wb-sc{text-align:center;padding:13px 8px;border-radius:var(--rm);border:.5px solid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wb-sl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.wb-sv{font-size:24px;font-weight:700;line-height:1}
+.wb-ss{font-size:10px;margin-top:3px;line-height:1.4}
+.wb-bgl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--cts);margin:10px 0 7px;padding-bottom:3px;border-bottom:.5px solid var(--cbt)}
+.wb-br{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.wb-bl{font-size:11px;color:var(--ctp);min-width:155px;line-height:1.3}
+.wb-bt{flex:1;height:6px;background:#F0F0F0;border-radius:3px;overflow:hidden}
+.wb-bf{height:6px;border-radius:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wb-bv{font-size:10px;color:var(--cts);min-width:56px;text-align:right}
+.wb-ql{font-size:11px;font-weight:700;color:var(--cts);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 4px}
+.wb-qt{font-size:13px;color:var(--ctp);line-height:1.7;font-style:italic;padding:9px 13px;background:var(--cbs);border-radius:var(--rm);border-left:3px solid #1D9E75}
+.wb-none{font-size:13px;color:var(--cts);font-style:italic;padding:12px}
+
+/* Print package */
+.pkg-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:240px;background:#0F6E56;border-radius:var(--rl);padding:40px 32px;margin-bottom:28px;text-align:center;color:#fff}
+.pkg-cover-label{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;opacity:.75;margin-bottom:12px}
+.pkg-cover-name{font-size:32px;font-weight:700;margin-bottom:8px}
+.pkg-cover-period{font-size:16px;opacity:.85;margin-bottom:20px}
+.pkg-cover-by{font-size:13px;opacity:.7}
+.pkg-divider{border:none;border-top:2px solid var(--bdr);margin:28px 0}
+.pkg-section-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--cts);margin-bottom:14px;padding:8px 0;border-bottom:.5px solid var(--bdr)}
+@media print{
+  /* When printing pkg, hide everything else */
+  body.printing-pkg .topbar,
+  body.printing-pkg .tabs,
+  body.printing-pkg #pane-col,
+  body.printing-pkg #pane-cmp,
+  body.printing-pkg #pane-peer,
+  body.printing-pkg #pane-ind{display:none!important}
+  body.printing-pkg #pane-pkg{display:block!important}
+  body.printing-pkg .pkg-select-bar{display:none!important}
+  /* Shell padding for print */
+  body.printing-pkg .shell{padding:0!important;max-width:100%!important}
+  /* Suppress browser header/footer */
+  @page{margin:12mm; size:auto}
+  .pkg-print-img{max-width:100%!important;height:auto!important}
+  body.printing-pkg canvas{display:none!important}
+  .pkg-cover{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;break-after:page}
+  .pkg-divider{break-after:page}
+  .rcc,.kc,.rkc{break-inside:avoid}
+  .rcg{grid-template-columns:1fr 1fr}
+  .wb-bf,.wb-sc{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+
+/* Print package TOC */
+.pkg-toc{display:flex;align-items:center;justify-content:center;min-height:90vh;padding:40px 32px;break-before:page;page-break-before:always}
+.pkg-toc-inner{max-width:560px;width:100%}
+.pkg-toc-tag{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:#0F6E56;margin-bottom:10px}
+.pkg-toc-title{font-size:28px;font-weight:700;color:#1A202C;margin-bottom:6px;line-height:1.2}
+.pkg-toc-sub{font-size:14px;color:#718096;margin-bottom:32px;padding-bottom:24px;border-bottom:2px solid #0F6E56}
+.pkg-toc-items{display:flex;flex-direction:column;gap:0}
+.pkg-toc-item{display:flex;align-items:flex-start;gap:18px;padding:16px 0;border-bottom:1px solid #E2E8F0}
+.pkg-toc-item:last-child{border-bottom:none}
+.pkg-toc-num{font-size:22px;font-weight:700;color:#0F6E56;min-width:36px;opacity:.35;line-height:1;margin-top:2px}
+.pkg-toc-item-title{font-size:14px;font-weight:600;color:#1A202C;margin-bottom:3px}
+.pkg-toc-item-sub{font-size:12px;color:#718096;line-height:1.6}
+.pkg-toc-footer{font-size:11px;color:#A0AEC0;margin-top:28px;padding-top:16px;border-top:1px solid #E2E8F0;line-height:1.6}
+@media print{
+  .pkg-toc{-webkit-print-color-adjust:exact;print-color-adjust:exact;min-height:100vh}
+  .pkg-toc-num{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* Thank you page */
+.pkg-ty{display:flex;align-items:center;justify-content:center;min-height:90vh;padding:60px 32px;break-before:page;page-break-before:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pkg-ty-inner{max-width:520px;width:100%;text-align:center}
+.pkg-ty-title{font-size:36px;font-weight:700;color:#0F6E56;margin-bottom:36px}
+.pkg-ty-body p{font-size:15px;color:#4A5568;line-height:1.9;margin-bottom:16px}
+.pkg-ty-sig{margin-top:48px;padding-top:24px;border-top:1px solid #E2E8F0}
+.pkg-ty-name{font-size:16px;font-weight:600;color:#1A202C;margin-bottom:4px}
+.pkg-ty-role{font-size:13px;color:#718096}
+
+/* Fall 1:1 notes and action items */
+.at{width:100%;border-collapse:collapse;font-size:12px;background:var(--cbp);border:.5px solid #e2e8f0;border-radius:var(--rl);overflow:hidden}
+.at th{text-align:left;padding:7px 10px;font-weight:500;font-size:11px;color:var(--cts);background:var(--cbs);border-bottom:.5px solid #e2e8f0}
+.at td{padding:8px 10px;border-bottom:.5px solid #e2e8f0;vertical-align:top;line-height:1.5}
+.at tr:last-child td{border-bottom:none}
+.at td.pv{font-weight:500;white-space:nowrap}
+.at .own{font-size:11px;color:var(--cts)}
+.st-pill{display:inline-block;font-size:10px;font-weight:500;padding:2px 8px;border-radius:99px;background:#FAEEDA;color:#854F0B;white-space:nowrap}
+.st-pill.none{background:#F4F4F4;color:#888780}
+.fn{border:.5px solid #e2e8f0;border-radius:var(--rl);overflow:hidden;margin-bottom:1rem}
+.fn-row{padding:10px 13px;border-bottom:.5px solid #e2e8f0;background:var(--cbp)}
+.fn-row:last-child{border-bottom:none}
+.fn-area{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#0F6E56;margin-bottom:3px}
+.fn-note{font-size:12px;color:var(--ctp);line-height:1.6}
+.fn-act{font-size:12px;color:#854F0B;margin-top:6px;padding:6px 10px;background:#FAEEDA;border-radius:var(--rm);line-height:1.5}
+.fn-act b{font-weight:600}
+.dq{font-size:11px;color:var(--cts);background:var(--cbs);border:.5px solid #e2e8f0;border-radius:var(--rm);padding:10px 14px;line-height:1.7;margin-top:1rem}
+.dq b{font-weight:600}
+@media print{.fn,.fn-row,.at tr{break-inside:avoid}}
+
+/* Action items page */
+.act-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:1rem;flex-wrap:wrap}
+.act-title{font-size:19px;font-weight:600;color:var(--ctp)}
+.act-sub{font-size:12px;color:var(--cts);margin-top:3px}
+.act-print{background:#0F6E56;color:#fff;border:none;border-radius:var(--rm);padding:8px 16px;font-size:12px;font-weight:500;cursor:pointer}
+.act-filters{display:flex;flex-direction:column;gap:10px;margin-bottom:1.25rem}
+.act-chips{display:flex;flex-wrap:wrap;gap:6px}
+.act-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:6px 12px;border-radius:99px;border:.5px solid var(--cbs2);background:var(--cbp);color:var(--ctp);cursor:pointer}
+.act-chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.act-chip span{font-size:11px;color:var(--cts);font-weight:500}
+.act-chip.on{background:var(--cb,#E1F5EE);border-color:var(--cc,#0F6E56);color:var(--cc,#0F6E56);font-weight:500}
+.act-selects{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:12px;color:var(--cts)}
+.act-selects select{font-size:12px;padding:6px 10px;border-radius:var(--rm);border:1px solid var(--cbs2);background:var(--cbp);margin-left:6px}
+.act-cb{display:flex;align-items:center;gap:6px}
+.act-cat{background:var(--cbp);border:.5px solid #e2e8f0;border-radius:var(--rl);margin-bottom:14px;overflow:hidden}
+.act-cat-h{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;font-size:13px;font-weight:600}
+.act-cat-n{font-size:11px;font-weight:500;color:var(--cts)}
+.act-cat .at{border:none;border-radius:0;table-layout:fixed}
+.act-rb{font-weight:500}
+.act-rb-sp{font-size:10px;color:var(--cts);font-weight:400;margin-top:2px}
+.act-topic{font-weight:500;font-size:12px}
+.act-need{display:inline-block;font-size:11px;font-weight:500;color:#A32D2D;background:#FADBD8;border-radius:99px;padding:2px 8px}
+.act-info{font-size:11px;color:var(--cts);font-style:italic}
+.st-pill.open{background:#E3EEF9;color:#185FA5}
+@media print{
+  body.printing-act .topbar,body.printing-act .tabs,body.printing-act .act-filters,body.printing-act .act-print,
+  body.printing-act #pane-col,body.printing-act #pane-cmp,body.printing-act #pane-peer,body.printing-act #pane-ind,body.printing-act #pane-pkg{display:none!important}
+  body.printing-act #pane-act{display:block!important}
+  body.printing-act .shell{padding:0!important;max-width:100%!important}
+  .act-cat{break-inside:auto}.act-t tr{break-inside:avoid}
+  .act-cat,.act-need,.st-pill,.act-chip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div>
+    <div class="topbar-t">PCC Provider 1:1 Dashboard &mdash; 2026 Year to Date</div>
+    <div class="topbar-s">Pagosa Springs Medical Center &nbsp;&middot;&nbsp; Confidential &nbsp;&middot;&nbsp; Prepared by Vicki</div>
+  </div>
+  <div class="topbar-r">Metrics Jan&ndash;Oct 2026 &nbsp;&middot;&nbsp; Access as of Nov 22, 2026</div>
+</div>
+<div class="shell">
+<div class="tabs">
+  <button class="tab on" onclick="sw('col')">Collective dashboard</button>
+  <button class="tab" onclick="sw('cmp')">Provider comparison</button>
+  <button class="tab" onclick="sw('peer')">Peer benchmark</button>
+  <button class="tab" onclick="sw('ind')">Individual reports</button>
+  <button class="tab" onclick="sw('act')">Action items</button>
+  <button class="tab" onclick="sw('pkg')" style="margin-left:auto;color:#0F6E56;font-weight:600">&#128438; Print package</button>
+</div>
+
+<!-- ===== PRINT PACKAGE ===== -->
+<div id="pane-pkg" class="pane">
+  <div class="pkg-select-bar" style="display:flex;align-items:center;gap:14px;margin-bottom:1.5rem;flex-wrap:wrap">
+    <label style="font-size:14px;font-weight:500;color:var(--ctp)">Select provider:</label>
+    <select id="pkg-select" onchange="buildPkg(this.value)" style="font-size:14px;padding:9px 16px;border-radius:var(--rm);border:1px solid var(--cbs2);background:var(--cbp);color:var(--ctp);min-width:220px;cursor:pointer">
+      <option value="">-- Choose a provider --</option>
+    </select>
+    <button onclick="triggerPkgPrint()" style="background:#0F6E56;color:#fff;border:none;border-radius:var(--rm);padding:9px 20px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px">&#128438; Print packet</button>
+  </div>
+  <div id="pkg-preview"></div>
+</div>
+
+<!-- ===== COLLECTIVE ===== -->
+<div id="pane-col" class="pane on">
+  <div class="kg" id="col-kpis"></div>
+
+  <div class="sh">Scheduled primary care &mdash; monthly visits Jan&ndash;Oct 2026</div>
+  <div class="cg1"><div class="cc">
+    <div class="ct">Monthly visits &mdash; scheduled PC providers (walk-in excluded)</div>
+    <div class="cw" style="height:290px"><canvas id="c1"></canvas></div>
+    <div class="leg" id="l1"></div>
+  </div></div>
+
+  <div class="sh wi">Walk-in providers &mdash; Brown &amp; Liverett</div>
+  <div class="win">Brown and Liverett operate as walk-in providers. Their metrics reflect a different care model and are shown separately from scheduled primary care benchmarks.</div>
+  <div class="cg2">
+    <div class="cc wi"><div class="ct">Walk-in monthly visits</div>
+      <div class="cw" style="height:220px"><canvas id="cwi1"></canvas></div>
+      <div class="leg" id="lwi1"></div>
+    </div>
+    <div class="cc wi"><div class="ct">Walk-in visits per day &mdash; monthly trend</div>
+      <div class="cw" style="height:220px"><canvas id="cwi2"></canvas></div>
+      <div class="leg" id="lwi2"></div>
+    </div>
+  </div>
+
+  <div class="sh">Visits per day &mdash; scheduled primary care</div>
+  <div class="cg2">
+    <div class="cc"><div class="ct">Avg visits / day &mdash; YTD vs Sep&ndash;Oct (scheduled PC)</div>
+      <div class="cw" style="height:250px"><canvas id="c2"></canvas></div>
+      <div class="leg" id="l2"></div>
+    </div>
+    <div class="cc"><div class="ct">VPD monthly trend &mdash; Jan to Oct 2026</div>
+      <div class="cw" style="height:250px"><canvas id="c3"></canvas></div>
+      <div class="leg" id="l3"></div>
+    </div>
+  </div>
+
+  <div class="sh">After-hours &amp; message center burden &mdash; all providers</div>
+  <div class="cg2">
+    <div class="cc"><div class="ct">After-hours EHR % &mdash; YTD avg, all providers ranked</div>
+      <div class="cw" style="height:380px"><canvas id="c4"></canvas></div>
+    </div>
+    <div class="cc"><div class="ct">Message center % &mdash; YTD avg, all providers ranked</div>
+      <div class="cw" style="height:380px"><canvas id="c5"></canvas></div>
+    </div>
+  </div>
+
+  <div class="sh">Panel size &amp; new provider ramp</div>
+  <div class="cg2">
+    <div class="cc"><div class="ct">Panel size &mdash; Jan vs Oct 2026 (established panels)</div>
+      <div class="cw" style="height:250px"><canvas id="c6"></canvas></div>
+      <div class="leg" id="l6"></div>
+    </div>
+    <div class="cc"><div class="ct">New provider ramp &mdash; panel growth by month</div>
+      <div class="cw" style="height:250px"><canvas id="c7"></canvas></div>
+      <div class="leg" id="l7"></div>
+    </div>
+  </div>
+
+  <div class="sh">Specialty &mdash; encounters &amp; surgical cases</div>
+  <div class="cg2">
+    <div class="cc"><div class="ct">Monthly encounters &mdash; specialty providers</div>
+      <div class="cw" style="height:240px"><canvas id="c8"></canvas></div>
+      <div class="leg" id="l8"></div>
+    </div>
+    <div class="cc"><div class="ct">Surgical cases YTD &mdash; 2025 vs 2026</div>
+      <div class="cw" style="height:240px"><canvas id="c9"></canvas></div>
+      <div class="leg" id="l9"></div>
+    </div>
+  </div>
+
+  <div class="sh">Access &mdash; days to next appointment (as of Nov 22, 2026)</div>
+  <div class="cg2">
+    <div class="cc"><div class="ct">Next available appointment &mdash; green &lt;30 &middot; amber 30&ndash;60 &middot; red &gt;60</div>
+      <div class="cw" style="height:300px"><canvas id="c11"></canvas></div>
+    </div>
+    <div class="cc"><div class="ct">Next new-patient appointment &mdash; green &lt;60 &middot; amber 60&ndash;90 &middot; red &gt;90</div>
+      <div class="cw" style="height:300px"><canvas id="c12"></canvas></div>
+    </div>
+  </div>
+  <div id="access-note" style="font-size:11px;color:var(--cts);margin:-6px 0 1.25rem"></div>
+
+  <div class="sh">No-shows &mdash; YTD total by provider</div>
+  <div class="cg1"><div class="cc">
+    <div class="ct">Total no-shows Jan&ndash;Oct 2026 (bar) and no-show rate as % of visits (label)</div>
+    <div class="cw" style="height:230px"><canvas id="c10"></canvas></div>
+  </div></div>
+
+  <div class="sh">Director analysis &mdash; 2026 YTD (draft for review)</div>
+  <div class="ac" style="background:#EAF3DE;border-color:#C0DD97">
+    <div class="ah" style="color:#1E8449">&#10003; Doing well</div>
+    <div class="ait"><strong>New providers are ramping fast.</strong> Hintzman's panel grew from 108 to 400 and his visits per day rose from 5.2 in February to 12.2 in October. Johnson grew from 152 to 512 and reached 12.4 visits per day in October. Barber has built a panel of 138 since moving to primary care, with 105 visits in October. Norwood reached 117 patients in his first two months.</div>
+    <div class="ait"><strong>Next-available access has improved sharply since May.</strong> In May, RSM was booked 74 days out and Mashburn 68. As of Nov 22, the longest next-available wait is Nobles at 37 days, and six providers have an opening within 3 days.</div>
+    <div class="ait"><strong>Surgical volume is up.</strong> Steed has 98 cases YTD vs 64 at this point in 2025 (+53%), and his Sep&ndash;Oct visits per day averaged 17.0. Gazenko has added 165 cases since starting in June, about 40 a month since July.</div>
+    <div class="ait"><strong>New provider documentation time is coming down.</strong> Hintzman went from 27.4 min per patient in February to 13.3 in Sep&ndash;Oct. Johnson went from 39.0 in January to 24.4.</div>
+    <div class="ait"><strong>Several providers keep after-hours work near zero.</strong> Holcomb 0%, Hintzman 0.1%, Steed 0.6%, Brown 0.8% YTD.</div>
+  </div>
+  <div class="ac" style="background:#FAEEDA;border-color:#FAC775">
+    <div class="ah" style="color:#D4830A">&#9888; Monitor closely</div>
+    <div class="ait"><strong>Johnson's EHR burden is rising as her panel grows.</strong> After-hours went from 0% in January to 16.3% in September, and message center peaked at 25.9% in August. Her fall 1:1 named Cerner navigation as the main pain point; Jo is scheduled to shadow.</div>
+    <div class="ait"><strong>Message center load is high for Zappone and Barber.</strong> Zappone averages 21.4% YTD and hit 28.2% in September. Barber averaged 24.1% in Sep&ndash;Oct with 17.6% after-hours.</div>
+    <div class="ait"><strong>No-shows are climbing on the growing panels.</strong> Hintzman (98) and Johnson (96) have the most no-shows YTD, with 20 and 19 in October alone. Johnson's rate is 8.1% of visits vs 3.5% for RSM.</div>
+    <div class="ait"><strong>Webb surgical volume is down.</strong> 62 cases YTD vs 85 at this point in 2025 (&minus;27%), even though his clinic visits per day rose to 16.0 in Sep&ndash;Oct.</div>
+    <div class="ait"><strong>Montano is starting with heavy EHR time.</strong> 20.2% after-hours and 23.6 min per patient in his first two months. Worth an early check-in.</div>
+  </div>
+  <div class="ac" style="background:#FADBD8;border-color:#F7C1C1">
+    <div class="ah" style="color:#A32D2D">&#10007; Genuine concern &mdash; action required</div>
+    <div class="ait"><strong>New-patient access is the bottleneck now.</strong> RSM's next new-patient slot is June 17, 2027 (207 days). Nobles is March 22, 2027 (120 days) and is booked for new patients through 2026. Renfrew, Johnson and Barber are all 79 to 86 days out.</div>
+    <div class="ait"><strong>Nobles carries the highest combined burden in the group.</strong> 17.3% after-hours YTD (peak 24.5% in August), message center up to 26.6% in Sep&ndash;Oct (31.1% in September), and 33.9 min per patient in Sep&ndash;Oct. Fall 1:1 action: 2027 schedule review (fewer new patients per week, MA-only slot) and AI tool rounding with Jo.</div>
+    <div class="ait"><strong>RSM's panel keeps shrinking while new patients wait 7 months.</strong> Down 92 patients YTD (1,424 to 1,332, &minus;6.5%). Zappone is also down 29 (824 to 795).</div>
+  </div>
+
+  <div class="sh">Fall 1:1 follow-up items</div>
+  <div id="act-teaser" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--cbp);border:.5px solid #e2e8f0;border-radius:var(--rl);padding:14px 16px;margin-bottom:1rem;font-size:13px"></div>
+
+  <div class="dq" id="data-notes"></div>
+</div>
+
+<!-- ===== COMPARISON ===== -->
+<div id="pane-cmp" class="pane">
+  <div class="kg" id="cmp-kpis" style="grid-template-columns:repeat(auto-fit,minmax(148px,1fr))"></div>
+  <div class="sh">VPD monthly trend &mdash; scheduled primary care only</div>
+  <div class="cg1"><div class="cc">
+    <div class="ct">Visits per day monthly trend Jan&ndash;Oct 2026 (walk-in excluded)</div>
+    <div class="cw" style="height:290px"><canvas id="d1"></canvas></div>
+    <div class="leg" id="ld1"></div>
+  </div></div>
+  <div class="cg2">
+    <div class="cc"><div class="ct">After-hours % trend &mdash; scheduled PC, Jan to Oct 2026</div>
+      <div class="cw" style="height:260px"><canvas id="d2"></canvas></div>
+      <div class="leg" id="ld2"></div>
+    </div>
+    <div class="cc"><div class="ct">Message center % trend &mdash; scheduled PC, Jan to Oct 2026</div>
+      <div class="cw" style="height:260px"><canvas id="d3"></canvas></div>
+      <div class="leg" id="ld3"></div>
+    </div>
+  </div>
+  <div class="sh">Burnout risk composite &mdash; scheduled primary care</div>
+  <div class="cg1"><div class="cc">
+    <div class="ct">Burnout risk score &mdash; weighted: after-hrs % (40%) + msg center % (25%) + EHR doc time (20%) + no-show rate (15%) &middot; scale 0&ndash;100 &middot; YTD</div>
+    <div id="burnout-bars" style="margin-top:8px;padding:4px 0"></div>
+    <div style="font-size:11px;color:var(--cts);margin-top:10px;padding-top:8px;border-top:.5px solid #e2e8f0">Walk-in providers excluded; their model makes metrics non-comparable with scheduled providers. Providers without EHR data yet are not scored.</div>
+  </div></div>
+  <div class="cg2">
+    <div class="cc"><div class="ct">After-hours % vs VPD &mdash; bubble size = YTD no-shows</div>
+      <div class="cw" style="height:260px"><canvas id="d4"></canvas></div>
+    </div>
+    <div class="cc"><div class="ct">EHR doc time per patient (min) &mdash; YTD avg</div>
+      <div class="cw" style="height:260px"><canvas id="d5"></canvas></div>
+    </div>
+  </div>
+  <div class="sh">Cross-cutting themes &mdash; spring 1:1 interviews</div>
+  <div id="themes" style="margin-bottom:1.5rem"></div>
+</div>
+
+<!-- ===== PEER BENCHMARK ===== -->
+<div id="pane-peer" class="pane">
+  <div style="background:#E1F5EE;border:.5px solid #9FE1CB;border-radius:12px;padding:14px 18px;margin-bottom:1.25rem;font-size:13px;color:#0F6E56;line-height:1.6">
+    <strong>How this works:</strong> Select your name from the dropdown. Your metrics will be highlighted and labeled with your name. All other providers appear as Provider A, B, C&hellip; in a neutral color, so you can see where you stand without seeing who is who.
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;flex-wrap:wrap">
+    <label style="font-size:13px;font-weight:500;color:var(--ctp)">I am:</label>
+    <select id="peer-select" onchange="buildPeer(this.value)" style="font-size:13px;padding:8px 14px;border-radius:8px;border:1px solid var(--cbs2);background:var(--cbp);color:var(--ctp);min-width:200px">
+      <option value="">-- Select your name --</option>
+    </select>
+    <span id="peer-note" style="font-size:12px;color:var(--cts)"></span>
+  </div>
+  <div id="peer-content" style="display:none">
+    <div class="kg" id="peer-kpis" style="margin-bottom:1.5rem"></div>
+    <div class="sh">Visits per day &mdash; you vs peers (Jan&ndash;Oct 2026)</div>
+    <div class="cg1"><div class="cc">
+      <div class="ct">Avg visits per day &mdash; monthly trend</div>
+      <div class="cw" style="height:280px"><canvas id="peer-c-vpd"></canvas></div>
+      <div class="leg" id="peer-l-vpd"></div>
+    </div></div>
+    <div class="cg2">
+      <div class="cc"><div class="ct">After-hours EHR % &mdash; YTD avg comparison</div>
+        <div class="cw" style="height:260px"><canvas id="peer-c-ahr"></canvas></div></div>
+      <div class="cc"><div class="ct">Message center % &mdash; YTD avg comparison</div>
+        <div class="cw" style="height:260px"><canvas id="peer-c-msg"></canvas></div></div>
+    </div>
+    <div class="cg2">
+      <div class="cc"><div class="ct">EHR doc time per patient (min) &mdash; YTD avg</div>
+        <div class="cw" style="height:260px"><canvas id="peer-c-ehr"></canvas></div></div>
+      <div class="cc"><div class="ct">No-shows &mdash; YTD total</div>
+        <div class="cw" style="height:260px"><canvas id="peer-c-ns"></canvas></div></div>
+    </div>
+    <div id="peer-panel-section">
+      <div class="sh">Panel size (Jan vs Oct) &mdash; providers with panels</div>
+      <div class="cg1"><div class="cc">
+        <div class="ct">Panel size change &mdash; first month of 2026 data vs Oct (you vs peers)</div>
+        <div class="cw" style="height:240px"><canvas id="peer-c-pan"></canvas></div>
+        <div class="leg" id="peer-l-pan"></div>
+      </div></div>
+    </div>
+    <div class="sh">Monthly visits trend &mdash; you vs peers</div>
+    <div class="cg1"><div class="cc">
+      <div class="ct">Monthly visits Jan&ndash;Oct 2026</div>
+      <div class="cw" style="height:260px"><canvas id="peer-c-vis"></canvas></div>
+      <div class="leg" id="peer-l-vis"></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ===== ACTION ITEMS ===== -->
+<div id="pane-act" class="pane">
+  <div class="act-head">
+    <div>
+      <div class="act-title">Provider action items</div>
+      <div class="act-sub">What providers raised in their fall 1:1s, grouped by category, with who raised it and who owns the follow-up.</div>
+    </div>
+    <button class="act-print" onclick="printActions()">&#128438; Print action items</button>
+  </div>
+  <div class="kg" id="act-kpis"></div>
+  <div class="act-filters">
+    <div class="act-chips" id="act-chips"></div>
+    <div class="act-selects">
+      <label>Raised by <select id="act-prov" onchange="renderActions()"><option value="">All providers</option></select></label>
+      <label>Owner <select id="act-own" onchange="renderActions()"><option value="">All owners</option></select></label>
+      <label class="act-cb"><input type="checkbox" id="act-info" onchange="renderActions()" checked> Include informational items</label>
+    </div>
+  </div>
+  <div id="act-list"></div>
+  <div class="dq">Source: "Notes and Actions 2026" sheet. Categories are assigned from the sheet's Area column. Items with no follow-up written in the sheet are marked <b>Action needed</b> so they can be assigned. Items marked "None" in the sheet show as informational.</div>
+</div>
+
+<!-- ===== INDIVIDUAL ===== -->
+<div id="pane-ind" class="pane">
+  <div id="sel">
+    <p style="font-size:13px;color:var(--cts);margin-bottom:1rem">Select a provider to view their full report.</p>
+    <div class="pg" id="pg"></div>
+  </div>
+  <div id="rpt"></div>
+</div>
+
+</div><!-- /shell -->
+
+<script>
+// ===================== DATA =====================
+// Source: Provider_1_to_1_Notes.xlsx, "Good Data" sheet (rows above "EXCLUDE THIS DATA") and "Notes and Actions 2026".
+var P={
+"Hintzman": {
+"r": "PA",
+"full_name": "Matthew Hintzman",
+"sp": "Primary Care",
+"dp": "PC",
+"st": "-",
+"sn": "Positive",
+"na": "11/24/2026",
+"nn": "12/30/2026",
+"vp": null,
+"vs": [
+0,
+79,
+120,
+157,
+193,
+143,
+202,
+177,
+159,
+205
+],
+"vpd": [
+null,
+5.2,
+7.5,
+8.7,
+11.4,
+11,
+10.63,
+11.06,
+11.35,
+12.17
+],
+"ah": [
+null,
+0,
+0,
+0,
+0,
+0,
+1.15,
+0,
+0,
+0
+],
+"mc": [
+null,
+9.4,
+10.9,
+13.0,
+12.6,
+14.1,
+12.3,
+14.6,
+11.4,
+11.4
+],
+"ep": [
+null,
+27.4,
+23.47,
+15.25,
+15.6,
+15.68,
+11.75,
+12.53,
+11.52,
+15.05
+],
+"pan": [
+108,
+126,
+141,
+157,
+227,
+302,
+322,
+329,
+349,
+400
+],
+"ns": [
+0,
+9,
+9,
+11,
+11,
+5,
+9,
+15,
+9,
+20
+],
+"nt": 98,
+"sg26": null,
+"sg25": null,
+"sgm": null,
+"spring": {
+"bn": "New provider - still ramping.",
+"sf": "Building relationships.",
+"fb": "N/A",
+"wb": "N/A",
+"si": "Strong panel growth trajectory.",
+"ai": "None noted"
+}
+},
+"Johnson": {
+"r": "PA",
+"full_name": "Corrinne Johnson",
+"sp": "Primary Care",
+"dp": "PC",
+"st": "-",
+"sn": "Positive",
+"na": "12/09/2026",
+"nn": "02/12/2027",
+"vp": null,
+"vs": [
+28,
+80,
+83,
+127,
+155,
+139,
+135,
+110,
+165,
+161
+],
+"vpd": [
+5.6,
+7.3,
+8.2,
+9.5,
+11.9,
+10.07,
+12.27,
+12.22,
+12.69,
+12.38
+],
+"ah": [
+0,
+0,
+2.34,
+5.59,
+8.5,
+6.67,
+4.57,
+7.81,
+16.32,
+3.62
+],
+"mc": [
+4.4,
+9.1,
+9.9,
+13.6,
+14.5,
+15.0,
+19.9,
+25.9,
+21.8,
+15.8
+],
+"ep": [
+39.02,
+31.97,
+32.12,
+34.88,
+27.57,
+31.7,
+26.55,
+21.67,
+21.45,
+27.35
+],
+"pan": [
+152,
+167,
+175,
+188,
+296,
+395,
+398,
+402,
+440,
+512
+],
+"ns": [
+2,
+5,
+6,
+6,
+14,
+13,
+14,
+2,
+15,
+19
+],
+"nt": 96,
+"sg26": null,
+"sg25": null,
+"sgm": null,
+"spring": {
+"bn": "Still learning workflows.",
+"sf": "Building team.",
+"fb": "N/A",
+"wb": "Ramping up.",
+"si": "Strong panel and visit growth.",
+"ai": "None noted"
+}
+},
+"Nobles": {
+"r": "FNP-C",
+"full_name": "Heather Nobles",
+"sp": "Primary Care",
+"dp": "PC",
+"st": "01/01/2023",
+"sn": "Mixed",
+"na": "12/29/2026",
+"nn": "03/22/2027",
+"vp": 13.77,
+"vs": [
+115,
+120,
+121,
+112,
+95,
+133,
+102,
+121,
+107,
+76
+],
+"vpd": [
+13.9,
+14.8,
+14.8,
+14,
+13.4,
+12,
+12.75,
+13.44,
+13.37,
+13
+],
+"ah": [
+14.51,
+18.89,
+17.36,
+21.76,
+21.08,
+12.04,
+10.49,
+24.47,
+13.77,
+18.21
+],
+"mc": [
+14.8,
+16.7,
+17.1,
+19.6,
+22.9,
+20.8,
+22.0,
+25.6,
+31.1,
+22.1
+],
+"ep": [
+34.43,
+27.38,
+36.92,
+31.18,
+30.2,
+35.25,
+25.88,
+24.1,
+35.02,
+32.78
+],
+"pan": [
+796,
+794,
+788,
+790,
+813,
+null,
+825,
+829,
+835,
+843
+],
+"ns": [
+8,
+6,
+5,
+7,
+6,
+14,
+10,
+12,
+9,
+12
+],
+"nt": 89,
+"sg26": null,
+"sg25": null,
+"sgm": null,
+"spring": {
+"bn": "Registration dependent on staffing.",
+"sf": "MA inconsistent.",
+"fb": "Yes, usually.",
+"wb": "Hourly pay makes after-hours feel bad.",
+"si": "Risk stratification. Top-of-license staff use.",
+"ai": "Considering AI"
+}
+},
+"RSM": {
+"r": "DO",
+"full_name": "Ryan Stopher-Mitchell",
+"sp": "Primary Care",
+"dp": "PC",
+"st": "-",
+"sn": "Positive",
+"na": "12/21/2026",
+"nn": "06/17/2027",
+"vp": 13.3,
+"vs": [
+210,
+194,
+212,
+232,
+135,
+172,
+160,
+198,
+218,
+170
+],
+"vpd": [
+13,
+12.1,
+13.3,
+12.9,
+12,
+12.28,
+12.3,
+13.2,
+12.1,
+13.2
+],
+"ah": [
+3.76,
+10.29,
+6.52,
+6.64,
+8.87,
+11.49,
+7.76,
+8.79,
+8.23,
+5.41
+],
+"mc": [
+15.3,
+16.2,
+13.6,
+13.3,
+17.1,
+14.9,
+15.7,
+16.0,
+17.6,
+13.8
+],
+"ep": [
+19.88,
+20.35,
+19.57,
+17.55,
+20.37,
+20.18,
+17.43,
+15.02,
+15.27,
+19.03
+],
+"pan": [
+1424,
+1418,
+1409,
+1392,
+1378,
+1366,
+1347,
+1348,
+1333,
+1332
+],
+"ns": [
+8,
+10,
+5,
+5,
+7,
+7,
+4,
+9,
+9,
+3
+],
+"nt": 67,
+"sg26": null,
+"sg25": null,
+"sgm": null,
+"spring": {
+"bn": "Registration/check-in slow.",
+"sf": "Kinsey amazing.",
+"fb": "You hear us.",
+"wb": "Fine.",
+"si": "No-show policy. DV screening for intakes.",
+"ai": "Not using. Interested."
+}
+},
+"Zappone": {
+"r": "FNP-C",
+"full_name": "Phil Zappone",
+"sp": "Primary Care",
+"dp": "PC",
+"st": "03/2023",
+"sn": "Concern",
+"na": "11/23/2026",
+"nn": "01/13/2027",
+"vp": 13.75,
+"vs": [
+112,
+115,
+117,
+111,
+134,
+100,
+115,
+106,
+87,
+105
+],
+"vpd": [
+14,
+14,
+13,
+12.3,
+14,
+12.5,
+11.5,
+11.77,
+12.43,
+13.25
+],
+"ah": [
+3.68,
+10.44,
+9.7,
+6.74,
+4.34,
+8.8,
+7.63,
+8.94,
+9.18,
+0
+],
+"mc": [
+18.8,
+19.8,
+16.7,
+18.9,
+22.1,
+23.3,
+22.3,
+26.4,
+28.2,
+17.0
+],
+"ep": [
+15.12,
+14.72,
+12.52,
+13.88,
+13.12,
+14.28,
+13.05,
+9.97,
+10.02,
+10.77
+],
+"pan": [
+824,
+814,
+805,
+791,
+803,
+803,
+793,
+793,
+786,
+795
+],
+"ns": [
+9,
+4,
+8,
+15,
+6,
+7,
+15,
+4,
+1,
+12
+],
+"nt": 81,
+"sg26": null,
+"sg25": null,
+"sgm": null,
+"spring": {
+"bn": "Need clear late policy.",
+"sf": "Team is awesome.",
+"fb": "In clinic yes. Outside no.",
+"wb": "Likes medicine.",
+"si": "Admin time. Monthly provider education.",
+"ai": "Cerner AI"
+}
+},
+"Barber": {
+"r": "NP",
+"full_name": "Emily Barber",
+"sp": "Primary Care",
+"dp": "PC",
+"st": "-",
+"sn": "New",
+"na": "11/24/2026",
+"nn": "02/09/2027",
+"vp": null,
+"vs": [
+4,
+11,
+10,
+5,
+20,
+32,
+58,
+46,
+45,
+105
+],
+"vpd": [
+null,
+null,
+null,
+null,
+null,
+6.2,
+6.44,
+7.66,
+7.5,
+11.88
+],
+"ah": [
+null,
+null,
+null,
+null,
+null,
+4.77,
+15.48,
+23.11,
+19.27,
+16.03
+],
+"mc": [
+null,
+null,
+null,
+null,
+null,
+19.7,
+20.6,
+24.9,
+29.0,
+19.1
+],
+"ep": [
+null,
+null,
+null,
+null,
+null,
+33.0,
+18.7,
+19.65,
+18.47,
+15.38
+],
+"pan": [
+22,
+22,
+22,
+22,
+46,
+80,
+96,
+95,
+104,
+138
+],
+"ns": [
+null,
+1,
+2,
+null,
+null,
+null,
+null,
+2,
+null,
+7
+],
+"nt": 12,
+"sg26": null,
+"sg25": null,
+"sgm": null,
+"spring": null
+},
+"Gray": {
+"r": "Physician",
+"full_name": "Dr. Gray",
+"sp": "Primary Care",
+"dp": "PC",
+"st": "-",
+"sn": "New",
+"na": "11/25/2026",
+"nn": "01/13/2027",
+"vp": null,
+"vs": [
+null,
+null,
+null,
+null,
+null,
+23,
+53,
+51,
+null,
+null
+],
+"vpd": [
+null,
+null,
+null,
+null,
+null,
+7.6,
+17.66,
+12.75,
+null,
+null
+],
+"ah": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"mc": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"ep": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"pan": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+20
+],
+"ns": [
+null,
+null,
+4,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"nt": 4,
+"sg26": null,
+"sg25": null,
+"sgm": null,
+"spring": null
+},
+"Norwood": {
+"r": "Physician",
+"full_name": "Dr. Norwood",
+"sp": "Primary Care",
+"dp": "PC",
+"st": "-",
+"sn": "New",
+"na": "12/23/2026",
+"nn": "01/06/2027",
+"vp": null,
+"vs": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"vpd": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"ah": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+8.06,
+1.24
+],
+"mc": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+5.4,
+9.6
+],
+"ep": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+35.95,
+31.15
+],
+"pan": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+41,
+117
+],
+"ns": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+5
+],
+"nt": 5,
+"sg26": null,
+"sg25": null,
+"sgm": null,
+"spring": null
+},
+"Renfrew": {
+"r": "Physician",
+"full_name": "Dr. Renfrew",
+"sp": "Primary Care",
+"dp": "PC",
+"st": "-",
+"sn": "New",
+"na": "12/16/2026",
+"nn": "02/16/2027",
+"vp": null,
+"vs": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"vpd": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"ah": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"mc": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"ep": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"pan": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"ns": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"nt": 0,
+"sg26": null,
+"sg25": null,
+"sgm": null,
+"spring": null
+},
+"Brown": {
+"r": "MD",
+"full_name": "Robert Brown",
+"sp": "Walk-In",
+"dp": "WI",
+"st": "-",
+"sn": "Neutral",
+"na": null,
+"nn": null,
+"vp": 11.3,
+"vs": [
+137,
+126,
+130,
+135,
+105,
+83,
+165,
+116,
+128,
+110
+],
+"vpd": [
+10.5,
+10.4,
+10.8,
+11.3,
+11.7,
+10.37,
+11,
+10.4,
+9.21,
+8.5
+],
+"ah": [
+0.47,
+0,
+0,
+0,
+0,
+3.89,
+0.58,
+1.08,
+1.54,
+0
+],
+"mc": [
+10.8,
+13.0,
+11.6,
+11.9,
+10.6,
+12.8,
+14.0,
+15.4,
+15.0,
+13.2
+],
+"ep": [
+11.58,
+11.07,
+11.25,
+9.72,
+8.7,
+10.02,
+8.1,
+7.22,
+7.93,
+10.0
+],
+"pan": [
+21,
+21,
+21,
+21,
+23,
+18,
+19,
+19,
+22,
+20
+],
+"ns": [
+6,
+4,
+2,
+8,
+2,
+2,
+2,
+4,
+4,
+4
+],
+"nt": 38,
+"sg26": null,
+"sg25": null,
+"sgm": null,
+"spring": {
+"bn": "Rooms not stocked. Forms should be pre-filled.",
+"sf": "Good.",
+"fb": "N/A",
+"wb": "Two days/week perfect.",
+"si": "ED follow-up no-shows recurring.",
+"ai": "None"
+}
+},
+"Liverett": {
+"r": "FNP-C",
+"full_name": "Rachel Liverett",
+"sp": "Walk-In",
+"dp": "WI",
+"st": "-",
+"sn": "Mixed",
+"na": null,
+"nn": null,
+"vp": 11.92,
+"vs": [
+71,
+70,
+131,
+119,
+100,
+143,
+120,
+58,
+123,
+117
+],
+"vpd": [
+11.8,
+14,
+14.6,
+13.2,
+14.1,
+11.91,
+13.33,
+11.13,
+13.37,
+13.4
+],
+"ah": [
+16.69,
+16.28,
+15.6,
+8.51,
+20.38,
+12.8,
+5.71,
+4.24,
+5.52,
+12.64
+],
+"mc": [
+6.2,
+5.2,
+6.5,
+6.3,
+7.1,
+5.1,
+10.0,
+9.1,
+13.3,
+9.9
+],
+"ep": [
+20.68,
+17.45,
+16.13,
+14.72,
+18.18,
+null,
+12.22,
+10.03,
+10.7,
+16.25
+],
+"pan": [
+3,
+2,
+2,
+3,
+4,
+4,
+4,
+4,
+6,
+6
+],
+"ns": [
+0,
+0,
+0,
+0,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"nt": 0,
+"sg26": null,
+"sg25": null,
+"sgm": null,
+"spring": {
+"bn": "Rooms not always stocked.",
+"sf": "Tori and Megan awesome. Remy disengaged.",
+"fb": "Yes.",
+"wb": "AI reducing chart time.",
+"si": "Retain providers. Straight cath for peds UA.",
+"ai": "AI tools"
+}
+},
+"Holcomb": {
+"r": "MD",
+"full_name": "Barry Holcomb",
+"sp": "Pulmonology",
+"dp": "SP",
+"st": "12/01/2024",
+"sn": "Positive",
+"na": "11/24/2026",
+"nn": "11/24/2026",
+"vp": null,
+"vs": [
+121,
+101,
+132,
+112,
+115,
+128,
+132,
+127,
+137,
+110
+],
+"vpd": [
+9.68,
+6.73,
+9.43,
+10.18,
+7.93,
+7.76,
+7.33,
+8.76,
+12.45,
+7.86
+],
+"ah": [
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"mc": [
+6.5,
+11.4,
+9.7,
+9.1,
+11.58,
+13.7,
+18.6,
+20.3,
+17.5,
+14.3
+],
+"ep": [
+9.7,
+12.22,
+11.03,
+11.45,
+11.1,
+11.53,
+8.1,
+6.97,
+5.93,
+9.13
+],
+"pan": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"ns": [
+8,
+3,
+4,
+6,
+3,
+4,
+1,
+9,
+9,
+6
+],
+"nt": 53,
+"sg26": 6,
+"sg25": 1,
+"sgm": [
+1,
+0,
+0,
+1,
+0,
+0,
+1,
+2,
+1,
+0
+],
+"spring": {
+"bn": "PFT scheduling lacking.",
+"sf": "Charlene fantastic.",
+"fb": "No complaints.",
+"wb": "N/A",
+"si": "RN refill protocol. Monthly data.",
+"ai": "None noted"
+}
+},
+"Steed": {
+"r": "MD",
+"full_name": "Jeremiah Steed",
+"sp": "Orthopedics",
+"dp": "SP",
+"st": "09/01/2024",
+"sn": "Positive",
+"na": null,
+"nn": null,
+"vp": null,
+"vs": [
+194,
+124,
+145,
+149,
+147,
+141,
+130,
+191,
+119,
+157
+],
+"vpd": [
+17.64,
+13.78,
+13.18,
+10.64,
+14.7,
+15.67,
+18.57,
+17.36,
+19.83,
+14.27
+],
+"ah": [
+1.03,
+2.09,
+0.15,
+0,
+1.31,
+0,
+0,
+0,
+1.31,
+0
+],
+"mc": [
+6.4,
+6.0,
+7.3,
+5.5,
+5.8,
+6.5,
+8.7,
+9.6,
+12.6,
+7.3
+],
+"ep": [
+9.08,
+9.02,
+9.55,
+9.92,
+11.87,
+9.25,
+6.5,
+5.0,
+5.83,
+7.1
+],
+"pan": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"ns": [
+14,
+8,
+3,
+4,
+7,
+4,
+6,
+7,
+9,
+2
+],
+"nt": 64,
+"sg26": 98,
+"sg25": 64,
+"sgm": [
+15,
+13,
+15,
+5,
+3,
+10,
+7,
+12,
+10,
+8
+],
+"spring": {
+"bn": "Some patients too ill for surgery here.",
+"sf": "Priscilla great.",
+"fb": "Yes.",
+"wb": "Very happy.",
+"si": "Surgery profitability data.",
+"ai": "None noted"
+}
+},
+"Webb": {
+"r": "MD",
+"full_name": "Bill Webb",
+"sp": "Orthopedics",
+"dp": "SP",
+"st": "2010",
+"sn": "Positive",
+"na": null,
+"nn": null,
+"vp": null,
+"vs": [
+90,
+104,
+129,
+103,
+105,
+104,
+154,
+128,
+116,
+133
+],
+"vpd": [
+18,
+12.24,
+13.58,
+9.36,
+11.67,
+16,
+14.67,
+17.07,
+15.47,
+16.62
+],
+"ah": [
+0.42,
+0.79,
+1.23,
+1.32,
+1.13,
+1.98,
+0.68,
+1.3,
+1.26,
+3.73
+],
+"mc": [
+8.5,
+10.9,
+7.1,
+6.1,
+5.8,
+9.5,
+5.4,
+7.8,
+8.7,
+8.9
+],
+"ep": [
+9.03,
+9.1,
+9.6,
+8.65,
+8.15,
+9.25,
+6.4,
+6.33,
+7.05,
+7.15
+],
+"pan": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"ns": [
+6,
+3,
+4,
+5,
+1,
+1,
+2,
+2,
+1,
+8
+],
+"nt": 33,
+"sg26": 62,
+"sg25": 85,
+"sgm": [
+6,
+3,
+9,
+7,
+5,
+7,
+7,
+6,
+6,
+6
+],
+"spring": {
+"bn": "Getting patients in afternoons.",
+"sf": "Laura and Priscilla fantastic.",
+"fb": "Yes.",
+"wb": "Loves job.",
+"si": "Nothing jumps out.",
+"ai": "None noted"
+}
+},
+"Gazenko": {
+"r": "General Surgeon",
+"full_name": "Dr. Gazenko",
+"sp": "General Surgery",
+"dp": "SP",
+"st": "-",
+"sn": "New",
+"na": null,
+"nn": null,
+"vp": null,
+"vs": [
+null,
+null,
+null,
+null,
+null,
+46,
+63,
+73,
+86,
+71
+],
+"vpd": [
+null,
+null,
+null,
+null,
+null,
+5.11,
+3.94,
+5.21,
+7.17,
+6.45
+],
+"ah": [
+null,
+null,
+null,
+null,
+null,
+4.61,
+0.15,
+8.24,
+0,
+0.9
+],
+"mc": [
+null,
+null,
+null,
+null,
+null,
+7.1,
+13.8,
+15.7,
+14.3,
+9.0
+],
+"ep": [
+null,
+null,
+null,
+null,
+null,
+13.43,
+8.12,
+5.22,
+4.52,
+6.82
+],
+"pan": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"ns": [
+null,
+null,
+null,
+null,
+null,
+4,
+2,
+1,
+2,
+null
+],
+"nt": 9,
+"sg26": 165,
+"sg25": 0,
+"sgm": [
+null,
+null,
+null,
+null,
+null,
+8,
+40,
+39,
+38,
+40
+],
+"spring": null
+},
+"Montano": {
+"r": "Neurologist",
+"full_name": "Dr. Montano",
+"sp": "Neurology",
+"dp": "SP",
+"st": "-",
+"sn": "New",
+"na": "11/23/2026",
+"nn": "12/15/2026",
+"vp": null,
+"vs": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+41,
+85
+],
+"vpd": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+4.72
+],
+"ah": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+16.7,
+23.76
+],
+"mc": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+7.9,
+8.3
+],
+"ep": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+14.23,
+32.98
+],
+"pan": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"ns": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"nt": 0,
+"sg26": null,
+"sg25": null,
+"sgm": null,
+"spring": null
+},
+"Barnes": {
+"r": "",
+"full_name": "Courtney Barnes",
+"sp": "Behavioral Health",
+"dp": "BH",
+"st": "04/01/2026",
+"sn": "New",
+"na": null,
+"nn": null,
+"vp": null,
+"vs": [
+null,
+null,
+null,
+null,
+null,
+29,
+28,
+30,
+42,
+31
+],
+"vpd": [
+null,
+null,
+null,
+null,
+null,
+2.07,
+2.15,
+2.31,
+3.5,
+2.58
+],
+"ah": [
+null,
+null,
+null,
+null,
+0,
+0,
+0,
+0,
+0,
+0
+],
+"mc": [
+null,
+null,
+null,
+null,
+5.5,
+1.6,
+7.0,
+5.4,
+5.2,
+3.5
+],
+"ep": [
+null,
+null,
+null,
+null,
+56.43,
+30.48,
+27.47,
+36.0,
+21.0,
+33.68
+],
+"pan": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"ns": [
+0,
+null,
+null,
+null,
+null,
+2,
+2,
+5,
+6,
+1
+],
+"nt": 16,
+"sg26": null,
+"sg25": null,
+"sgm": null,
+"spring": null
+},
+"Abbas": {
+"r": "LCSW",
+"full_name": "Jake Abbas",
+"sp": "Behavioral Health",
+"dp": "BH",
+"st": "08/04/2025",
+"sn": "Positive",
+"na": null,
+"nn": null,
+"vp": null,
+"vs": [
+62,
+60,
+70,
+63,
+61,
+60,
+59,
+39,
+68,
+54
+],
+"vpd": [
+3.65,
+3,
+3.33,
+5.25,
+3.7,
+2.93,
+2.68,
+3,
+3.24,
+2.51
+],
+"ah": [
+0,
+0.81,
+0,
+0,
+0,
+0,
+1.99,
+0,
+0,
+0
+],
+"mc": [
+7.3,
+12.5,
+15.2,
+10.1,
+2.3,
+9.6,
+10.0,
+10.5,
+5.6,
+7.2
+],
+"ep": [
+9.0,
+7.43,
+7.32,
+7.72,
+8.1,
+6.95,
+6.22,
+5.87,
+4.45,
+7.48
+],
+"pan": [
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"ns": [
+11,
+4,
+8,
+2,
+6,
+8,
+3,
+5,
+4,
+5
+],
+"nt": 56,
+"sg26": null,
+"sg25": null,
+"sgm": null,
+"spring": {
+"bn": "Office space limited. Crisis patients when full.",
+"sf": "Everyone great.",
+"fb": "Definitely yes.",
+"wb": "Emotionally heavy.",
+"si": "Family atmosphere. Mentorship interest.",
+"ai": "None noted"
+}
+}
+};
+var NOTES=[
+{
+"p": "Hintzman",
+"area": "Practice population",
+"note": "would like to see more procedures (I&D, biospy, toenails, Well woman, joint injection) as well as opportunity to diagnose conditions rather than just treating pre-existing.  It is partially created by an older population",
+"action": null,
+"owner": null,
+"status": null,
+"deadline": null
+},
+{
+"p": "Hintzman",
+"area": "Coding",
+"note": "TCM codes for 7 - 14 day hospital follow up.  We can code for this and see significant revenue.  Currently documenting time to justify a 914 or 915",
+"action": "Build codes/design workflow for charging",
+"owner": null,
+"status": null,
+"deadline": null
+},
+{
+"p": "Hintzman",
+"area": "Coding",
+"note": "\"extra 15 minute code\" - used this previously as a way to charge for time over 50 minutes spent with patients",
+"action": "Build codes/design workflow for charging",
+"owner": null,
+"status": null,
+"deadline": null
+},
+{
+"p": "Hintzman",
+"area": "General Feedback",
+"note": "Discussed burnout score which is moderate.  States the population is so different here, less trusting of the medical community, some anti-vaxxers, etc.  Feels a little like a new grad and frequently asking peers for opinion/help.   Misses the younger population and misses diagnosing new illnesses vs treating pre-existing chronic disease.  Also still learning Cerner - described some differences between Cerner and Epic that must be frustrating to him (ie single click ordering/care gap panel displayed beside note).  Using AI as a note taker only - not to document note.  Excited about learning we have RNCM - has previous experience, and cares about CCM and willing to help any way he can.  Also discussed the billing codes (see above) that would be beneficial to the practice.  Also enjoys well woman care and states he hasn't done a single pap since coming here.  States was previously using self swab pap in Arizona. ",
+"action": null,
+"owner": null,
+"status": null,
+"deadline": null
+},
+{
+"p": "Nobles",
+"area": "AI",
+"note": "Using Freed but it doesn't import to Cerner.  There is a new tool coming that will allow an EHR push and she will reach out to IT.  She finds the Oracle tool clunky, although she is self taught and didn't spend much time with it.",
+"action": "Have Jo round with Heather to review Oracle AI tool",
+"owner": null,
+"status": null,
+"deadline": null
+},
+{
+"p": "Nobles",
+"area": "Charting efficiency",
+"note": "Still has long chart times, she mentioned again that she should meet with faster/more efficient providers to gain insight and tools.  She will most likely reach out to Kaela Mashburn",
+"action": null,
+"owner": null,
+"status": null,
+"deadline": null
+},
+{
+"p": "Nobles",
+"area": "Book out times/schedule",
+"note": "Completely booked for new patients for 2026,and panel size is nearly 800.  Doesn't have enough existing appointment slots for timely follow up",
+"action": "Review for 2027 schedule build.  Consider decreasing new patient load from 4 a week to 2.  Consider adding additional MA only slot",
+"owner": "Vicki Goeckner",
+"status": null,
+"deadline": null
+},
+{
+"p": "Nobles",
+"area": "Red Team Meeting",
+"note": "Need to formalize critical message coverage by opposite provider on non-scheduled days (Johnson)",
+"action": null,
+"owner": null,
+"status": null,
+"deadline": null
+},
+{
+"p": "Liverett",
+"area": "MA",
+"note": "needs consistent staff",
+"action": "Budget for FTE in 2027",
+"owner": null,
+"status": null,
+"deadline": null
+},
+{
+"p": "Liverett",
+"area": "Rooms",
+"note": "needs consistent rooms/MA's need to be aware of rooms/stocking list",
+"action": null,
+"owner": null,
+"status": null,
+"deadline": null
+},
+{
+"p": "Holcomb",
+"area": "PFT Backlog",
+"note": "Updated Holcomb on RT adding a couple of days to help catch up the backlog",
+"action": null,
+"owner": null,
+"status": null,
+"deadline": null
+},
+{
+"p": "Holcomb",
+"area": "Urgent Referral Criteria",
+"note": "Has encountered a couple of \"stat\" or \"Urgent\" referral request from RL that are not appropriate.  Holcomb is not a walk in or same day provider, and requires work ups for patients.  He encourages and welcomes clinical case review and askes that any provider who has a patient they are concerned about and may need urgent referral that they just go and speak to him in person and he will help develop a treatmen plan.",
+"action": "Inform RL specifically and PCP's in general at next meeting",
+"owner": "Vicki Goeckner",
+"status": null,
+"deadline": null
+},
+{
+"p": "Holcomb",
+"area": "Schedule Balance",
+"note": "Requests better grouping/clustering of patient appointments with top down scheduling",
+"action": "Speak with Ariana regarding primary schedulers/speak with Ariana and Brandy regarding rolling/perpetual 2 schedule audits and moving patients if necessary",
+"owner": "Vicki Goeckner and Jo Blaise",
+"status": null,
+"deadline": null
+},
+{
+"p": "Johnson",
+"area": "Cerner Efficiency",
+"note": "Feels overburden with tasks, navigation in Cerner leading to feeling of inefficiency.  Very hard to get quick summary of patients history, recent communications, medications.  She feels like there must be  better way for her to function within Cerner to aid efficiency.  She was trained briefly by Jen Cole at on-boarding.  Not using Dragon/uses AI sparingly but feels largely unhelpful",
+"action": "Jo to shadow Corrinne to observe current workflows, assess and offer any alternatives to increase efficiency",
+"owner": "Jo Blaise",
+"status": null,
+"deadline": null
+},
+{
+"p": "Johnson",
+"area": "Order requests",
+"note": "Received 3 separate messages to enter orders for screening mammograms just yesterday.  ",
+"action": "Educate all staff that no order is needed for screening.  Includes RN/MA, schedulers, registration, radiology scheduling",
+"owner": "Jo Blaise",
+"status": null,
+"deadline": null
+},
+{
+"p": "Johnson",
+"area": "RN Refill Protocol",
+"note": "Many limitations that increase administrative burden to providers.  Requests review and broadening of scope, to include more drug classes especially anticoagulants",
+"action": "Review best practices and scope alignment to revise RN refill policy",
+"owner": "Vicki Goeckner and Jo Blaise",
+"status": null,
+"deadline": null
+}
+];
+
+var SURVEY = {
+  _grp: {ee:10.4, dp:4.1, pa:16.6, ee_max:25, dp_max:15, pa_max:20},
+  Abbas: {name:'Jake Abbas', ee:13, dp:4, pa:19, ee_level:'Low', dp_level:'Low', pa_level:'Low burnout',
+    q_resp:[3,3,3,2,2,1,2,1,5,4,5,5], likes:'Working with older patients', challenge:'Being in a small community'},
+  Barber: {name:'Emily Barber', ee:10, dp:3, pa:15, ee_level:'Low', dp_level:'Low', pa_level:'Moderate',
+    q_resp:[2,2,3,2,1,1,1,1,4,3,4,4], likes:'I love our patients and our team.',
+    challenge:'My current position has been a great reset for me, I was struggling with burnout in the year before I came to PSMC. I\'m grateful for this job that has let me regain my center as a medical provider. The greatest challenge about working in general is time away from my young children, but it\'s a seesaw as I also am a better parent when I have time away from them. Childcare logistics has been the biggest challenge this summer. I am getting ready to switch from the specialty NP role to primary care in the next few weeks. I am sure there will be new challenges ahead but feel optimistic about the future.'},
+  Barnes: {name:'Courtney Barnes', ee:10, dp:3, pa:18, ee_level:'Low', dp_level:'Low', pa_level:'Low burnout',
+    q_resp:[2,2,2,2,2,1,1,1,5,4,4,5], likes:'The patients that I am able to see and work with!', challenge:'No challenges at the moment.'},
+  Steed: {name:'Jeremiah Steed', ee:7, dp:3, pa:15, ee_level:'Low', dp_level:'Low', pa_level:'Moderate',
+    q_resp:[1,1,2,2,1,1,1,1,4,4,4,3], likes:'I like the environment.', challenge:'Getting busier.'},
+  Zappone: {name:'Phil Zappone', ee:10, dp:6, pa:16, ee_level:'Low', dp_level:'Low', pa_level:'Moderate',
+    q_resp:[2,2,2,2,2,2,2,2,4,4,4,4], likes:'Impacting patients. Being part of our team.', challenge:'Health insurance.'},
+  Hintzman: {name:'Matthew Hintzman', ee:15, dp:7, pa:15, ee_level:'Low', dp_level:'Moderate', pa_level:'Moderate',
+    q_resp:[3,4,3,3,2,2,3,2,3,4,4,4], likes:'Good crew. Cooperative and collaborative work environment.', challenge:'Insurance companies denying medications making decisions for us.'},
+  Holcomb: {name:'Barry Holcomb', ee:8, dp:3, pa:18, ee_level:'Low', dp_level:'Low', pa_level:'Low burnout',
+    q_resp:[2,2,1,2,1,1,1,1,4,4,5,5], likes:'Team cohesiveness. Great morale. Patient satisfaction.', challenge:'Limited resources'}
+};
+var Q_LABELS=['Emotionally drained','Used up at day end','Morning fatigue','Patient work is strain','Feel burned out','More callous','Job hardening me','Patients as objects','Positively influencing','Very energetic','Effective with patients','Meaningful contribution'];
+
+var THEMES=[
+  {n:'Registration / check-in delays',c:8,cat:'Operations',cc:'#185FA5'},
+  {n:'After-hours charting burden',c:6,cat:'Wellbeing',cc:'#1E8449'},
+  {n:'Access / appointment wait times',c:5,cat:'Access',cc:'#A32D2D'},
+  {n:'Leadership / c-suite disconnect',c:5,cat:'Culture',cc:'#A32D2D'},
+  {n:'AI tool adoption',c:5,cat:'Innovation',cc:'#534AB7'},
+  {n:'Staffing inconsistency',c:4,cat:'Staffing',cc:'#BA7517'},
+  {n:'Provider recognition / morale',c:4,cat:'Culture',cc:'#A32D2D'},
+  {n:'Panel / risk stratification',c:3,cat:'Strategy',cc:'#0F6E56'},
+  {n:'New provider integration',c:3,cat:'Staffing',cc:'#BA7517'}
+];
+
+// ===================== CONFIG =====================
+var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'];
+var RECENT=2;                         // months in the "recent" window (Sep-Oct)
+var RECENT_LBL='Sep–Oct';
+var ASOF=new Date(2026,10,22);        // access dates measured from Nov 22, 2026
+var ASOF_LBL='Nov 22, 2026';
+
+var GROUPS=[
+  {label:'Primary Care - Scheduled',cls:'',keys:['RSM','Nobles','Zappone','Hintzman','Johnson','Barber','Norwood','Gray','Renfrew']},
+  {label:'Walk-In Providers',cls:'wi',keys:['Brown','Liverett']},
+  {label:'Specialty',cls:'',keys:['Holcomb','Steed','Webb','Gazenko','Montano']},
+  {label:'Behavioral Health',cls:'',keys:['Abbas','Barnes']}
+];
+var pcK=GROUPS[0].keys, wiK=GROUPS[1].keys, spK=GROUPS[2].keys;
+var NEW_PROVIDERS=['Hintzman','Johnson','Barber','Norwood','Gray'];
+
+var PC={RSM:'#3B6D11',Nobles:'#D85A30',Zappone:'#A32D2D',Hintzman:'#1D9E75',Johnson:'#BA7517',
+        Barber:'#534AB7',Norwood:'#185FA5',Gray:'#D4830A',Renfrew:'#888780'};
+var WI={Brown:'#378ADD',Liverett:'#7F77DD'};
+var SP={Holcomb:'#0F6E56',Steed:'#639922',Webb:'#5DCAA5',Gazenko:'#C0582A',Montano:'#7F77DD'};
+var AC=Object.assign({},PC,WI,SP,{Abbas:'#EF9F27',Barnes:'#B5A33A'});
+var SC={Positive:'#1E8449',Mixed:'#D4830A',Neutral:'#888780',Concern:'#A32D2D',New:'#185FA5'};
+var SB={Positive:'#D5F5E3',Mixed:'#FDEBD0',Neutral:'#F4F4F4',Concern:'#FADBD8',New:'#E3EEF9'};
+var SN_LBL={Positive:'Positive',Mixed:'Mixed',Neutral:'Neutral',Concern:'Concern',New:'New in 2026'};
+
+// ===================== HELPERS =====================
+function nums(a){return (a||[]).filter(function(x){return x!=null&&!isNaN(x);});}
+function av(a){var v=nums(a);return v.length?v.reduce(function(s,b){return s+b;},0)/v.length:null;}
+function avp(a){return av(nums(a).filter(function(x){return x>0;}));}
+function sum(a){return nums(a).reduce(function(s,b){return s+b;},0);}
+function firstV(a){var v=nums(a);return v.length?v[0]:null;}
+function lastV(a){var v=nums(a);return v.length?v[v.length-1]:null;}
+function firstIdx(a){for(var i=0;i<a.length;i++){if(a[i]!=null)return i;}return -1;}
+function recent(a){return a.slice(a.length-RECENT);}
+function fx(v,d,suf){return v==null?'--':v.toFixed(d==null?1:d)+(suf||'');}
+function vpdArr(p){return p.vpd.map(function(v){return v>0?v:null;});}
+function ehrArr(p){return p.ep.map(function(v){return v!=null&&v<50?v:null;});}
+function ahrScoreArr(p){return p.ah.map(function(v){return v!=null&&v<=40?v:null;});}
+function totVisits(p){return sum(p.vs);}
+function nsRate(p){var t=totVisits(p);return t>0?p.nt/t*100:null;}
+function daysOut(s){
+  if(!s) return null;
+  var p=s.split('/'); if(p.length!==3) return null;
+  var d=new Date(parseInt(p[2]),parseInt(p[0])-1,parseInt(p[1]));
+  return Math.round((d-ASOF)/86400000);
+}
+function fmtDate(s){
+  if(!s) return '--';
+  var p=s.split('/'); var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return m[parseInt(p[0])-1]+' '+parseInt(p[1])+', '+p[2];
+}
+function hasData(k){var p=P[k];return nums(p.vs).length||nums(p.ah).length||nums(p.mc).length;}
+function leg(id,items){
+  var el=document.getElementById(id); if(!el) return;
+  el.innerHTML=items.map(function(x){return '<span class="li"><span class="ls" style="background:'+x.c+'"></span>'+x.l+'</span>';}).join('');
+}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function cred(p){return p.r?p.r:'';}
+
+// Burnout composite (0-100): after-hrs 40, msg ctr 25, EHR min 20, no-show rate 15. Returns null without EHR data.
+function burnout(k){
+  var p=P[k];
+  var ahr=av(ahrScoreArr(p)), msg=av(p.mc), ehr=av(ehrArr(p)), nsr=nsRate(p);
+  if(ahr==null&&msg==null&&ehr==null) return null;
+  return Math.min(100,Math.round(
+    Math.min(40,((ahr||0)/25)*40)+Math.min(25,((msg||0)/25)*25)+
+    Math.min(20,((ehr||0)/30)*20)+Math.min(15,((nsr||0)/10)*15)));
+}
+function bColor(s){return s>=65?'#A32D2D':s>=40?'#D4830A':'#1E8449';}
+function bLevel(s){return s>=65?'High':s>=40?'Moderate':'Low';}
+
+function sw(name){
+  var tabs=['col','cmp','peer','ind','act','pkg'];
+  document.querySelectorAll('.tab').forEach(function(t,i){t.classList.toggle('on',tabs[i]===name);});
+  tabs.forEach(function(k){document.getElementById('pane-'+k).classList.toggle('on',k===name);});
+  document.body.classList.toggle('printing-pkg', name==='pkg');
+}
+
+var baseOpts=function(extra){
+  var o={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10},autoSkip:false}},y:{ticks:{font:{size:10}}}}};
+  return Object.assign(o,extra||{});
+};
+
+// ===================== DROPDOWNS =====================
+(function(){
+  var pkgSel=document.getElementById('pkg-select'), peerSel=document.getElementById('peer-select');
+  GROUPS.forEach(function(g){
+    var og=document.createElement('optgroup'); og.label=g.label;
+    g.keys.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;og.appendChild(o);});
+    pkgSel.appendChild(og);
+    if(g.keys===pcK||g.keys===spK){
+      var og2=og.cloneNode(true); peerSel.appendChild(og2);
+    }
+  });
+})();
+
+// ===================== INDIVIDUAL REPORT BUILDING BLOCKS =====================
+function kpiStrip(key){
+  var p=P[key];
+  var nd=daysOut(p.na), npd=daysOut(p.nn);
+  var vY=avp(p.vpd), vR=avp(recent(p.vpd)), aY=av(p.ah), b=burnout(key);
+  var h='<div class="rkpi">';
+  h+='<div class="rkc"><div class="rkl">Next available appt</div><div class="rkv '+(nd==null?'':nd>60?'r':nd>30?'a':'g')+'">'+(nd!=null?nd+' days':'--')+'</div><div class="rks">'+(p.na?fmtDate(p.na):'Not captured')+'</div></div>';
+  h+='<div class="rkc"><div class="rkl">Next new patient</div><div class="rkv '+(npd==null?'':npd>90?'r':npd>60?'a':'g')+'">'+(npd!=null?npd+' days':'--')+'</div><div class="rks">'+(p.nn?fmtDate(p.nn):'Not captured')+'</div></div>';
+  h+='<div class="rkc"><div class="rkl">Avg visits / day</div><div class="rkv '+(vY==null?'':vY>=13?'g':vY>=10?'':'a')+'">'+fx(vY)+'</div><div class="rks">YTD &middot; '+RECENT_LBL+': '+fx(vR)+'</div></div>';
+  h+='<div class="rkc"><div class="rkl">YTD no-shows</div><div class="rkv '+(nsRate(p)==null?'':nsRate(p)>7?'r':nsRate(p)>5?'a':'g')+'">'+p.nt+'</div><div class="rks">'+(nsRate(p)!=null?fx(nsRate(p),1,'%')+' of visits':'Jan&ndash;Oct total')+'</div></div>';
+  h+='<div class="rkc"><div class="rkl">After-hrs % avg</div><div class="rkv '+(aY==null?'':aY>15?'r':aY>8?'a':'g')+'">'+fx(aY,1,'%')+'</div><div class="rks">YTD &middot; '+RECENT_LBL+': '+fx(av(recent(p.ah)),1,'%')+'</div></div>';
+  if(firstV(p.pan)!=null){
+    var fi=firstIdx(p.pan);
+    h+='<div class="rkc"><div class="rkl">Panel size (Oct)</div><div class="rkv">'+(lastV(p.pan)!=null?lastV(p.pan).toLocaleString():'--')+'</div><div class="rks">'+MO[fi]+': '+firstV(p.pan).toLocaleString()+'</div></div>';
+  }
+  if(p.sg26!=null){
+    var ch=p.sg25?Math.round((p.sg26-p.sg25)/p.sg25*100):null;
+    h+='<div class="rkc"><div class="rkl">Surgical cases YTD</div><div class="rkv '+(ch==null?'':ch>=0?'g':'r')+'">'+p.sg26+'</div><div class="rks">2025 YTD: '+p.sg25+(ch!=null?' ('+(ch>0?'+':'')+ch+'%)':'')+'</div></div>';
+  }
+  if(b!=null) h+='<div class="rkc"><div class="rkl">Burnout risk score</div><div class="rkv" style="color:'+bColor(b)+'">'+b+'</div><div class="rks" style="color:'+bColor(b)+'">'+bLevel(b)+' &nbsp;/ 100</div></div>';
+  return h+'</div>';
+}
+
+function trendCell(arr){
+  var v=nums(arr.map(function(x){return parseFloat(x);}));
+  if(v.length<2) return '<span class="ts">-</span>';
+  var l=v[v.length-1],f=v[0];
+  if(l>f) return '<span class="tu">&#9650; Up</span>';
+  if(l<f) return '<span class="td2">&#9660; Down</span>';
+  return '<span class="ts">&#9658; Stable</span>';
+}
+function metricsTable(p,withTrend){
+  var rows=[
+    ['Visits / month',p.vs],
+    ['Visits / day',vpdArr(p).map(function(v){return v!=null?v.toFixed(1):null;})],
+    ['After-hrs EHR %',p.ah.map(function(v){return v!=null?v.toFixed(1)+'%':null;})],
+    ['Message center %',p.mc.map(function(v){return v!=null?v.toFixed(1)+'%':null;})],
+    ['EHR doc time (min/pt)',ehrArr(p).map(function(v){return v!=null?v.toFixed(1):null;})],
+    ['Panel size',p.pan],
+    ['No shows',p.ns]
+  ];
+  if(p.sg26!=null) rows.push(['Surgical cases',p.sgm]);
+  if(!nums(p.pan).length) rows.splice(5,1);
+  var h='<div style="overflow-x:auto;margin-bottom:1.25rem"><table class="mt"><thead><tr><th>Metric</th>'+MO.map(function(m){return '<th>'+m+'</th>';}).join('')+(withTrend?'<th>Trend</th>':'')+'</tr></thead><tbody>';
+  rows.forEach(function(r){
+    h+='<tr><td>'+r[0]+'</td>'+r[1].map(function(v){return '<td>'+(v!=null?v:'-')+'</td>';}).join('');
+    if(withTrend) h+='<td>'+trendCell(r[1])+'</td>';
+    h+='</tr>';
+  });
+  return h+'</tbody></table></div>';
+}
+
+function chartsGrid(pre,p,h){
+  h=h||175;
+  var g='<div class="rcg">';
+  g+='<div class="rcc"><div class="ct">Visits per month</div><div class="cw" style="height:'+h+'px"><canvas id="'+pre+'-vs"></canvas></div></div>';
+  g+='<div class="rcc"><div class="ct">Avg visits per day &mdash; monthly trend</div><div class="cw" style="height:'+h+'px"><canvas id="'+pre+'-vpd"></canvas></div></div>';
+  g+='<div class="rcc"><div class="ct">After-hours % vs message center %</div><div class="cw" style="height:'+h+'px"><canvas id="'+pre+'-ahr"></canvas></div></div>';
+  g+='<div class="rcc"><div class="ct">EHR doc time (min/patient)</div><div class="cw" style="height:'+h+'px"><canvas id="'+pre+'-ehr"></canvas></div></div>';
+  if(nums(p.pan).length) g+='<div class="rcc"><div class="ct">Panel size</div><div class="cw" style="height:'+h+'px"><canvas id="'+pre+'-pan"></canvas></div></div>';
+  if(p.sg26!=null) g+='<div class="rcc"><div class="ct">Surgical cases &mdash; monthly 2026</div><div class="cw" style="height:'+h+'px"><canvas id="'+pre+'-sg"></canvas></div></div>';
+  return g+'</div>';
+}
+
+function drawCharts(pre,key,store){
+  var p=P[key], col=AC[key]||'#1D9E75';
+  function mk(id,cfg){var el=document.getElementById(id);if(el){if(store[id])store[id].destroy();store[id]=new Chart(el,cfg);}}
+  mk(pre+'-vs',{type:'bar',data:{labels:MO,datasets:[{data:p.vs,backgroundColor:col+'99',borderColor:col,borderWidth:1.5}]},options:baseOpts()});
+  var ds=[{label:'VPD',data:vpdArr(p),borderColor:col,backgroundColor:col+'22',fill:true,pointRadius:3,borderWidth:2,tension:.3,spanGaps:true}];
+  if(p.vp!=null) ds.push({label:'Prior-period avg',data:MO.map(function(){return p.vp;}),borderColor:col+'88',borderDash:[4,3],borderWidth:1.5,pointRadius:0,backgroundColor:'transparent'});
+  mk(pre+'-vpd',{type:'line',data:{labels:MO,datasets:ds},options:baseOpts({plugins:{legend:{display:p.vp!=null,labels:{boxWidth:8,font:{size:9}}}},scales:{x:{ticks:{font:{size:9}}},y:{min:0,ticks:{font:{size:10}}}}})});
+  mk(pre+'-ahr',{type:'line',data:{labels:MO,datasets:[
+    {label:'After-hrs %',data:p.ah,borderColor:'#A32D2D',backgroundColor:'transparent',pointRadius:3,borderWidth:2,tension:.3,spanGaps:true},
+    {label:'Msg ctr %',data:p.mc,borderColor:'#185FA5',backgroundColor:'transparent',pointRadius:3,borderWidth:2,borderDash:[4,3],tension:.3,spanGaps:true}]},
+    options:baseOpts({plugins:{legend:{labels:{boxWidth:8,font:{size:9}}}},scales:{x:{ticks:{font:{size:9}}},y:{min:0,ticks:{callback:function(v){return v+'%';},font:{size:10}}}}})});
+  mk(pre+'-ehr',{type:'bar',data:{labels:MO,datasets:[{data:ehrArr(p),backgroundColor:'#FAC77599',borderColor:'#BA7517',borderWidth:1.5}]},options:baseOpts({scales:{x:{ticks:{font:{size:9}}},y:{beginAtZero:true,ticks:{font:{size:10}}}}})});
+  if(nums(p.pan).length) mk(pre+'-pan',{type:'line',data:{labels:MO,datasets:[{data:p.pan,borderColor:col,backgroundColor:col+'22',fill:true,pointRadius:3,borderWidth:2,tension:.3,spanGaps:true}]},options:baseOpts({scales:{x:{ticks:{font:{size:9}}},y:{ticks:{font:{size:10}}}}})});
+  if(p.sg26!=null) mk(pre+'-sg',{type:'bar',data:{labels:MO,datasets:[{data:p.sgm,backgroundColor:col+'99',borderColor:col,borderWidth:1.5}]},options:baseOpts({scales:{x:{ticks:{font:{size:9}}},y:{beginAtZero:true,ticks:{font:{size:10}}}}})});
+}
+
+function fallNotes(key){
+  var n=NOTES.filter(function(x){return x.p===key;});
+  if(!n.length) return '';
+  var h='<div class="fn">';
+  n.forEach(function(x){
+    h+='<div class="fn-row"><div class="fn-area">'+esc(x.area||'Note')+'</div><div class="fn-note">'+esc(x.note||'')+'</div>';
+    if(x.action) h+='<div class="fn-act"><b>Follow-up:</b> '+esc(x.action)+(x.owner?' &nbsp;&middot;&nbsp; <b>Owner:</b> '+esc(x.owner):'')+(x.status?' &nbsp;&middot;&nbsp; <b>Status:</b> '+esc(x.status):'')+'</div>';
+    h+='</div>';
+  });
+  return h+'</div>';
+}
+function springNotes(p){
+  if(!p.spring) return '';
+  var s=p.spring;
+  var q=[['Bottleneck',s.bn],['Staffing',s.sf],['Feedback heard',s.fb],['Wellbeing',s.wb],['Strategic input',s.si],['AI tool',s.ai]];
+  return '<div class="qb">'+q.map(function(x){return '<div class="qr"><div class="qk">'+x[0]+'</div><div class="qv">'+esc(x[1]||'-')+'</div></div>';}).join('')+'</div>';
+}
+function surveyBlock(key){
+  var srv=SURVEY[key], grp=SURVEY._grp;
+  var h='<div class="wb-section">';
+  if(!srv){return h+'<div class="wb-none">Survey response not submitted for this provider.</div></div>';}
+  var rl=['Never','Rarely','Sometimes','Often','Always'];
+  var rc=['#1E8449','#5A9A72','#D4830A','#C0582A','#A32D2D'];
+  var eeC=srv.ee>=22?'#A32D2D':(srv.ee>=17?'#D4830A':'#1E8449');
+  var dpC=srv.dp>=11?'#A32D2D':(srv.dp>=7?'#D4830A':'#1E8449');
+  var paC=srv.pa>=18?'#1E8449':(srv.pa>=14?'#D4830A':'#A32D2D');
+  var nR=Object.keys(SURVEY).filter(function(k){return k!=='_grp';}).length;
+  h+='<div class="wb-intro">Based on the Maslach Burnout Inventory. Lower Emotional Exhaustion and Depersonalization scores are better. Higher Personal Accomplishment is better. Group average from '+nR+' respondents shown for context.</div>';
+  h+='<div class="wb-scores">';
+  [['Emotional Exhaustion',srv.ee,srv.ee_level,grp.ee,eeC],['Depersonalization',srv.dp,srv.dp_level,grp.dp,dpC],['Personal Accomplishment',srv.pa,srv.pa_level,grp.pa,paC]].forEach(function(x){
+    h+='<div class="wb-sc" style="background:'+x[4]+'18;border-color:'+x[4]+'55"><div class="wb-sl" style="color:'+x[4]+'">'+x[0]+'</div><div class="wb-sv" style="color:'+x[4]+'">'+x[1]+'</div><div class="wb-ss" style="color:'+x[4]+'">'+x[2]+'<br><span style="color:#999">Group avg: '+x[3]+'</span></div></div>';
+  });
+  h+='</div>';
+  [{l:'Emotional Exhaustion - lower is better',idx:[0,1,2,3,4],bad:true},{l:'Depersonalization - lower is better',idx:[5,6,7],bad:true},{l:'Personal Accomplishment - higher is better',idx:[8,9,10,11],bad:false}].forEach(function(g){
+    h+='<div class="wb-bgl">'+g.l+'</div>';
+    g.idx.forEach(function(qi){
+      var v=srv.q_resp[qi],pct=(v-1)/4*100,fc=g.bad?rc[v-1]:rc[4-(v-1)];
+      h+='<div class="wb-br"><span class="wb-bl">'+Q_LABELS[qi]+'</span><div class="wb-bt"><div class="wb-bf" style="width:'+pct+'%;background:'+fc+'"></div></div><span class="wb-bv">'+rl[v-1]+'</span></div>';
+    });
+  });
+  h+='<div class="wb-ql">What I enjoy most</div><div class="wb-qt">'+esc(srv.likes)+'</div>';
+  h+='<div class="wb-ql">My biggest challenge</div><div class="wb-qt">'+esc(srv.challenge)+'</div>';
+  return h+'</div>';
+}
+
+// ===================== INDIVIDUAL REPORTS TAB =====================
+var indCharts={};
+var pgEl=document.getElementById('pg');
+GROUPS.forEach(function(g){
+  pgEl.innerHTML+='<div class="gh '+g.cls+'">'+g.label+'</div>';
+  g.keys.forEach(function(k){
+    var p=P[k];
+    pgEl.innerHTML+='<button class="pb'+(p.dp==='WI'?' wis':'')+'" id="pb-'+k+'" data-key="'+k+'">'
+      +'<div class="pn"><span class="dot" style="background:'+SC[p.sn]+'"></span>'+k+'</div>'
+      +'<div class="pr">'+(cred(p)||'&nbsp;')+'</div>'
+      +'<div class="ps">'+p.sp+'</div></button>';
+  });
+});
+pgEl.addEventListener('click',function(e){
+  var el=e.target;
+  while(el&&el!==pgEl){if(el.getAttribute&&el.getAttribute('data-key')){showRpt(el.getAttribute('data-key'));return;}el=el.parentElement;}
+});
+
+function showRpt(key){
+  if(!key||!P[key]) return;
+  var p=P[key];
+  document.querySelectorAll('.pb').forEach(function(b){b.classList.remove('on');});
+  var btn=document.getElementById('pb-'+key); if(btn) btn.classList.add('on');
+
+  var h='<div class="print-rpt-header">PCC Provider 1:1 Report &nbsp;&middot;&nbsp; '+key+' &nbsp;&middot;&nbsp; 2026 YTD &nbsp;&middot;&nbsp; Confidential</div>';
+  h+='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">';
+  h+='<button class="back" onclick="clearRpt()">&#8592; All providers</button>';
+  h+='<button class="print-rpt-btn" onclick="window.print()" style="background:#0F6E56;color:#fff;border:none;border-radius:8px;padding:7px 16px;font-size:12px;font-weight:500;cursor:pointer">&#128438; Print report</button></div>';
+  if(p.dp==='WI') h+='<div class="win">Walk-in provider: metrics reflect a walk-in care model and are not directly comparable to scheduled primary care benchmarks.</div>';
+  h+='<div class="rh"><div><div class="rn">'+key+' <span style="font-size:14px;font-weight:400;color:var(--cts)">'+cred(p)+'</span></div>';
+  h+='<div class="rm">'+p.sp+(p.st&&p.st!=='-'?'  &middot;  Started: '+p.st:'');
+  if(p.sg26!=null) h+='  &middot;  Surg YTD: '+p.sg26+' (vs '+p.sg25+' at this point in 2025)';
+  h+='</div></div><span class="rs" style="background:'+SB[p.sn]+';color:'+SC[p.sn]+'">'+SN_LBL[p.sn]+'</span></div>';
+
+  h+='<div class="sh">Key indicators</div>'+kpiStrip(key);
+  h+='<div class="sh">Monthly metrics</div>'+metricsTable(p,true);
+  h+='<div class="sh">Charts</div>'+chartsGrid('rc',p);
+  var fn=fallNotes(key);
+  if(fn) h+='<div class="sh">Fall 1:1 notes &amp; follow-up</div>'+fn;
+  if(p.spring) h+='<div class="sh">Spring 1:1 interview notes</div>'+springNotes(p);
+  h+='<div class="sh">Wellbeing Survey</div>'+surveyBlock(key);
+
+  var r=document.getElementById('rpt'), sel=document.getElementById('sel');
+  if(sel) sel.style.display='none';
+  r.className='on'; r.innerHTML=h;
+  requestAnimationFrame(function(){drawCharts('rc',key,indCharts);});
+}
+function clearRpt(){
+  document.getElementById('rpt').className='';
+  document.getElementById('rpt').innerHTML='';
+  var sel=document.getElementById('sel'); if(sel) sel.style.display='';
+  document.querySelectorAll('.pb').forEach(function(b){b.classList.remove('on');});
+}
+
+// ===================== PEER BENCHMARK (shared) =====================
+var LETTERS='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+var SELF_COL='#0F6E56', PEER_COL='#BBBBBB';
+function peerSetup(selfKey){
+  var isPC=pcK.indexOf(selfKey)!==-1, isSP=spK.indexOf(selfKey)!==-1;
+  if(!isPC&&!isSP) return null;
+  var group=(isPC?pcK:spK).filter(function(k){return k===selfKey||hasData(k);});
+  var li=0, labelMap={}, colorMap={};
+  group.forEach(function(k){
+    if(k===selfKey){labelMap[k]=k+' (you)';colorMap[k]=SELF_COL;}
+    else{labelMap[k]='Provider '+LETTERS[li++];colorMap[k]=PEER_COL;}
+  });
+  return {group:group,labelMap:labelMap,colorMap:colorMap,isPC:isPC};
+}
+function rankOf(val,all,higherBetter){
+  if(val==null) return null;
+  var s=all.slice().sort(function(a,b){return higherBetter?b-a:a-b;});
+  return s.indexOf(val)+1;
+}
+function peerKpis(selfKey,ps){
+  var me=P[selfKey], g=ps.group;
+  function block(label,mine,allVals,hb,suf,colFn){
+    var all=allVals.filter(function(v){return v!=null;});
+    var grpA=av(all), rk=rankOf(mine,all,hb);
+    return '<div class="kc"><div class="kl">'+label+'</div><div class="kv" style="color:'+(mine==null?'var(--ctp)':colFn(mine))+'">'+(mine!=null?mine.toFixed(1)+(suf||''):'--')+'</div>'
+      +'<div class="ks">Group avg: '+(grpA!=null?grpA.toFixed(1)+(suf||''):'--')+(rk?' &nbsp;|&nbsp; Rank: '+rk+' of '+all.length+(hb?'':' (lower = better)'):'')+'</div></div>';
+  }
+  var good=function(){return '#0F6E56';};
+  var h='';
+  h+=block('Your VPD avg (YTD)',avp(me.vpd),g.map(function(k){return avp(P[k].vpd);}),true,'',good);
+  h+=block('Your after-hrs %',av(me.ah),g.map(function(k){return av(P[k].ah);}),false,'%',function(v){return v>15?'#A32D2D':v>8?'#D4830A':'#0F6E56';});
+  h+=block('Your msg center %',av(me.mc),g.map(function(k){return av(P[k].mc);}),false,'%',function(v){return v>20?'#A32D2D':v>15?'#D4830A':'#0F6E56';});
+  h+=block('Your no-show rate',nsRate(me),g.map(function(k){return nsRate(P[k]);}),false,'%',function(v){return v>7?'#A32D2D':v>5?'#D4830A':'#0F6E56';});
+  if(lastV(me.pan)!=null) h+='<div class="kc"><div class="kl">Your panel (Oct)</div><div class="kv">'+lastV(me.pan)+'</div><div class="ks">Change this year: '+(lastV(me.pan)-firstV(me.pan)>0?'+':'')+(lastV(me.pan)-firstV(me.pan))+'</div></div>';
+  var nd=daysOut(me.na);
+  h+='<div class="kc"><div class="kl">Next available</div><div class="kv" style="color:'+(nd==null?'var(--ctp)':nd>60?'#A32D2D':nd>30?'#D4830A':'#0F6E56')+'">'+(nd!=null?nd+' days':'--')+'</div><div class="ks">'+(me.na?fmtDate(me.na):'Not captured')+'</div></div>';
+  return h;
+}
+// ids: {vpd,vis,ahr,msg,ehr,ns,pan}  legends: optional {vpd,vis,pan}
+function drawPeerCharts(selfKey,ps,ids,store,small){
+  var fs=small?9:10;
+  function mk(id,cfg){if(!id)return;var el=document.getElementById(id);if(el){if(store[id])store[id].destroy();store[id]=new Chart(el,cfg);}}
+  function lineDs(field,fn){
+    return ps.group.map(function(k){var s=k===selfKey;return{label:ps.labelMap[k],data:fn(P[k]),borderColor:ps.colorMap[k],
+      backgroundColor:s&&field==='vis'?SELF_COL+'18':'transparent',fill:s&&field==='vis',pointRadius:s?5:2,borderWidth:s?2.5:1,tension:.3,spanGaps:true,order:s?0:1};});
+  }
+  mk(ids.vpd,{type:'line',data:{labels:MO,datasets:lineDs('vpd',vpdArr)},options:baseOpts({scales:{x:{ticks:{font:{size:fs}}},y:{min:0,ticks:{font:{size:fs}}}}})});
+  mk(ids.vis,{type:'line',data:{labels:MO,datasets:lineDs('vis',function(p){return p.vs;})},options:baseOpts({scales:{x:{ticks:{font:{size:fs}}},y:{beginAtZero:true,ticks:{font:{size:fs}}}}})});
+  function bar(id,valFn,selfColor,suf){
+    var rows=ps.group.map(function(k){var v=valFn(P[k]);return{k:k,v:v!=null?+v.toFixed(1):null};}).filter(function(x){return x.v!=null;}).sort(function(a,b){return b.v-a.v;});
+    mk(id,{type:'bar',data:{labels:rows.map(function(x){return ps.labelMap[x.k];}),datasets:[{data:rows.map(function(x){return x.v;}),
+      backgroundColor:rows.map(function(x){return x.k===selfKey?selfColor+'CC':PEER_COL+'88';}),
+      borderColor:rows.map(function(x){return x.k===selfKey?selfColor:PEER_COL;}),
+      borderWidth:rows.map(function(x){return x.k===selfKey?2:1;})}]},
+      options:baseOpts({scales:{x:{ticks:{font:{size:fs-1},autoSkip:false,maxRotation:40}},y:{beginAtZero:true,ticks:{font:{size:fs},callback:function(v){return v+(suf||'');}}}}})});
+  }
+  bar(ids.ahr,function(p){return av(p.ah);},SELF_COL,'%');
+  bar(ids.msg,function(p){return av(p.mc);},SELF_COL,'%');
+  bar(ids.ehr,function(p){return av(ehrArr(p));},'#BA7517','');
+  bar(ids.ns,function(p){return nums(p.vs).length||p.nt?p.nt:null;},'#D85A30','');
+  if(ids.pan){
+    var panKeys=ps.group.filter(function(k){return lastV(P[k].pan)!=null;});
+    var sec=document.getElementById('peer-panel-section'); if(sec) sec.style.display=panKeys.length?'':'none';
+    if(panKeys.length){
+      var rows=panKeys.map(function(k){return{k:k,a:firstV(P[k].pan),b:lastV(P[k].pan)};}).sort(function(x,y){return y.b-x.b;});
+      mk(ids.pan,{type:'bar',data:{labels:rows.map(function(x){return ps.labelMap[x.k];}),datasets:[
+        {label:'First month',data:rows.map(function(x){return x.a;}),backgroundColor:rows.map(function(x){return x.k===selfKey?SELF_COL+'55':PEER_COL+'44';}),borderColor:rows.map(function(x){return x.k===selfKey?SELF_COL:PEER_COL;}),borderWidth:1.5},
+        {label:'Oct 2026',data:rows.map(function(x){return x.b;}),backgroundColor:rows.map(function(x){return x.k===selfKey?SELF_COL+'CC':PEER_COL+'88';}),borderColor:rows.map(function(x){return x.k===selfKey?SELF_COL:PEER_COL;}),borderWidth:rows.map(function(x){return x.k===selfKey?2:1;})}]},
+        options:baseOpts({plugins:{legend:{display:true,labels:{boxWidth:8,font:{size:10}}}}})});
+    }
+  }
+}
+
+var peerCharts={};
+function buildPeer(selfKey){
+  if(!selfKey){document.getElementById('peer-content').style.display='none';return;}
+  var ps=peerSetup(selfKey); if(!ps) return;
+  document.getElementById('peer-content').style.display='block';
+  document.getElementById('peer-note').textContent='Showing your metrics alongside '+(ps.group.length-1)+' '+(ps.isPC?'primary care':'specialty')+' peers (anonymized)';
+  document.getElementById('peer-kpis').innerHTML=peerKpis(selfKey,ps);
+  drawPeerCharts(selfKey,ps,{vpd:'peer-c-vpd',vis:'peer-c-vis',ahr:'peer-c-ahr',msg:'peer-c-msg',ehr:'peer-c-ehr',ns:'peer-c-ns',pan:'peer-c-pan'},peerCharts,false);
+  var legItems=ps.group.map(function(k){return{l:ps.labelMap[k],c:ps.colorMap[k]};});
+  leg('peer-l-vpd',legItems); leg('peer-l-vis',legItems);
+}
+
+// ===================== PRINT PACKAGE =====================
+var pkgCharts={};
+function buildPkg(key){
+  var el=document.getElementById('pkg-preview');
+  if(!key){el.innerHTML='';return;}
+  var p=P[key]; if(!p) return;
+  Object.keys(pkgCharts).forEach(function(id){if(pkgCharts[id])pkgCharts[id].destroy();}); pkgCharts={};
+  var ps=peerSetup(key);
+  var fn=fallNotes(key);
+
+  var h='<div class="pkg-cover"><div class="pkg-cover-label">PCC Provider 1:1 Program</div>';
+  h+='<div class="pkg-cover-name">'+key+'</div><div class="pkg-cover-period">2026 Year to Date (January&ndash;October)</div>';
+  h+='<div class="pkg-cover-by">Presented by Vicki Goeckner, Clinic Director</div></div>';
+
+  var toc=[
+    ['Key Performance Indicators','Next available and new-patient appointment, visits per day, after-hours EHR, no-shows, panel size, and burnout risk score'],
+    ['Monthly Metrics and Trends','Visits per month, visits per day trend, after-hours vs message center percentage, and EHR documentation time, January through October 2026']
+  ];
+  if(fn||p.spring) toc.push(['1:1 Notes and Follow-up','What we discussed in your 1:1 conversations and the follow-up items we agreed on']);
+  toc.push(['Provider Wellbeing Survey','Maslach Burnout Inventory results across Emotional Exhaustion, Depersonalization, and Personal Accomplishment with group benchmarks']);
+  if(ps) toc.push(['Peer Benchmark','Blinded comparison of your metrics against '+(ps.isPC?'scheduled primary care':'specialty')+' peers. Your data is labeled; all others are anonymized as Provider A, B, C, etc.']);
+  h+='<div class="pkg-toc"><div class="pkg-toc-inner"><div class="pkg-toc-tag">Pagosa Springs Medical Center</div>';
+  h+='<div class="pkg-toc-title">Clinic &amp; Provider Specific Data</div><div class="pkg-toc-sub">What is included in this report</div><div class="pkg-toc-items">';
+  toc.forEach(function(t,i){h+='<div class="pkg-toc-item"><span class="pkg-toc-num">0'+(i+1)+'</span><div class="pkg-toc-desc"><div class="pkg-toc-item-title">'+t[0]+'</div><div class="pkg-toc-item-sub">'+t[1]+'</div></div></div>';});
+  h+='</div><div class="pkg-toc-footer">Metrics through October 2026 &nbsp;&middot;&nbsp; Access as of '+ASOF_LBL+' &nbsp;&middot;&nbsp; Prepared by Vicki Goeckner, Clinic Director &nbsp;&middot;&nbsp; Confidential</div></div></div>';
+
+  h+='<div style="margin-bottom:24px;padding-bottom:20px;border-bottom:2px solid #e2e8f0">';
+  h+='<div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--cts);margin-bottom:8px">Prepared for</div>';
+  h+='<div style="font-size:28px;font-weight:700;color:var(--ctp);line-height:1.2">'+p.full_name+'</div>';
+  h+='<div style="font-size:13px;color:var(--cts);margin-top:4px">'+(cred(p)?cred(p)+' &nbsp;&middot;&nbsp; ':'')+p.sp+'</div></div>';
+  h+='<div class="pkg-section-label">Individual Report</div>';
+  h+=kpiStrip(key);
+  h+=metricsTable(p,false);
+  h+=chartsGrid('pkg',p,160);
+
+  if(fn||p.spring){
+    h+='<div class="pkg-divider"></div><div class="pkg-section-label">1:1 Notes and Follow-up</div>';
+    if(fn) h+='<div class="sh" style="margin-top:0">Fall 1:1 conversation</div>'+fn;
+    if(p.spring) h+='<div class="sh">Spring 1:1 interview</div>'+springNotes(p);
+  }
+
+  h+='<div class="pkg-divider"></div><div class="pkg-section-label">Wellbeing Survey</div>'+surveyBlock(key);
+
+  if(ps){
+    h+='<div class="pkg-divider"></div><div class="pkg-section-label">Peer Benchmark - Blinded Comparison</div>';
+    h+='<div style="font-size:12px;color:var(--cts);margin-bottom:14px;padding:9px 13px;background:#F0FDF9;border-radius:var(--rm);border:.5px solid #9FE1CB">Your metrics are highlighted in green. All other providers are anonymized as Provider A, B, C, etc. so you can see where you stand without seeing who is who.</div>';
+    h+='<div class="kg" style="margin-bottom:16px">'+peerKpis(key,ps)+'</div>';
+    var pc=function(t,id){return '<div class="rcc"><div class="ct">'+t+'</div><div class="cw" style="height:180px"><canvas id="'+id+'"></canvas></div></div>';};
+    h+='<div class="rcg" style="margin-bottom:14px">'+pc('Visits per day: you vs peers (blinded)','pkg-peer-vpd')+pc('Monthly visits: you vs peers (blinded)','pkg-peer-vis')+'</div>';
+    h+='<div class="rcg" style="margin-bottom:14px">'+pc('After-hours EHR %, YTD avg (lower is better)','pkg-peer-ahr')+pc('Message center %, YTD avg (lower is better)','pkg-peer-msg')+'</div>';
+    h+='<div class="rcg" style="margin-bottom:14px">'+pc('EHR doc time per patient (min), YTD avg','pkg-peer-ehr')+pc('No-shows, YTD total','pkg-peer-ns')+'</div>';
+  }
+
+  h+='<div class="pkg-ty"><div class="pkg-ty-inner"><div class="pkg-ty-title">Thank You</div><div class="pkg-ty-body">';
+  h+='<p>Thank you for taking the time to sit down with me. These conversations mean a lot to me personally and to the work we are doing together at Pagosa Springs Medical Center.</p>';
+  h+='<p>Your feedback shapes what we do next. I am looking forward to working through the things we talked about and making real improvements based on what you shared.</p>';
+  h+='<p>See you next quarter.</p></div>';
+  h+='<div class="pkg-ty-sig"><div class="pkg-ty-name">Vicki Goeckner</div><div class="pkg-ty-role">Clinic Director, Pagosa Springs Medical Center</div></div></div></div>';
+
+  el.innerHTML=h;
+  requestAnimationFrame(function(){
+    drawCharts('pkg',key,pkgCharts);
+    if(ps) drawPeerCharts(key,ps,{vpd:'pkg-peer-vpd',vis:'pkg-peer-vis',ahr:'pkg-peer-ahr',msg:'pkg-peer-msg',ehr:'pkg-peer-ehr',ns:'pkg-peer-ns'},pkgCharts,true);
+  });
+}
+
+function triggerPkgPrint(){
+  document.body.classList.add('printing-pkg');
+  var pane=document.getElementById('pane-pkg');
+  var canvases=pane?pane.querySelectorAll('canvas'):[];
+  var replacements=[];
+  canvases.forEach(function(canvas){
+    try{
+      var img=document.createElement('img');
+      img.src=canvas.toDataURL('image/png');
+      img.style.width=canvas.offsetWidth+'px'; img.style.height=canvas.offsetHeight+'px'; img.style.display='block';
+      img.className='pkg-print-img';
+      canvas.parentNode.insertBefore(img,canvas); canvas.style.display='none';
+      replacements.push({canvas:canvas,img:img});
+    }catch(e){}
+  });
+  setTimeout(function(){
+    window.print();
+    setTimeout(function(){
+      replacements.forEach(function(r){r.canvas.style.display='';if(r.img.parentNode)r.img.parentNode.removeChild(r.img);});
+      if(!document.getElementById('pane-pkg').classList.contains('on')) document.body.classList.remove('printing-pkg');
+    },1500);
+  },400);
+}
+
+// ===================== ACTION ITEMS =====================
+// Category is assigned from the "Area" column of the Notes and Actions sheet. Add new areas here as they come up.
+var ACT_CATS=[
+  {n:'EHR & documentation efficiency',c:'#185FA5',bg:'#E3EEF9',areas:['AI','Charting efficiency','Cerner Efficiency']},
+  {n:'Access & scheduling',c:'#A32D2D',bg:'#FADBD8',areas:['Book out times/schedule','Schedule Balance','PFT Backlog']},
+  {n:'Policies, protocols & communication',c:'#534AB7',bg:'#ECEAFB',areas:['RN Refill Protocol','Order requests','Red Team Meeting','Urgent Referral Criteria']},
+  {n:'Staffing & clinic space',c:'#BA7517',bg:'#FAEEDA',areas:['MA','Rooms']},
+  {n:'Coding & revenue',c:'#0F6E56',bg:'#E1F5EE',areas:['Coding']},
+  {n:'Scope of practice & provider experience',c:'#D4830A',bg:'#FDF3E2',areas:['Practice population','General Feedback']},
+  {n:'Other',c:'#4A5568',bg:'#F4F4F4',areas:[]}
+];
+function catFor(area){
+  var a=String(area||'').trim().toLowerCase();
+  for(var i=0;i<ACT_CATS.length;i++){if(ACT_CATS[i].areas.some(function(x){return x.toLowerCase()===a;}))return ACT_CATS[i].n;}
+  return 'Other';
+}
+function raisedBy(k){
+  var p=P[k]; if(!p) return esc(k);
+  var c=p.r&&p.r!=='Physician'?', '+p.r:'';
+  return esc(p.full_name+c)+'<div class="act-rb-sp">'+esc(p.sp)+'</div>';
+}
+var ITEMS=NOTES.map(function(n,i){
+  return {id:i,p:n.p,area:n.area||'Note',note:n.note,action:n.action,owner:n.owner||'',status:n.status||'',deadline:n.deadline,
+    cat:catFor(n.area),info:!n.action&&/^none$/i.test(String(n.rawAction||''))};
+});
+// Holcomb PFT backlog: sheet says "None" (already addressed); General Feedback is context, not a task
+ITEMS.forEach(function(i){if(/pft backlog|general feedback/i.test(i.area)) i.info=true;});
+var actCat='';
+(function(){
+  var provSel=document.getElementById('act-prov'), ownSel=document.getElementById('act-own');
+  var provs=[]; ITEMS.forEach(function(i){if(provs.indexOf(i.p)<0)provs.push(i.p);});
+  provs.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=P[k]?P[k].full_name:k;provSel.appendChild(o);});
+  var owners=[]; ITEMS.forEach(function(i){(i.owner?i.owner.split(/\s+and\s+/):[]).forEach(function(o){o=o.trim();if(o&&owners.indexOf(o)<0)owners.push(o);});});
+  owners.sort().concat(['Unassigned']).forEach(function(o){var e=document.createElement('option');e.value=o;e.textContent=o;ownSel.appendChild(e);});
+})();
+function setActCat(c){actCat=actCat===c?'':c;renderActions();}
+function renderActions(){
+  var prov=document.getElementById('act-prov').value, own=document.getElementById('act-own').value, inclInfo=document.getElementById('act-info').checked;
+  var base=ITEMS.filter(function(i){
+    if(!inclInfo&&i.info) return false;
+    if(prov&&i.p!==prov) return false;
+    if(own==='Unassigned'&&(i.owner||i.info)) return false;
+    if(own&&own!=='Unassigned'&&i.owner.indexOf(own)<0) return false;
+    return true;
+  });
+  var work=ITEMS.filter(function(i){return !i.info;});
+  var t=function(l,v,c,s){return '<div class="kc"><div class="kl">'+l+'</div><div class="kv '+c+'">'+v+'</div><div class="ks">'+s+'</div></div>';};
+  var provCount=[]; work.forEach(function(i){if(provCount.indexOf(i.p)<0)provCount.push(i.p);});
+  document.getElementById('act-kpis').innerHTML=
+    t('Work items',work.length,'','From '+provCount.length+' providers')+
+    t('Follow-up defined',work.filter(function(i){return i.action;}).length,'g','Action written in sheet')+
+    t('Action needed',work.filter(function(i){return !i.action;}).length,'a','No follow-up written yet')+
+    t('Unassigned owner',work.filter(function(i){return !i.owner;}).length,'r','Need someone to own it')+
+    t('Informational',ITEMS.length-work.length,'','Context, no task');
+  // chips
+  var chips='<button class="act-chip'+(actCat===''?' on':'')+'" onclick="setActCat(\'\')">All <span>'+base.length+'</span></button>';
+  ACT_CATS.forEach(function(c){
+    var n=base.filter(function(i){return i.cat===c.n;}).length; if(!n) return;
+    chips+='<button class="act-chip'+(actCat===c.n?' on':'')+'" style="--cc:'+c.c+';--cb:'+c.bg+'" onclick="setActCat(\''+c.n.replace(/'/g,"\\'")+'\')"><i style="background:'+c.c+'"></i>'+c.n+' <span>'+n+'</span></button>';
+  });
+  document.getElementById('act-chips').innerHTML=chips;
+  // grouped cards
+  var h='';
+  ACT_CATS.forEach(function(c){
+    if(actCat&&actCat!==c.n) return;
+    var rows=base.filter(function(i){return i.cat===c.n;});
+    if(!rows.length) return;
+    h+='<div class="act-cat" style="border-top:3px solid '+c.c+'"><div class="act-cat-h"><span style="color:'+c.c+'">'+c.n+'</span><span class="act-cat-n">'+rows.length+' item'+(rows.length>1?'s':'')+'</span></div>';
+    h+='<table class="at act-t"><thead><tr><th style="width:15%">Raised by</th><th style="width:13%">Topic</th><th style="width:32%">What we heard</th><th style="width:22%">Follow-up</th><th style="width:11%">Owner</th><th style="width:7%">Status</th></tr></thead><tbody>';
+    rows.forEach(function(i){
+      var fu=i.info?'<span class="act-info">Informational, no follow-up</span>':i.action?esc(i.action):'<span class="act-need">Action needed</span>';
+      var st=i.info?'<span class="st-pill none">Info</span>':'<span class="st-pill'+(i.status?'':' open')+'">'+esc(i.status||'Open')+'</span>';
+      h+='<tr><td class="act-rb">'+raisedBy(i.p)+'</td><td><b class="act-topic">'+esc(i.area)+'</b></td><td>'+esc(i.note)+'</td><td>'+fu+(i.deadline?'<div class="own">Due '+fmtDate(i.deadline)+'</div>':'')+'</td><td class="own">'+(i.owner?esc(i.owner):i.info?'<span class="act-info">n/a</span>':'<span class="act-need">Unassigned</span>')+'</td><td>'+st+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+  });
+  document.getElementById('act-list').innerHTML=h||'<div class="wb-none">No items match these filters.</div>';
+}
+renderActions();
+function printActions(){
+  document.body.classList.add('printing-act');
+  setTimeout(function(){window.print();setTimeout(function(){document.body.classList.remove('printing-act');},800);},100);
+}
+
+// ===================== COLLECTIVE TAB =====================
+var allK=Object.keys(P);
+var pcData=pcK.filter(hasData);
+
+(function(){
+  // KPI tiles
+  var totV=sum(allK.map(function(k){return totVisits(P[k]);}));
+  var totNS=sum(allK.map(function(k){return P[k].nt;}));
+  var recVpd=av(pcData.map(function(k){return avp(recent(P[k].vpd));}));
+  var maxA={v:-1};
+  allK.forEach(function(k){P[k].ah.forEach(function(v,i){if(v!=null&&v<=40&&v>maxA.v)maxA={v:v,k:k,m:MO[i]};});});
+  var acc=allK.map(function(k){return{k:k,a:daysOut(P[k].na),n:daysOut(P[k].nn)};});
+  var maxNa=acc.filter(function(x){return x.a!=null;}).sort(function(a,b){return b.a-a.a;})[0];
+  var maxNn=acc.filter(function(x){return x.n!=null;}).sort(function(a,b){return b.n-a.n;})[0];
+  var surg=allK.filter(function(k){return P[k].sg26!=null;}).sort(function(a,b){return P[b].sg26-P[a].sg26;});
+  var newIn=NEW_PROVIDERS.concat(['Renfrew','Gazenko','Montano','Barnes']);
+  var t=function(l,v,c,s){return '<div class="kc"><div class="kl">'+l+'</div><div class="kv '+(c||'')+'">'+v+'</div><div class="ks">'+s+'</div></div>';};
+  document.getElementById('col-kpis').innerHTML=
+    t('Scheduled PC providers',pcK.length,'','Excl. walk-in')+
+    t('Total visits YTD',totV.toLocaleString(),'g','All providers, Jan&ndash;Oct')+
+    t('Avg VPD &mdash; sched. PC',fx(recVpd),'g',RECENT_LBL+' 2026')+
+    t('Highest after-hrs month',maxA.v.toFixed(1)+'%','r',maxA.k+' ('+maxA.m+')')+
+    t('Total no-shows YTD',totNS.toLocaleString(),'a','All providers')+
+    t('Longest next available',maxNa.a+' days',maxNa.a>60?'r':maxNa.a>30?'a':'g',maxNa.k+' ('+fmtDate(P[maxNa.k].na)+')')+
+    t('Longest new-pt wait',maxNn.n+' days','r',maxNn.k+' ('+fmtDate(P[maxNn.k].nn)+')')+
+    t('Surgical cases YTD',sum(surg.map(function(k){return P[k].sg26;})),'g',surg.map(function(k){return k+' '+P[k].sg26;}).join(' &middot; '));
+
+  // c1 monthly visits sched PC
+  var pcVis=pcK.filter(function(k){return nums(P[k].vs).length;});
+  new Chart(document.getElementById('c1'),{type:'line',data:{labels:MO,datasets:pcVis.map(function(k){return{label:k,data:P[k].vs,borderColor:PC[k],backgroundColor:'transparent',pointRadius:3,borderWidth:2,tension:.3,spanGaps:true};})},options:baseOpts({scales:{x:{ticks:{font:{size:10}}},y:{beginAtZero:true,ticks:{font:{size:10}}}}})});
+  leg('l1',pcVis.map(function(k){return{l:k,c:PC[k]};}));
+
+  // walk-in
+  new Chart(document.getElementById('cwi1'),{type:'bar',data:{labels:MO,datasets:wiK.map(function(k){return{label:k,data:P[k].vs,backgroundColor:WI[k]+'99',borderColor:WI[k],borderWidth:1.5};})},options:baseOpts()});
+  leg('lwi1',wiK.map(function(k){return{l:k,c:WI[k]};}));
+  new Chart(document.getElementById('cwi2'),{type:'line',data:{labels:MO,datasets:wiK.map(function(k){return{label:k,data:vpdArr(P[k]),borderColor:WI[k],backgroundColor:'transparent',pointRadius:4,borderWidth:2,tension:.3,spanGaps:true};})},options:baseOpts({scales:{x:{ticks:{font:{size:10}}},y:{min:0,ticks:{font:{size:10}}}}})});
+  leg('lwi2',wiK.map(function(k){return{l:k+' VPD',c:WI[k]};}));
+
+  // c2 VPD YTD vs recent
+  var pcV=pcK.filter(function(k){return avp(P[k].vpd)!=null;});
+  new Chart(document.getElementById('c2'),{type:'bar',data:{labels:pcV,datasets:[
+    {label:'YTD',data:pcV.map(function(k){return +avp(P[k].vpd).toFixed(1);}),backgroundColor:pcV.map(function(k){return PC[k]+'55';}),borderColor:pcV.map(function(k){return PC[k];}),borderWidth:1.5},
+    {label:RECENT_LBL,data:pcV.map(function(k){var v=avp(recent(P[k].vpd));return v!=null?+v.toFixed(1):null;}),backgroundColor:pcV.map(function(k){return PC[k]+'CC';}),borderColor:pcV.map(function(k){return PC[k];}),borderWidth:1.5}]},
+    options:baseOpts({scales:{x:{ticks:{font:{size:10},autoSkip:false}},y:{min:0,max:18,ticks:{font:{size:10}}}}})});
+  leg('l2',[{l:'YTD avg (light)',c:'#bbb'},{l:RECENT_LBL+' avg (solid)',c:'#444'}]);
+
+  // c3 VPD trend
+  new Chart(document.getElementById('c3'),{type:'line',data:{labels:MO,datasets:pcV.map(function(k){return{label:k,data:vpdArr(P[k]),borderColor:PC[k],backgroundColor:'transparent',pointRadius:2,borderWidth:1.5,tension:.3,spanGaps:true};})},options:baseOpts({scales:{x:{ticks:{font:{size:10}}},y:{min:0,ticks:{font:{size:10}}}}})});
+  leg('l3',pcV.map(function(k){return{l:k,c:PC[k]};}));
+
+  // c4 / c5 ranked
+  function ranked(id,field){
+    var rows=allK.map(function(k){return{k:k,v:av(P[k][field])};}).filter(function(x){return x.v!=null;}).sort(function(a,b){return b.v-a.v;});
+    new Chart(document.getElementById(id),{type:'bar',data:{labels:rows.map(function(x){return x.k;}),datasets:[{data:rows.map(function(x){return +x.v.toFixed(1);}),backgroundColor:rows.map(function(x){return (AC[x.k]||'#888')+'BB';}),borderColor:rows.map(function(x){return AC[x.k]||'#888';}),borderWidth:1.5}]},
+      options:baseOpts({indexAxis:'y',scales:{x:{ticks:{callback:function(v){return v+'%';},font:{size:9}}},y:{ticks:{font:{size:10},autoSkip:false}}}})});
+  }
+  ranked('c4','ah'); ranked('c5','mc');
+
+  // c6 panel Jan vs Oct established
+  var panK=pcK.filter(function(k){return P[k].pan[0]!=null&&P[k].pan[0]>=500;});
+  new Chart(document.getElementById('c6'),{type:'bar',data:{labels:panK,datasets:[
+    {label:'Jan 2026',data:panK.map(function(k){return P[k].pan[0];}),backgroundColor:panK.map(function(k){return PC[k]+'55';}),borderColor:panK.map(function(k){return PC[k];}),borderWidth:1.5},
+    {label:'Oct 2026',data:panK.map(function(k){return lastV(P[k].pan);}),backgroundColor:panK.map(function(k){return PC[k]+'CC';}),borderColor:panK.map(function(k){return PC[k];}),borderWidth:1.5}]},options:baseOpts()});
+  leg('l6',[{l:'Jan 2026 (light)',c:'#bbb'},{l:'Oct 2026 (solid)',c:'#444'}].concat(panK.map(function(k){var d=lastV(P[k].pan)-P[k].pan[0];return{l:k+' '+(d>0?'+':'')+d,c:PC[k]};})));
+
+  // c7 new provider ramp
+  var rampK=NEW_PROVIDERS.filter(function(k){return nums(P[k].pan).length;});
+  new Chart(document.getElementById('c7'),{type:'line',data:{labels:MO,datasets:rampK.map(function(k){return{label:k,data:P[k].pan,borderColor:PC[k],backgroundColor:PC[k]+'18',fill:false,pointRadius:3,borderWidth:2,tension:.3,spanGaps:true};})},options:baseOpts({scales:{x:{ticks:{font:{size:10}}},y:{beginAtZero:true,ticks:{font:{size:10}}}}})});
+  leg('l7',rampK.map(function(k){return{l:k+' ('+firstV(P[k].pan)+' &rarr; '+lastV(P[k].pan)+')',c:PC[k]};}));
+
+  // c8 specialty encounters
+  var spV=spK.filter(function(k){return nums(P[k].vs).length;});
+  new Chart(document.getElementById('c8'),{type:'line',data:{labels:MO,datasets:spV.map(function(k){return{label:k,data:P[k].vs,borderColor:SP[k],backgroundColor:'transparent',pointRadius:3,borderWidth:2,tension:.3,spanGaps:true};})},options:baseOpts({scales:{x:{ticks:{font:{size:10}}},y:{beginAtZero:true,ticks:{font:{size:10}}}}})});
+  leg('l8',spV.map(function(k){return{l:k+' ('+P[k].sp+')',c:SP[k]};}));
+
+  // c9 surgical 2025 vs 2026 YTD
+  new Chart(document.getElementById('c9'),{type:'bar',data:{labels:surg,datasets:[
+    {label:'2025 YTD',data:surg.map(function(k){return P[k].sg25;}),backgroundColor:'#B5D4F499',borderColor:'#378ADD',borderWidth:1.5},
+    {label:'2026 YTD',data:surg.map(function(k){return P[k].sg26;}),backgroundColor:surg.map(function(k){return P[k].sg26>=P[k].sg25?'#9FE1CB99':'#FADBD8';}),borderColor:surg.map(function(k){return P[k].sg26>=P[k].sg25?'#1D9E75':'#A32D2D';}),borderWidth:1.5}]},options:baseOpts()});
+  leg('l9',[{l:'2025 YTD',c:'#378ADD'},{l:'2026 YTD (up)',c:'#1D9E75'},{l:'2026 YTD (down)',c:'#A32D2D'}]);
+
+  // c11 / c12 access
+  function accessChart(id,field,amber,red){
+    var rows=allK.map(function(k){return{k:k,d:daysOut(P[k][field])};}).filter(function(x){return x.d!=null;}).sort(function(a,b){return b.d-a.d;});
+    new Chart(document.getElementById(id),{type:'bar',data:{labels:rows.map(function(x){return x.k;}),datasets:[{data:rows.map(function(x){return x.d;}),
+      backgroundColor:rows.map(function(x){return x.d>red?'#FADBD8':x.d>amber?'#FAEEDA':'#D5F5E3';}),
+      borderColor:rows.map(function(x){return x.d>red?'#A32D2D':x.d>amber?'#D4830A':'#1E8449';}),borderWidth:1.5}]},
+      options:baseOpts({indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.raw+' days ('+fmtDate(P[rows[c.dataIndex].k][field])+')';}}}},scales:{x:{beginAtZero:true,ticks:{font:{size:10}}},y:{ticks:{font:{size:10},autoSkip:false}}}})});
+  }
+  accessChart('c11','na',30,60); accessChart('c12','nn',60,90);
+  var noAcc=allK.filter(function(k){return !P[k].na&&!P[k].nn;});
+  document.getElementById('access-note').innerHTML='No November access dates in the workbook for: '+noAcc.join(', ')+'.';
+
+  // c10 no-shows
+  var nsK=allK.filter(function(k){return P[k].nt>0;}).sort(function(a,b){return P[b].nt-P[a].nt;});
+  new Chart(document.getElementById('c10'),{type:'bar',data:{labels:nsK.map(function(k){var r=nsRate(P[k]);return r!=null?[k,r.toFixed(1)+'%']:[k,'n/a'];}),datasets:[{data:nsK.map(function(k){return P[k].nt;}),
+    backgroundColor:nsK.map(function(k){return (AC[k]||'#888')+'BB';}),borderColor:nsK.map(function(k){return AC[k]||'#888';}),borderWidth:1.5}]},options:baseOpts()});
+
+  // Teaser linking to the Action items tab
+  var openN=ITEMS.filter(function(i){return !i.done;}).length;
+  document.getElementById('act-teaser').innerHTML='<span><b>'+openN+' open items</b> from fall 1:1s across '+ACT_CATS.filter(function(c){return ITEMS.some(function(i){return i.cat===c.n;});}).length+' categories. '+ITEMS.filter(function(i){return !i.done&&!i.owner;}).length+' still need an owner.</span>'
+    +'<button onclick="sw(\'act\')" style="background:#0F6E56;color:#fff;border:none;border-radius:var(--rm);padding:7px 14px;font-size:12px;font-weight:500;cursor:pointer">View action items &rarr;</button>';
+
+  // Data notes
+  document.getElementById('data-notes').innerHTML='<b>About this data.</b> Metrics come from the "Good Data" sheet of Provider_1_to_1_Notes.xlsx (Jan&ndash;Oct 2026). Mashburn and McIntyre sit in the sheet\'s "Exclude this data" block and are not shown. Access days are counted from '+ASOF_LBL+' using the appointment dates in the sheet. '
+    +'Liverett\'s June EHR doc time (entered as 9:18:33) is excluded as a data-entry error. Abbas (Feb, Jul) and Montano (Sep) after-hours values were entered as percents rather than fractions and are read that way. '
+    +'Liverett has no no-show entries after April. Norwood and Renfrew have no visit-volume data yet. Barnes\'s specific behavioral health credential is not listed.';
+})();
+
+// ===================== COMPARISON TAB =====================
+(function(){
+  var vY=pcData.map(function(k){return{k:k,v:avp(P[k].vpd)};}).filter(function(x){return x.v!=null;}).sort(function(a,b){return b.v-a.v;});
+  var aY=pcData.map(function(k){return{k:k,v:av(P[k].ah)};}).filter(function(x){return x.v!=null;}).sort(function(a,b){return b.v-a.v;});
+  var mY=pcData.map(function(k){return{k:k,v:av(P[k].mc)};}).filter(function(x){return x.v!=null;}).sort(function(a,b){return b.v-a.v;});
+  var pG=pcData.filter(function(k){return firstV(P[k].pan)!=null&&nums(P[k].pan).length>2;}).map(function(k){return{k:k,v:(lastV(P[k].pan)-firstV(P[k].pan))/firstV(P[k].pan)*100};}).sort(function(a,b){return b.v-a.v;});
+  var nR=pcData.map(function(k){return{k:k,v:nsRate(P[k])};}).filter(function(x){return x.v!=null;}).sort(function(a,b){return b.v-a.v;});
+  var lowA=aY[aY.length-1];
+  var t=function(l,v,c,s){return '<div class="kc"><div class="kl">'+l+'</div><div class="kv '+c+'">'+v+'</div><div class="ks">'+s+'</div></div>';};
+  document.getElementById('cmp-kpis').innerHTML=
+    t('Highest VPD (sched.)',vY[0].v.toFixed(1),'g',vY[0].k+' YTD avg')+
+    t('Lowest after-hrs',lowA.v.toFixed(1)+'%','g',lowA.k+' YTD avg')+
+    t('Highest after-hrs',aY[0].v.toFixed(1)+'%','r',aY[0].k+' YTD avg')+
+    t('Highest msg ctr',mY[0].v.toFixed(1)+'%','a',mY[0].k+' YTD avg')+
+    t('Fastest panel growth','+'+Math.round(pG[0].v)+'%','g',pG[0].k+' ('+firstV(P[pG[0].k].pan)+' &rarr; '+lastV(P[pG[0].k].pan)+')')+
+    t('Highest no-show rate',nR[0].v.toFixed(1)+'%','r',nR[0].k+' ('+P[nR[0].k].nt+' of '+totVisits(P[nR[0].k]).toLocaleString()+' visits)');
+
+  var pcV=pcK.filter(function(k){return avp(P[k].vpd)!=null;});
+  new Chart(document.getElementById('d1'),{type:'line',data:{labels:MO,datasets:pcV.map(function(k){return{label:k,data:vpdArr(P[k]),borderColor:PC[k],backgroundColor:'transparent',pointRadius:3,borderWidth:1.5,tension:.3,spanGaps:true};})},options:baseOpts({scales:{x:{ticks:{font:{size:10}}},y:{min:0,ticks:{font:{size:10}}}}})});
+  leg('ld1',pcV.map(function(k){return{l:k,c:PC[k]};}));
+  function trend(id,lid,field){
+    var ks=pcK.filter(function(k){return nums(P[k][field]).length;});
+    new Chart(document.getElementById(id),{type:'line',data:{labels:MO,datasets:ks.map(function(k){return{label:k,data:P[k][field],borderColor:PC[k],backgroundColor:'transparent',pointRadius:2,borderWidth:1.5,tension:.3,spanGaps:true};})},options:baseOpts({scales:{x:{ticks:{font:{size:10}}},y:{min:0,ticks:{callback:function(v){return v+'%';},font:{size:10}}}}})});
+    leg(lid,ks.map(function(k){return{l:k,c:PC[k]};}));
+  }
+  trend('d2','ld2','ah'); trend('d3','ld3','mc');
+
+  var bDiv=document.getElementById('burnout-bars');
+  pcK.map(function(k){return{k:k,s:burnout(k)};}).filter(function(x){return x.s!=null;}).sort(function(a,b){return b.s-a.s;}).forEach(function(x){
+    var c=bColor(x.s);
+    bDiv.innerHTML+='<div class="bsc"><span class="bsl">'+x.k+'</span><div class="bsb"><div class="bsf" style="width:'+x.s+'%;background:'+c+'"></div></div><span class="bsv" style="color:'+c+'">'+x.s+'</span></div>';
+  });
+
+  var bub=pcK.filter(function(k){return avp(P[k].vpd)!=null&&av(P[k].ah)!=null;});
+  new Chart(document.getElementById('d4'),{type:'bubble',data:{datasets:bub.map(function(k){
+    return{label:k,data:[{x:+avp(P[k].vpd).toFixed(1),y:+av(P[k].ah).toFixed(1),r:Math.max(5,Math.sqrt(P[k].nt*2))}],backgroundColor:PC[k]+'88',borderColor:PC[k],borderWidth:1.5};})},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:8,font:{size:10}}}},
+      scales:{x:{title:{display:true,text:'Avg VPD (YTD)',font:{size:10}},min:4,ticks:{font:{size:9}}},
+              y:{title:{display:true,text:'After-hrs %',font:{size:10}},min:0,ticks:{callback:function(v){return v+'%';},font:{size:9}}}}}});
+
+  var eK=allK.filter(function(k){return av(ehrArr(P[k]))!=null;}).sort(function(a,b){return av(ehrArr(P[b]))-av(ehrArr(P[a]));});
+  new Chart(document.getElementById('d5'),{type:'bar',data:{labels:eK,datasets:[{data:eK.map(function(k){return +av(ehrArr(P[k])).toFixed(1);}),backgroundColor:eK.map(function(k){return (AC[k]||'#888')+'BB';}),borderColor:eK.map(function(k){return AC[k]||'#888';}),borderWidth:1.5}]},
+    options:baseOpts({scales:{y:{ticks:{font:{size:10}}},x:{ticks:{font:{size:10},autoSkip:false,maxRotation:45}}}})});
+
+  var thEl=document.getElementById('themes');
+  THEMES.forEach(function(t){
+    thEl.innerHTML+='<div class="tr2"><span class="tn">'+t.n+'</span><div class="tbw"><div class="tbar" style="width:'+Math.round(t.c/8*100)+'%"></div></div><span class="tc">'+t.c+'</span><span class="tcat" style="background:'+t.cc+'22;color:'+t.cc+'">'+t.cat+'</span></div>';
+  });
+})();
+</script>
+</body>
+</html>
