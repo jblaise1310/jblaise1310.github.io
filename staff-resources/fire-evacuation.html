@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Red: Fire Response and Evacuation | Primary Care Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#13294B;--gold:#C9A227;--gold-lt:#E3C462;--gold-dk:#8a6d0e;--cream:#F4F1E6;--red:#A3231F;--ink:#1b1f2a;--muted:#4a5468;--line:#d9dce3}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.5}
+h1,h2,h3,.mont{font-family:Montserrat,system-ui,sans-serif}
+a{color:var(--navy)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{background:var(--navy);color:#fff;border-bottom:8px solid var(--gold)}
+header .wrap{padding-top:32px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.eyebrow{font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--gold-lt);text-transform:uppercase}
+header h1{margin:8px 0 6px;font-weight:800;font-size:clamp(28px,5vw,42px);line-height:1.1}
+header p{margin:0;color:#dfe5ef}
+.pill{display:inline-block;background:var(--red);color:#fff;font-family:Montserrat,sans-serif;font-weight:800;font-size:12px;letter-spacing:.12em;padding:5px 10px;border-radius:4px;margin-left:10px;vertical-align:middle}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--navy);font-family:Montserrat,sans-serif;font-weight:800;font-size:15px;text-decoration:none;padding:14px 20px;border-radius:8px;min-height:48px}
+.btn:hover{background:var(--gold-lt);color:var(--navy)}
+.btn svg{width:20px;height:20px}
+main .wrap{padding-top:28px;padding-bottom:40px;display:flex;flex-direction:column;gap:32px}
+section h2{margin:0 0 12px;font-size:22px;color:var(--navy)}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.chip{background:var(--cream);border-radius:8px;padding:14px 16px}
+.card{border:2px solid var(--navy);border-radius:12px;padding:20px}
+.card h2{font-weight:800}
+.card h2 span{font-weight:600;font-size:16px;color:var(--muted)}
+.step{display:flex;gap:14px;align-items:flex-start;margin-top:12px}
+.dot{flex:0 0 38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:800;font-size:19px}
+.dot.gold{background:var(--gold);color:var(--navy)}
+.dot.navy{background:var(--navy);color:#fff}
+.note{background:var(--cream);border-radius:6px;padding:10px 12px;margin-top:14px;font-size:15px}
+.call{background:var(--navy);color:#fff;border-radius:12px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.call .num{font-family:Montserrat,sans-serif;font-weight:800;font-size:44px;color:var(--gold-lt);line-height:1}
+.call p{margin:0;flex:1 1 280px}
+.zone{border:2px solid var(--navy);border-radius:12px;overflow:hidden}
+.zone .band{padding:12px 18px;display:flex;align-items:baseline;gap:10px}
+.zone .band b{font-family:Montserrat,sans-serif;font-weight:800;font-size:28px}
+.zone .band span{font-family:Montserrat,sans-serif;font-weight:700}
+.zone.d .band{background:var(--gold);color:var(--navy)}
+.zone.e .band{background:var(--navy);color:#fff}
+.zone.e .band b{color:var(--gold-lt)}
+.zone .body{padding:16px 18px}
+.zone h3{margin:0 0 6px;font-size:13px;letter-spacing:.06em;color:var(--navy);text-transform:uppercase}
+.zone ul{margin:0 0 12px;padding-left:20px}
+.zone p{margin:8px 0 0;border-top:1px solid var(--line);padding-top:8px}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px 24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));counter-reset:s}
+ol.steps li{display:flex;gap:12px;counter-increment:s}
+ol.steps li::before{content:counter(s);flex:0 0 26px;height:26px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.box{background:var(--cream);border-radius:12px;padding:18px 20px}
+.box h2{font-size:19px;margin-bottom:8px}
+.box ul{margin:0;padding-left:20px}
+.box li+li{margin-top:6px}
+.outside{background:var(--red);color:#fff;border-radius:12px;padding:16px 22px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.outside b.mont{font-weight:800;letter-spacing:.08em;font-size:16px}
+.outside p{margin:0;flex:1 1 280px;font-size:18px}
+.everyday{border:2px solid var(--gold);border-radius:12px;padding:16px 20px}
+.everyday ul{margin:6px 0 0;padding-left:20px}
+ol.know{margin:0;padding-left:22px;columns:2 300px;column-gap:28px}
+ol.know li{break-inside:avoid;margin-bottom:8px}
+ol.know li::marker{color:var(--gold-dk);font-weight:700}
+.printcta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--cream);border-radius:12px;padding:18px 20px}
+.printcta p{margin:0}
+footer{border-top:1px solid var(--line);color:#5a6274;font-size:14px}
+footer .wrap{padding-top:14px;padding-bottom:28px}
+@media print{.btn,.printcta{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<div>
+<div class="eyebrow">Primary Care Clinic · Staff Education <span class="pill">CODE RED</span></div>
+<h1>Fire Response and Evacuation</h1>
+<p>Clinic Building · Floor 1 is <strong>Zone D</strong> · Floor 2 is <strong>Zone E</strong></p>
+</div>
+<a class="btn" href="Fire_Evacuation_Staff_Sheet.pdf" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+Print the 2-page sheet (PDF)</a>
+</div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section>
+<h2>The plan starts when any of these happen</h2>
+<div class="grid g4">
+<div class="chip"><strong>Fire alarm sounds</strong><br>unless announced as a test</div>
+<div class="chip"><strong>Fire or suspected fire</strong><br>flame, smoke, or a strong smell of smoke</div>
+<div class="chip"><strong>Fire drill</strong><br>treat every drill like the real thing</div>
+<div class="chip"><strong>Fire training</strong><br>when directed to practice</div>
+</div>
+</section>
+
+<section class="grid g2">
+<div class="card">
+<h2>RACE <span>What to do</span></h2>
+<div class="step"><div class="dot gold">R</div><div><strong>Rescue</strong><br>Move anyone in immediate danger away from the fire.</div></div>
+<div class="step"><div class="dot gold">A</div><div><strong>Alarm and Alert</strong><br>Pull the alarm at the back clinic exit doors. When safe, call <strong>555</strong> and give your exact location.</div></div>
+<div class="step"><div class="dot gold">C</div><div><strong>Confine</strong><br>Close doors to contain the fire and smoke.</div></div>
+<div class="step"><div class="dot gold">E</div><div><strong>Extinguish or Evacuate</strong><br>Put it out only if it is small and safe to do so. Otherwise, evacuate.</div></div>
+</div>
+<div class="card">
+<h2>PASS <span>Using an extinguisher</span></h2>
+<div class="step"><div class="dot navy">P</div><div><strong>Pull</strong> the pin.</div></div>
+<div class="step"><div class="dot navy">A</div><div><strong>Aim</strong> the nozzle at the base of the fire.</div></div>
+<div class="step"><div class="dot navy">S</div><div><strong>Squeeze</strong> the trigger.</div></div>
+<div class="step"><div class="dot navy">S</div><div><strong>Sweep</strong> side to side at the base of the fire.</div></div>
+<div class="note">Small fire only. If it is spreading or you are unsure, leave and close the door.</div>
+</div>
+</section>
+
+<section class="call" aria-label="Emergency number">
+<div class="num">555</div>
+<p>Call when it is safe to do so. Say <strong>"Code Red,"</strong> your <strong>floor and zone</strong> (Floor 1 Zone D or Floor 2 Zone E), and the <strong>room or area</strong>.</p>
+</section>
+
+<section>
+<h2>Know your zone</h2>
+<div class="grid g2">
+<div class="zone d">
+<div class="band"><b>Zone D</b><span>Floor 1</span></div>
+<div class="body">
+<h3>Fire extinguishers</h3>
+<ul>
+<li>Main Entrance</li>
+<li>Waiting Room / Patient Bathroom</li>
+<li>DME Closet Hallway</li>
+<li>Supply Room / Staff Lounge Hallway</li>
+</ul>
+<p><strong>Oxygen:</strong> the Floor 1 float nurse moves any extra tanks to the evacuation area.</p>
+<p><strong>Pull stations:</strong> at the back clinic exit doors</p>
+<p><strong>Floor captains:</strong> Megan and Ariana</p>
+</div>
+</div>
+<div class="zone e">
+<div class="band"><b>Zone E</b><span>Floor 2</span></div>
+<div class="body">
+<h3>Fire extinguishers</h3>
+<ul>
+<li>Waiting Room / Patient Bathroom</li>
+<li>Soiled Utility Room / Group Work Room Hallway</li>
+<li>EVS Storage Room (next to the weigh station)</li>
+</ul>
+<p><strong>Radio to Incident Command:</strong> in the 2nd floor nurse's bullpen.</p>
+<p><strong>Oxygen:</strong> the Floor 2 float nurse moves any extra tanks to the evacuation area.</p>
+<p><strong>Pull stations:</strong> at the back clinic exit doors</p>
+<p><strong>Floor captains:</strong> Kinsey and Haley</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Evacuating patients, both floors</h2>
+<ol class="steps">
+<li><span><strong>Sweep</strong> for patients and visitors who are not in their rooms, including public restrooms.</span></li>
+<li><span><strong>Prepare</strong> patients and needed equipment to move.</span></li>
+<li><span><strong>Non-ambulatory patients:</strong> stay with them and go to the <strong>back stairwell</strong> (a separate fire compartment).</span></li>
+<li><span><strong>Move</strong> patients by wheelchair or walking to the next compartment, or outside to the <strong>Emergency Department parking lot</strong>.</span></li>
+<li><span><strong>Oxygen goes with the patient.</strong> Bring portable tanks from exam rooms, medication rooms, and the clinic manager's office.</span></li>
+<li><span><strong>Follow the posted routes</strong> for your area.</span></li>
+</ol>
+</section>
+
+<section class="grid g2">
+<div class="box">
+<h2>Staff accountability</h2>
+<ul>
+<li><strong>Floor captains</strong> (Floor 1: Megan and Ariana · Floor 2: Kinsey and Haley) report to clinic leadership: patients in exam rooms, patients in waiting rooms, and staff count.</li>
+<li>The <strong>Registration Manager or Supervisor</strong> brings the personnel roster to the evacuation location.</li>
+<li>The <strong>Director of Clinic Operations</strong> or designee reports the count to Incident Command.</li>
+<li><strong>Away from your department?</strong> Stay with the department you are in and tell its manager you are there.</li>
+</ul>
+</div>
+<div class="box">
+<h2>Equipment shutdown</h2>
+<p style="margin:0 0 6px">Only when directed by Incident Command, administration, or the Fire Department, and if safe:</p>
+<ul>
+<li>Computer stations</li>
+<li>Refrigeration</li>
+<li>Other electrical equipment</li>
+</ul>
+</div>
+</section>
+
+<section class="outside" aria-label="Outside the building">
+<b class="mont">OUTSIDE THE BUILDING?</b>
+<p>Report to the <strong>Pruitt building parking lot</strong> or the command post (<strong>green light</strong>).</p>
+</section>
+
+<section class="everyday">
+<h2 style="margin:0;font-size:19px">Every day, not just during a fire</h2>
+<ul>
+<li>Keep all storage <strong>18 inches below</strong> the ceiling and fire sprinklers.</li>
+<li>Take part in fire drills and annual fire safety training.</li>
+<li>Join the after-action review after every Code Red.</li>
+</ul>
+</section>
+
+<section>
+<h2>Be ready to tell a surveyor</h2>
+<ol class="know">
+<li>Where the fire extinguishers and alarm pull stations are in and near your area</li>
+<li>Your role and your department's role when a Code Red is called</li>
+<li>Where the emergency exits are in and around your area</li>
+<li>How to find the posted evacuation route</li>
+<li>Storage rule: nothing within 18 inches of the ceiling or a fire sprinkler</li>
+<li>RACE and PASS, in your own words</li>
+</ol>
+</section>
+
+<section class="printcta">
+<p><strong>Need a copy for your area?</strong> Print the two-page sheet, front and back.</p>
+<a class="btn" href="Fire_Evacuation_Staff_Sheet.pdf" target="_blank" rel="noopener">Open the PDF</a>
+</section>
+
+</div>
+</main>
+
+<footer>
+<div class="wrap">Source: Fire Response and Evacuation Plan, Clinic Building</div>
+</footer>
+
+</body>
+</html>
