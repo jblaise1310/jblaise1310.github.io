@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RHC Team Culture: December 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{--teal:#1a7a6e;--teal-light:#e8f5f3;--navy:#1c2d40;--muted:#6b7c85;--border:#dde8e6;--white:#fff;
+        --forest:#1d4a30;--forest-dark:#0f2e1f;--gold:#E8B422;--gold-deep:#C9980A;--cream:#f5f3ec;--red:#b3202f;--red-deep:#8e1623;--red-light:#fbe9eb;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:#1A2744}
+
+  /* NAV */
+  nav{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:4px;height:52px;overflow-x:auto;}
+  .nav-home{font-family:'DM Serif Display',serif;font-size:14px;color:var(--navy);margin-right:8px;white-space:nowrap;flex-shrink:0;text-decoration:none;padding:6px 12px;border-radius:7px;border:1px solid var(--border);transition:background .15s;}
+  .nav-home:hover{background:var(--teal-light);}
+  .nav-link{font-size:13px;font-weight:500;padding:6px 12px;border-radius:7px;color:var(--muted);text-decoration:none;transition:background .15s,color .15s;white-space:nowrap;flex-shrink:0;}
+  .nav-link:hover{background:var(--teal-light);color:var(--teal);}
+  .nav-link.active{background:var(--teal-light);color:var(--teal);font-weight:600;}
+
+  .page{max-width:900px;margin:0 auto;padding:24px 20px 20px}
+
+  /* MASTHEAD */
+  .masthead{background:linear-gradient(135deg,#0f2e1f 0%,#1d4a30 55%,#2a5a3c 100%);border-radius:16px;padding:40px 36px;margin-bottom:24px;color:white;position:relative;overflow:hidden}
+  .masthead::before{content:'🎄';font-size:120px;position:absolute;right:-5px;top:-10px;opacity:.18;transform:rotate(8deg)}
+  .masthead::after{content:'⭐';font-size:70px;position:absolute;left:12px;bottom:-8px;opacity:.15}
+  .snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .snow span{position:absolute;top:-20px;color:rgba(255,255,255,.7);font-size:14px;animation:fall linear infinite}
+  .snow span:nth-child(1){left:8%;animation-duration:9s;font-size:12px}
+  .snow span:nth-child(2){left:22%;animation-duration:12s;animation-delay:2s}
+  .snow span:nth-child(3){left:38%;animation-duration:10s;animation-delay:4s;font-size:10px}
+  .snow span:nth-child(4){left:55%;animation-duration:13s;animation-delay:1s}
+  .snow span:nth-child(5){left:70%;animation-duration:9s;animation-delay:5s;font-size:12px}
+  .snow span:nth-child(6){left:85%;animation-duration:11s;animation-delay:3s;font-size:10px}
+  @keyframes fall{to{transform:translateY(320px) rotate(180deg)}}
+  @media (prefers-reduced-motion:reduce){.snow span{animation:none;top:20px}}
+  .masthead > *:not(.snow){position:relative;z-index:1}
+  .masthead > .candy{position:absolute;top:0;left:0;right:0;height:9px;background:repeating-linear-gradient(45deg,#b3202f 0 10px,#ffffff 10px 20px);z-index:2}
+  .pub-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:8px}
+  .pub-title{font-family:'Playfair Display',serif;font-size:52px;font-weight:900;line-height:1;color:white;margin-bottom:4px}
+  .pub-title span{color:var(--gold)}
+  .pub-sub{font-size:13px;color:var(--gold);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+  .pub-date{font-size:13px;color:rgba(255,255,255,.6)}
+  .theme-pills{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .theme-pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.9);font-size:12px;font-weight:600;padding:5px 14px;border-radius:20px}
+  .theme-pill.red{background:var(--red);border-color:#d4505c;color:white}
+
+  /* HOLIDAY NOTE */
+  .thanks-hero{background:white;border-radius:14px;border-left:5px solid var(--red);padding:24px 28px;margin-bottom:24px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+  .thanks-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--red-deep);margin-bottom:8px}
+  .thanks-text{font-size:14px;color:#3a4a5c;line-height:1.75}
+
+  /* STORY */
+  .story-card{background:linear-gradient(160deg,#0f1f30,#143326 65%,#1d4a30);border-radius:14px;padding:28px 32px;margin-bottom:24px;color:white;position:relative;overflow:hidden}
+  .story-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),var(--gold),var(--red))}
+  .story-eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  .story-title{font-family:'Playfair Display',serif;font-size:26px;color:white;margin-bottom:18px;line-height:1.2}
+  .story-title em{font-style:italic;color:var(--gold)}
+  .story-body p{font-size:14px;color:rgba(255,255,255,.86);line-height:1.85;margin-bottom:14px}
+  .story-body p:last-child{margin-bottom:0}
+  .story-divider{text-align:center;font-size:20px;letter-spacing:8px;margin:16px 0;opacity:.6}
+  .story-note{font-size:12px;font-style:italic;color:rgba(255,255,255,.5);margin-top:16px}
+
+  /* GRID + CARDS */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.07);margin-bottom:16px}
+  .grid2 .card{margin-bottom:0}
+  .card-header{padding:14px 18px 10px;border-bottom:2px solid var(--red-light)}
+  .card-header h2{font-family:'Playfair Display',serif;font-size:18px;color:#0F2744}
+  .card-header p{font-size:12px;color:#6B7280;margin-top:2px}
+  .card-body{padding:16px 18px}
+
+  .zodiac-card{background:var(--forest-dark);border-radius:14px;padding:20px;color:white}
+  .zodiac-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);margin-bottom:4px}
+  .zodiac-sub{font-size:12px;color:rgba(255,255,255,.6);margin-bottom:14px}
+  .gem-row{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-left:3px solid #d4505c;border-radius:8px;padding:10px 12px;margin-bottom:8px}
+  .gem-icon{font-size:20px}
+  .gem-label{font-size:11px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.06em}
+  .gem-val{font-size:14px;font-weight:600;color:white}
+
+  .bday-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #EDF0F5;font-size:13px}
+  .bday-row:last-child{border-bottom:none}
+  .bday-date{background:var(--red-light);color:var(--red-deep);font-size:11px;font-weight:600;padding:3px 8px;border-radius:20px}
+
+  .pop-chip:nth-child(even){background:var(--red-light);color:var(--red-deep)}
+  .pop-chip{display:inline-flex;align-items:center;gap:6px;background:#EEF3FB;color:#1A3A5C;font-size:12px;font-weight:500;padding:5px 12px;border-radius:20px;margin:3px}
+
+  .fact-item{display:flex;align-items:flex-start;gap:8px;padding:6px 0;font-size:13px;border-bottom:1px solid #EDF0F5}
+  .fact-item:last-child{border-bottom:none}
+  .fact-dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex-shrink:0;margin-top:6px}
+  .fact-item:nth-child(even) .fact-dot{background:var(--forest)}
+
+  .trivia-box{background:#F0F4F9;border-radius:8px;padding:12px 14px;margin-top:10px;border-left:3px solid var(--red)}
+  .trivia-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin-bottom:6px}
+  .trivia-q{font-weight:600;color:#0F2744;font-size:13px;margin-bottom:4px}
+  .trivia-a{font-size:13px;color:#1A2744}
+
+  .footer{text-align:center;padding:20px;font-size:12px;color:#8a8576;margin-top:8px;border-top:2px solid var(--red-light)}
+
+  @media(max-width:600px){
+    .grid2{grid-template-columns:1fr}
+    .pub-title{font-size:36px}
+    .nav-inner{padding:0 16px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="https://psmedcenter.sharepoint.com/sites/RHCTeamSpace/SitePages/Home.aspx" class="nav-home">&#127968; RHC Today</a>
+    <a href="https://jblaise1310.github.io/rhc-today/clinic-operations.html" class="nav-link">Clinic Operations</a>
+    <a href="https://jblaise1310.github.io/rhc-today/communication.html" class="nav-link">Communication</a>
+    <a href="https://jblaise1310.github.io/rhc-today/goals-kpis.html" class="nav-link">Goals &amp; KPIs</a>
+    <a href="https://jblaise1310.github.io/rhc-today/pto-planning.html" class="nav-link">PTO Planning</a>
+    <a href="https://jblaise1310.github.io/rhc-today/quick-reference.html" class="nav-link">Quick Reference</a>
+    <a href="https://jblaise1310.github.io/rhc-today/staffing-updates.html" class="nav-link">Staffing</a>
+    <a href="https://jblaise1310.github.io/rhc-today/survey-readiness.html" class="nav-link">Survey Readiness</a>
+    <a href="https://jblaise1310.github.io/rhc-today/team_cultures.html" class="nav-link active">Team Culture</a>
+    <a href="https://jblaise1310.github.io/rhc-today/training-resources.html" class="nav-link">Training</a>
+    <a href="https://jblaise1310.github.io/rhc-today/workflows-policy.html" class="nav-link">Workflows &amp; Policy</a>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="candy" aria-hidden="true"></div>
+  <div class="snow" aria-hidden="true"><span>❄</span><span>❅</span><span>❄</span><span>❆</span><span>❅</span><span>❄</span></div>
+  <div class="pub-label">RHC Team Culture</div>
+  <div class="pub-title">Dec<span>ember</span></div>
+  <div class="pub-sub">2026 Monthly Edition</div>
+  <div class="pub-date">Pagosa Springs Rural Health Clinic · Brought to you by your admin team</div>
+  <div class="theme-pills">
+    <span class="theme-pill red">🎄 Holiday Cheer</span>
+    <span class="theme-pill">❄️ Winter Wonderland</span>
+    <span class="theme-pill red">🎁 Season of Giving</span>
+    <span class="theme-pill">🎂 Birthdays</span>
+  </div>
+</div>
+
+<!-- HOLIDAY NOTE -->
+<div class="thanks-hero">
+  <div class="thanks-title">🎁 Happy Holidays, RHC Team</div>
+  <div class="thanks-text">This has been a big year for our clinic. New teammates joined us, new providers are settling in, and our team kept showing up for our patients and for each other. Thank you for all of it. Whatever you celebrate this season, we hope December brings you warm kitchens, good company, plenty of rest, and a little bit of magic. Happy holidays from all of us.</div>
+</div>
+
+<!-- HOLIDAY STORY -->
+<div class="story-card">
+  <div class="story-eyebrow">🎄 A December Story</div>
+  <div class="story-title">The Night the Supply Closet <em>Elves</em> Showed Up</div>
+  <div class="story-body">
+    <p>It was the week before the holidays, the kind of December morning when the mountains wore fresh snow and the waiting room smelled like peppermint and coffee. Someone opened the supply closet to grab a box of gloves and stopped in the doorway. The gloves were sorted by size. The tongue depressors had been stacked into a tiny, perfect tower. And on top of the otoscope charger sat a very small red hat.</p>
+    <p>Nobody saw a thing, but strange and wonderful things kept happening. The exam table paper was perfectly smooth. Every blood pressure cuff had been wiped down and lined up by size. The label maker had printed a little strip that said, "You are doing great."</p>
+    <div class="story-divider">❄️ 🎄 ❄️</div>
+    <p>The staff had theories. Maybe it was the evening cleaning crew. Maybe it was a provider with too much holiday energy. Then on Thursday, someone found a tiny green hat on the top shelf, next to half a sugar cookie and a thank-you note in very small handwriting: "Your clinic works hard all year. We thought you could use a hand. Love, the Supply Closet Elves."</p>
+    <p>The team decided not to investigate any further. That night, they left a plate of cookies on the shelf with a note of their own: "Thank you. Please restock the 4x4 gauze."</p>
+    <div class="story-divider">🍪 ⭐ 🍪</div>
+    <p>In the morning, the cookies were gone, the gauze was restocked, and the label maker had printed one last message: "Happy holidays. See you next year."</p>
+    <p>Maybe the elves are real. Or maybe they are the people we work with every day, the ones who stay a few minutes late, restock the rooms, and make each other's shifts a little easier. Either way, the holidays are a good time to say thank you.</p>
+    <div class="story-note">This story is entirely fictional. No elves were added to the staffing schedule.</div>
+  </div>
+</div>
+
+<!-- ZODIAC + BIRTHDAYS -->
+<div class="grid2">
+  <div class="zodiac-card">
+    <div class="zodiac-title">December Zodiac Signs</div>
+    <div class="zodiac-sub">The stars of December</div>
+    <div style="margin-bottom:10px;font-size:13px;color:rgba(255,255,255,.85)">Sagittarius (Dec 1 to 21)<br><span style="opacity:.75">Capricorn (Dec 22 to 31)</span></div>
+    <div class="gem-row"><div class="gem-icon">💎</div><div><div class="gem-label">Birthstone</div><div class="gem-val">Turquoise &amp; Tanzanite</div></div></div>
+    <div class="gem-row"><div class="gem-icon">🌸</div><div><div class="gem-label">Birth Flower</div><div class="gem-val">Narcissus &amp; Holly</div></div></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h2>🎂 December Birthdays</h2><p>2 team members celebrating this month</p></div>
+    <div class="card-body">
+      <div class="bday-row"><div><div style="font-weight:600">AMADA</div><div style="font-size:11px;color:#6B7280">Specialist: Referral · Referrals Team</div></div><span class="bday-date">Dec 4 🎉</span></div>
+      <div class="bday-row"><div><div style="font-weight:600">MADILYN</div><div style="font-size:11px;color:#6B7280">RN: Clinic · As Assigned Team</div></div><span class="bday-date">Dec 5 🎉</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- FAMOUS BIRTHDAYS -->
+<div class="card" style="margin-top:16px">
+  <div class="card-header"><h2>🌟 Born in December: Famous Birthdays</h2><p>Some well-known faces who share your birth month</p></div>
+  <div class="card-body">
+    <span class="pop-chip">⭐ Taylor Swift</span>
+    <span class="pop-chip">⭐ Brad Pitt</span>
+    <span class="pop-chip">⭐ Jay-Z</span>
+    <span class="pop-chip">⭐ Billie Eilish</span>
+    <span class="pop-chip">⭐ Britney Spears</span>
+    <span class="pop-chip">⭐ Jake Gyllenhaal</span>
+  </div>
+</div>
+
+<!-- DAYS TO CELEBRATE -->
+<div class="card">
+  <div class="card-header"><h2>📅 Days to Celebrate in December</h2></div>
+  <div class="card-body">
+    <div class="fact-item"><div class="fact-dot"></div><span>💛 Giving Tuesday: Tuesday, December 1</span></div>
+    <div class="fact-item"><div class="fact-dot"></div><span>🎗️ World AIDS Day: Tuesday, December 1</span></div>
+    <div class="fact-item"><div class="fact-dot"></div><span>🕎 Hanukkah: begins at sundown Friday, December 4 and runs through December 12</span></div>
+    <div class="fact-item"><div class="fact-dot"></div><span>🇺🇸 Pearl Harbor Remembrance Day: Monday, December 7</span></div>
+    <div class="fact-item"><div class="fact-dot"></div><span>🌅 Winter Solstice: Monday, December 21, the shortest day of the year</span></div>
+    <div class="fact-item"><div class="fact-dot"></div><span>🎄 Christmas Day: Friday, December 25</span></div>
+    <div class="fact-item"><div class="fact-dot"></div><span>🕯️ Kwanzaa: December 26 through January 1</span></div>
+    <div class="fact-item"><div class="fact-dot"></div><span>🎆 New Year's Eve: Thursday, December 31</span></div>
+  </div>
+</div>
+
+<!-- DID YOU KNOW -->
+<div class="card">
+  <div class="card-header"><h2>❄️ December: Did You Know?</h2></div>
+  <div class="card-body">
+    <p style="font-size:13px;color:#1A2744;line-height:1.6;margin-bottom:12px;">December comes from the Latin word "decem," meaning ten. It was the tenth month of the ancient Roman calendar, back when the year began in March.</p>
+    <div class="fact-item"><div class="fact-dot"></div><span>🌅 On the winter solstice, Pagosa Springs gets only about nine and a half hours of daylight. After that, the days slowly start getting longer again.</span></div>
+    <div class="fact-item"><div class="fact-dot"></div><span>🎄 Decorating evergreen trees in winter goes back hundreds of years, and the modern Christmas tree tradition is usually traced to Germany.</span></div>
+    <div class="fact-item"><div class="fact-dot"></div><span>💡 The first string of electric Christmas lights was made in 1882 by Edward Johnson, a colleague of Thomas Edison.</span></div>
+    <div class="fact-item"><div class="fact-dot"></div><span>🌺 Poinsettias are native to Mexico and are named after Joel Poinsett, the first US ambassador to Mexico. National Poinsettia Day is December 12.</span></div>
+    <div class="trivia-box">
+      <div class="trivia-label">December Trivia</div>
+      <div class="trivia-q">Which colorful holiday plant is native to Mexico and is one of the most popular potted plants sold in December?</div>
+      <div class="trivia-a">Answer: The poinsettia.</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">RHC Team Culture Page · December 2026 · 🎄 Happy Holidays from your admin team ❄️</div>
+
+</div>
+</body>
+</html>
