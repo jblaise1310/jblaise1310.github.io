@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RHC PTO Planning 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1a7a6e; --teal-light: #e8f5f3; --teal-mid: #2a9d8e;
+    --navy: #1c2d40; --gold: #e9a84c; --gold-light: #fdf6ea;
+    --rose: #d95f5f; --rose-light: #fdf0f0; --sage: #6b8f71; --sage-light: #eef4ef;
+    --orange: #e8792a; --orange-light: #fdf0e6;
+    --text: #2c3840; --muted: #6b7c85; --border: #dde8e6; --white: #fff; --bg: #f5f7f6;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+
+    /* NAV */
+  nav{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:4px;height:52px;overflow-x:auto;}
+  .nav-logo{font-family:'DM Serif Display',serif;font-size:15px;color:var(--navy);margin-right:20px;white-space:nowrap;flex-shrink:0;}
+  .nav-home{font-family:'DM Serif Display',serif;font-size:14px;color:var(--navy);margin-right:8px;white-space:nowrap;flex-shrink:0;text-decoration:none;padding:6px 12px;border-radius:7px;border:1px solid var(--border);transition:background .15s;}
+  .nav-home:hover{background:var(--teal-light);}
+  .nav-link{font-size:13px;font-weight:500;padding:6px 12px;border-radius:7px;color:var(--muted);text-decoration:none;transition:background .15s,color .15s;white-space:nowrap;flex-shrink:0;}
+  .nav-link:hover{background:var(--teal-light);color:var(--teal);}
+  .nav-link.active{background:var(--teal-light);color:var(--teal);font-weight:600;}
+
+  /* HEADER - winter */
+  header {
+    background: linear-gradient(160deg, #12263a 0%, #1f4766 50%, #0f2233 100%);
+    position:relative; overflow:hidden;
+  }
+  header .sun { display:none; }
+  header::after {
+    content:'';
+    position:absolute; bottom:0; left:0; right:0; height:40px;
+    background:linear-gradient(to top, rgba(245,247,246,.2), transparent);
+  }
+  .header-inner { max-width:1100px; margin:0 auto; padding:52px 32px 48px; position:relative; z-index:1; }
+  .header-tag { display:inline-block; background:rgba(255,255,255,.22); color:rgba(255,255,255,.95); font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; padding:4px 12px; border-radius:20px; margin-bottom:16px; }
+  header h1 { font-family:'DM Serif Display',serif; font-size:clamp(28px,5vw,48px); color:var(--white); line-height:1.12; margin-bottom:14px; text-shadow:0 2px 12px rgba(0,0,0,.15); }
+  header h1 em { font-style:italic; color:#f9c96a; }
+  header p { color:rgba(255,255,255,.88); font-size:15px; max-width:560px; line-height:1.7; }
+  .header-emoji-row { display:flex; gap:10px; margin-top:24px; flex-wrap:wrap; }
+  .header-emoji { background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.25); border-radius:30px; padding:7px 16px; font-size:14px; color:white; display:flex; align-items:center; gap:6px; }
+
+  /* MAIN */
+  main { max-width:1100px; margin:0 auto; padding:40px 32px 80px; }
+
+  .section-label { display:flex; align-items:center; gap:12px; margin-bottom:20px; margin-top:52px; }
+  .section-label:first-child { margin-top:0; }
+  .section-label h2 { font-size:11px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--muted); white-space:nowrap; }
+  .section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  /* SUMMER VIBES BANNER */
+  .summer-banner {
+    background: linear-gradient(135deg, #eef5fb 0%, #dde9f4 100%);
+    border: 1px solid #a9c4dc;
+    border-radius:16px;
+    padding:28px 32px;
+    margin-bottom:0;
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap:16px;
+  }
+  .summer-tile {
+    text-align:center;
+    padding:20px 12px;
+    background:white;
+    border-radius:12px;
+    border:1px solid #bcd0e2;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .summer-tile:hover { transform:translateY(-3px); box-shadow:0 6px 20px rgba(90,45,10,.12); }
+  .summer-tile-icon { font-size:36px; margin-bottom:10px; }
+  .summer-tile-title { font-family:'DM Serif Display',serif; font-size:17px; color:var(--navy); margin-bottom:6px; }
+  .summer-tile-text { font-size:14px; color:var(--muted); line-height:1.6; }
+
+  /* STEPS CARD */
+  .steps-card { background:var(--white); border-radius:16px; border:1px solid var(--border); overflow:hidden; margin-bottom:16px; }
+  .steps-header { background:linear-gradient(135deg, var(--orange) 0%, #c44a0a 100%); padding:28px 32px; }
+  .steps-header h3 { font-family:'DM Serif Display',serif; font-size:22px; color:white; margin-bottom:6px; }
+  .steps-header p { font-size:14px; color:rgba(255,255,255,.85); }
+  .steps-row { display:flex; padding:24px 32px; gap:0; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+  .step { flex:1; text-align:center; padding:14px 8px; position:relative; min-width:120px; }
+  .step::after { content:'→'; position:absolute; right:-4px; top:50%; transform:translateY(-50%); color:var(--border); font-size:18px; }
+  .step:last-child::after { display:none; }
+  .step-num { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background:var(--orange-light); color:var(--orange); font-size:18px; font-weight:700; margin-bottom:8px; }
+  .step-label { font-size:12px; font-weight:700; color:var(--orange); letter-spacing:.5px; margin-bottom:3px; }
+  .step-desc { font-size:12px; color:var(--muted); }
+
+  /* BENEFITS ROW */
+  .benefits-row { display:grid; grid-template-columns:repeat(3,1fr); gap:0; }
+  .benefit { padding:20px 24px; border-right:1px solid var(--border); }
+  .benefit:last-child { border:none; }
+  .benefit-icon { font-size:22px; margin-bottom:8px; }
+  .benefit-title { font-size:13px; font-weight:600; color:var(--navy); margin-bottom:4px; }
+  .benefit-desc { font-size:12px; color:var(--muted); line-height:1.5; }
+
+  /* TABLE */
+  .table-wrap { overflow-x:auto; padding:0 32px 28px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  thead th { text-align:left; padding:10px 14px; font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--muted); border-bottom:2px solid var(--border); }
+  tbody tr { border-bottom:1px solid #f0f4f3; transition:background .15s; }
+  tbody tr:hover { background:#fdf6ee; }
+  tbody td { padding:10px 14px; color:var(--text); }
+  tbody td:first-child { font-weight:600; color:var(--navy); }
+  .current-month td { background:#fff8ed; }
+  .current-month td:first-child { color:var(--orange); }
+  .past-month td { color:#b0bec5; }
+  .past-month td:first-child { color:#b0bec5; }
+  .now-badge { display:inline-block; font-size:10px; font-weight:700; background:var(--orange); color:white; padding:1px 7px; border-radius:10px; margin-left:6px; vertical-align:middle; }
+  .summer-badge { display:inline-block; font-size:10px; font-weight:700; background:#fff0d0; color:#b07a1a; padding:1px 7px; border-radius:10px; margin-left:6px; vertical-align:middle; }
+
+  /* NOTICE */
+  .notice { display:flex; gap:14px; align-items:flex-start; padding:18px 20px; border-radius:12px; font-size:14px; }
+  .notice-icon { font-size:22px; flex-shrink:0; margin-top:1px; }
+  .notice-orange { background:var(--orange-light); border:1px solid #f5c898; }
+  .notice-gold  { background:var(--gold-light); border:1px solid #f0d5a0; }
+  .notice p { color:var(--text); line-height:1.6; }
+
+  footer { background:var(--navy); color:#a8bfc7; text-align:center; padding:24px 32px; font-size:13px; }
+  footer strong { color:white; }
+  footer a { color:#7dd4ca; text-decoration:none; }
+
+  @media(max-width:700px) {
+    main { padding:24px 16px 60px; }
+    .header-inner { padding:36px 20px 36px; }
+    .summer-banner { grid-template-columns:1fr 1fr; }
+    .steps-row { gap:8px; }
+    .step { min-width:80px; }
+    .benefits-row { grid-template-columns:1fr; }
+    .benefit { border-right:none; border-bottom:1px solid var(--border); }
+    .steps-header, .table-wrap { padding-left:20px; padding-right:20px; }
+    .nav-inner { padding:0 16px; }
+  }
+
+/* GUIDELINES */
+#guidelines{font-family:Arial,Helvetica,sans-serif;color:#222;font-size:14px;line-height:1.5}
+#guidelines .g-body{padding:8px 28px 24px}
+#guidelines .g-title{font-size:22px;color:#1c2d40;margin:6px 0 4px;font-family:Arial,Helvetica,sans-serif}
+#guidelines .sub{color:#6b7c85;font-size:12px;margin-bottom:16px;border-bottom:3px solid #e9a84c;padding-bottom:10px}
+#guidelines h2{font-size:17px;color:#fff;background:#1c2d40;margin:26px 0 10px;padding:8px 14px;border-radius:6px;border-left:8px solid #e9a84c;break-after:avoid}
+#guidelines h3{font-size:14px;color:#1c2d40;background:#f3ead8;margin:14px 0 4px;padding:4px 10px;border-radius:4px;break-after:avoid}
+#guidelines p{margin:4px 0 8px}
+#guidelines ul{padding:8px 12px 8px 32px;background:#f5f8fa;border:1px solid #e1e8ee;border-radius:6px;margin:4px 0 8px}
+#guidelines ul ul{background:#fff;margin:6px 0 2px}
+#guidelines li{margin-bottom:3px}
+#guidelines .box{background:#eef5f3;border-left:4px solid #1a7a6e;padding:10px 14px;margin:10px 0;border-radius:4px;break-inside:avoid}
+#guidelines .key{background:#fdf6ea;border:1px solid #f0d5a0;border-left:4px solid #e9a84c;border-radius:4px;padding:10px 14px;margin:10px 0;break-inside:avoid}
+#guidelines li .key{margin:4px 0}
+#guidelines .timeline{display:flex;gap:8px;margin:10px 0;break-inside:avoid}
+#guidelines .timeline div{flex:1;background:#eef5f3;border:1px solid #1a7a6e;border-radius:8px;text-align:center;padding:8px 4px;font-size:13px}
+#guidelines .timeline b{display:block;color:#1c2d40;font-size:15px}
+#guidelines table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0;break-inside:avoid}
+#guidelines th,#guidelines td{border:1px solid #bbb;padding:5px 8px;text-align:center;font-size:13px}
+#guidelines thead th{background:#1c2d40;color:#fff;text-transform:none;letter-spacing:0}
+#guidelines tbody th{background:#e8eef4;text-align:left;color:#1c2d40}
+#guidelines tbody td{color:#222;font-weight:400}
+#guidelines tbody tr:nth-child(even) td{background:#f5f8fa}
+#guidelines tbody tr:hover{background:none}
+details.g-details>summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 22px;font-weight:600;color:var(--navy);}
+details.g-details>summary::-webkit-details-marker{display:none}
+.g-btn{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.g-btn.gold{background:var(--gold);color:var(--navy)}
+@page{size:letter;margin:.7in .75in}
+@media print{
+  body.print-g nav,body.print-g header,body.print-g footer,body.print-g main>*:not(#guidelines-wrap),body.print-g .g-noprint,body.print-g details.g-details>summary{display:none!important}
+  body.print-g{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.print-g main{padding:0;max-width:none}
+  body.print-g #guidelines-wrap{border:0;box-shadow:none;margin:0}
+  body.print-g #guidelines .g-body{padding:0;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+        <div class="nav-inner">
+    <a href="https://psmedcenter.sharepoint.com/sites/RHCTeamSpace/SitePages/Home.aspx" class="nav-home">&#127968; RHC Today</a>
+    <a href="https://jblaise1310.github.io/rhc-today/clinic-operations.html" class="nav-link">Clinic Operations</a>
+    <a href="https://jblaise1310.github.io/rhc-today/communication.html" class="nav-link">Communication</a>
+    <a href="https://jblaise1310.github.io/rhc-today/goals-kpis.html" class="nav-link">Goals &amp; KPIs</a>
+    <a href="https://jblaise1310.github.io/rhc-today/pto-planning.html" class="nav-link active">PTO Planning</a>
+    <a href="https://jblaise1310.github.io/rhc-today/quick-reference.html" class="nav-link">Quick Reference</a>
+    <a href="https://jblaise1310.github.io/rhc-today/staffing-updates.html" class="nav-link">Staffing</a>
+    <a href="https://jblaise1310.github.io/rhc-today/survey-readiness.html" class="nav-link">Survey Readiness</a>
+    <a href="https://jblaise1310.github.io/rhc-today/team_cultures.html" class="nav-link">Team Culture</a>
+    <a href="https://jblaise1310.github.io/rhc-today/training-resources.html" class="nav-link">Training</a>
+    <a href="https://jblaise1310.github.io/rhc-today/workflows-policy.html" class="nav-link">Workflows &amp; Policy</a>
+  </div>
+</nav>
+
+<header>
+  <div class="sun"></div>
+  <div class="header-inner">
+    <div class="header-tag">RHC Internal · 2027</div>
+    <h1>Happy New Year!<br><em>Plan Your Time Off</em></h1>
+    <p>Fresh snow, long weekends, ski days, and a brand new year of plans. Winter is full of reasons to take time off. Use the "8–6–4–2" timeline to lock in your plans and keep coverage smooth for everyone.</p>
+    <div class="header-emoji-row">
+      <div class="header-emoji">⛷️ Ski Days</div>
+      <div class="header-emoji">❄️ Winter Getaways</div>
+      <div class="header-emoji">♨️ Hot Springs Soaks</div>
+      <div class="header-emoji">🎉 New Year Fresh Start</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- CALL-IN PROTOCOL -->
+  <div style="background:var(--navy);border-radius:14px;padding:24px 28px;margin-bottom:28px;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#7dd4ca;margin-bottom:12px;">📞 Daily Call-In Protocol</div>
+    <p style="font-size:14px;color:rgba(255,255,255,.9);line-height:1.75;margin-bottom:16px;">If you are unable to make your shift, you must notify the team <strong style="color:white;">at least 1 hour before your shift starts.</strong> Please contact all of the following:</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:16px;">
+      <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:12px 16px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7dd4ca;margin-bottom:4px;">Jo Blaise</div>
+        <div style="font-size:13px;color:white;">Clinic Manager</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:2px;">Off on Wednesdays</div>
+      </div>
+      <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:12px 16px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7dd4ca;margin-bottom:4px;">Vicki Goeckner</div>
+        <div style="font-size:13px;color:white;">Director of Clinic Operations</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:2px;">Off on Fridays</div>
+      </div>
+      <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:12px 16px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7dd4ca;margin-bottom:4px;">Megan</div>
+        <div style="font-size:13px;color:white;">Scheduling</div>
+      </div>
+      <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:12px 16px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7dd4ca;margin-bottom:4px;">Team RN</div>
+        <div style="font-size:13px;color:white;">Your assigned team nurse</div>
+      </div>
+    </div>
+    <div style="background:rgba(233,168,76,.15);border:1px solid rgba(233,168,76,.3);border-radius:8px;padding:12px 16px;font-size:13px;color:rgba(255,255,255,.8);">
+      ⚠️ <strong style="color:#E8B422;">Please note:</strong> When Jo is out on Wednesdays, contact Vicki. When Vicki is out on Fridays, contact Jo. Always notify Megan and your Team RN regardless of the day.
+    </div>
+
+    <div style="background:rgba(125,212,202,.14);border:1px solid rgba(125,212,202,.35);border-radius:8px;padding:14px 16px;margin-top:12px;font-size:14px;color:rgba(255,255,255,.92);line-height:1.7;">
+      🕓 <strong style="color:#7dd4ca;">If you are out unexpectedly:</strong> inform the Lead RN and Clinic Manager (or Director) <strong style="color:white;">by 4:00 pm that day</strong> whether you will work the next day. If you are a member of a Team, you also need to include your Team RN in your notification of your status.
+    </div>
+  </div>
+
+  <!-- WINTER ACTIVITIES -->
+  <div class="section-label"><h2>Winter: Make the Most of It</h2></div>
+
+  <div class="summer-banner">
+    <div class="summer-tile">
+      <div class="summer-tile-icon">⛷️</div>
+      <div class="summer-tile-title">Powder Days</div>
+      <div class="summer-tile-text">Wolf Creek is close and the snow is deep. Take a long weekend and get out on the mountain.</div>
+    </div>
+    <div class="summer-tile">
+      <div class="summer-tile-icon">❄️</div>
+      <div class="summer-tile-title">Winter Getaways</div>
+      <div class="summer-tile-text">Beat the cold or embrace it. Plan a trip now so your time off and coverage line up.</div>
+    </div>
+    <div class="summer-tile">
+      <div class="summer-tile-icon">♨️</div>
+      <div class="summer-tile-title">Hot Springs Soak</div>
+      <div class="summer-tile-text">Nothing beats a steamy soak on a snowy day. Treat yourself to a restful day off.</div>
+    </div>
+    <div class="summer-tile">
+      <div class="summer-tile-icon">🎉</div>
+      <div class="summer-tile-title">Fresh Start</div>
+      <div class="summer-tile-text">A new year is the perfect time to plan ahead. Request your spring and summer time off early.</div>
+    </div>
+  </div>
+
+  <div style="background:var(--white);border-radius:12px;border:1px solid #f0d5a0;border-left:4px solid var(--orange);padding:16px 20px;margin-top:12px;display:flex;gap:12px;align-items:flex-start;">
+    <span style="font-size:20px;flex-shrink:0;">📲</span>
+    <p style="font-size:14px;color:#4a5c65;line-height:1.65;"><strong style="color:var(--navy);">All PTO requests must be entered directly into Paycom.</strong> Please do not submit PTO requests through Megan. This helps us avoid scheduling conflicts and ensures your request is properly reviewed and approved.</p>
+  </div>
+
+
+
+  <!-- HOW IT WORKS -->
+  <div class="section-label"><h2>How the Timeline Works</h2></div>
+
+  <div class="steps-card">
+    <div class="steps-header">
+      <h3>The "8–6–4–2" PTO Planning Model</h3>
+      <p>A predictable four-step process so everyone can plan with confidence and coverage gaps are caught early.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step">
+        <div class="step-num">8</div>
+        <div class="step-label">Weeks Before</div>
+        <div class="step-desc">Schedule sign-up opens</div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-label">Weeks Before</div>
+        <div class="step-desc">PTO requests are due</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-label">Weeks Before</div>
+        <div class="step-desc">Sign-up closes</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-label">Weeks Before</div>
+        <div class="step-desc">Final schedule published</div>
+      </div>
+    </div>
+    <div class="benefits-row">
+      <div class="benefit">
+        <div class="benefit-icon">👀</div>
+        <div class="benefit-title">Visibility for You</div>
+        <div class="benefit-desc">Plan your PTO based on real shift options before the schedule is locked.</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">⚖️</div>
+        <div class="benefit-title">Fairness for Everyone</div>
+        <div class="benefit-desc">Requests are reviewed and approved on a level playing field.</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon">📆</div>
+        <div class="benefit-title">Predictability</div>
+        <div class="benefit-desc">Everyone knows exactly when to expect their final schedule.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="section-label"><h2>2027 Request Schedule</h2></div>
+
+  <div class="steps-card">
+    <div class="table-wrap" style="padding-top:20px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Sign-Up Opens</th>
+            <th>Request Due</th>
+            <th>Sign-Up Closes</th>
+            <th>Schedule Published</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="past-month"><td>December</td><td>Oct 1, 2026</td><td>Oct 15, 2026</td><td>Nov 1, 2026</td><td>Nov 15, 2026</td></tr>
+          <tr class="current-month"><td>January 2027 <span class="now-badge">NOW</span></td><td>Nov 1, 2026</td><td>Nov 15, 2026</td><td>Dec 1, 2026</td><td>Dec 15, 2026</td></tr>
+          <tr><td>February 2027</td><td>Dec 1, 2026</td><td>Dec 15, 2026</td><td>Jan 1, 2027</td><td>Jan 15, 2027</td></tr>
+          <tr><td>March 2027</td><td>Jan 1, 2027</td><td>Jan 15, 2027</td><td>Feb 1, 2027</td><td>Feb 15, 2027</td></tr>
+          <tr><td>April 2027</td><td>Feb 1, 2027</td><td>Feb 15, 2027</td><td>Mar 1, 2027</td><td>Mar 15, 2027</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="notice notice-gold" style="margin-top:8px;">
+    <span class="notice-icon">💡</span>
+    <p>All requests must be submitted directly in <strong>Paycom</strong>. Managers cannot add PTO on your behalf.</p>
+  </div>
+
+  <div style="background:var(--white);border-radius:14px;border:1px solid var(--border);padding:26px 30px;margin-top:16px;border-left:4px solid var(--teal-mid);">
+    <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;">A Note on Schedule Adherence</div>
+    <p style="font-size:14px;color:#4a5c65;line-height:1.75;margin-bottom:12px;">This schedule exists so that you can plan your time off with confidence, and so that we can build a staffing plan that works for everyone. When the schedule closes, we ask that you do your best to honor the shifts you are on. We know that life happens, and we will always work with you through genuine emergencies.</p>
+    <p style="font-size:14px;color:#4a5c65;line-height:1.75;">We want every team member to be able to take the planned PTO they've requested and earned. That only works when we can count on each other to show up as scheduled. Thank you for your commitment to the team and to our patients.</p>
+  </div>
+
+  <!-- PTO GUIDELINES (printable) -->
+  <div class="section-label g-noprint"><h2>PTO Request Guidelines 2027</h2></div>
+  <div id="guidelines-wrap" class="steps-card" style="overflow:visible;">
+    <details class="g-details" id="g-details">
+      <summary>
+        <span>📄 Read the full PTO Request Guidelines (click to open or close)</span>
+        <button type="button" class="g-btn gold g-noprint" onclick="printGuidelines(event)">🖨️ Print Guidelines</button>
+      </summary>
+      <div id="guidelines"><div class="g-body">
+<h1 class="g-title">Welcome to our clinic's Paid Time Off (PTO) and Scheduling Guidelines!</h1>
+<div class="sub">RHC Primary Care Clinic &nbsp;|&nbsp; 2027 Edition &nbsp;|&nbsp; Dated: 12/22/26</div>
+
+<p>We know that time away from work is important for your well-being, rest, and personal life. Our goal is to create a fair and transparent process for managing time-off requests so that everyone has a chance to plan time away while we continue to provide safe, high-quality care for our patients.</p>
+<p>These guidelines are here to support a healthy work-life balance and help us all work together smoothly as a team.</p>
+<div class="box"><strong>This is not a rigid or one-size-fits-all guideline.</strong> We are always open to talking with you and considering your personal PTO needs on a case-by-case basis. Please don't hesitate to reach out if you need flexibility or have unique circumstances.</div>
+<p>Please take a moment to review the following guidelines so we can keep things clear and fair to everyone.</p>
+
+<h2>1. PTO Request Submission Guidelines</h2>
+<div class="timeline">
+<div><b>Sign-Up Opens</b>8 weeks in advance</div>
+<div><b>Submit PTO Request</b>At least 6 weeks in advance</div>
+<div><b>Sign-Up Closes</b>4 weeks in advance</div>
+<div><b>Schedule Published</b>2 weeks in advance</div></div>
+<h3>Advance Notice</h3>
+<div class="key"><strong>Employees must submit PTO requests at least 6 weeks in advance.</strong></div>
+<h3>Unpaid Time Off (UTO) Requests</h3>
+<p>Requests for Unpaid Time Off (UTO) will be considered when an employee has exhausted their accrued PTO or is employed with a "pay in lieu of benefits" status. All UTO requests are subject to the same advance notice requirements, submission methods, approval timelines, and staffing availability standards as PTO requests.</p>
+<h3>Submission Method</h3>
+<div class="key">All PTO and UTO requests must be submitted directly in <strong>Paycom</strong>. Please do not submit requests through Megan, and note that managers cannot add PTO on your behalf. The Clinic Manager (Jo) and Lead RN (Megan Niederkorn) review new requests regularly.</div>
+<h3>Approval Timeline</h3>
+<p>Jo and Megan will review and respond to all PTO and UTO requests within <strong>2 weeks of submission</strong>, based on staffing availability.</p>
+<h3>Managing Competing Requests</h3>
+<p>If multiple requests are submitted for the same time period (e.g., Spring Break or non-holiday weeks), approvals will be granted <strong>on a first-come, first-served basis</strong>.</p>
+<h3>Clarification on HFWA Time</h3>
+<p>HFWA time for <strong>foreseeable</strong> events (e.g., a scheduled medical appointment) can be requested in advance using this process. For <strong>sudden or unplanned</strong> use of HFWA sick time, refer to the <em>Unplanned Absences (Call-Off Procedure)</em> section.</p>
+
+<h2>2. How We Will Prioritize and Approve Requests</h2>
+<p>All PTO and UTO requests will be reviewed based on the clinic's ability to maintain <strong>minimum safe staffing levels</strong>.</p>
+<ul><li>If multiple employees request the same time off and not all requests can be accommodated, <strong>first-come, first-served</strong> will apply.</li>
+<li>During <strong>holiday or summer vacation periods</strong>, a <strong>rotational system</strong> based on prior year approvals will be used to equitably distribute time off among all staff.</li></ul>
+
+<h2>3. Blackout Periods &amp; Holiday PTO</h2>
+<p>Some high-volume periods may be declared <strong>"blackout"</strong> dates where PTO is limited.</p>
+<h3>Week of the Holiday Requiring PTO</h3>
+<p>These are considered high-demand dates. Requests for these periods will follow a structured system:</p>
+<ul><li><strong>Holiday Preference Sheet:</strong> Staff will submit their preferred holiday dates each year.</li>
+<li><strong>Equitable Rotation:</strong> Management will prioritize staff who did not receive their preferred days off in the previous year.</li>
+<li><strong>Final Assignment:</strong> Approved holiday PTO will be posted alongside the monthly schedule.</li></ul>
+
+<h2>4. The Clinic Work Schedule &amp; Key Dates</h2>
+<p>To maintain clarity and consistency:</p>
+<ul><li><strong>PTO calendar requests are due six weeks in advance.</strong></li><li><strong>Monthly schedule is published 4 weeks in advance.</strong></li></ul>
+<table><thead><tr><th>Month Requesting</th><th>Sign-Up Opens</th><th>PTO Request Due</th><th>Sign-Up Closes</th><th>Schedule Published</th></tr></thead>
+<tbody>
+<tr><th scope='row'>January</th><td>11/01/26</td><td>11/15/26</td><td>12/01/26</td><td>12/15/26</td></tr>
+<tr><th scope='row'>February</th><td>12/01/26</td><td>12/15/26</td><td>01/01/27</td><td>01/15/27</td></tr>
+<tr><th scope='row'>March</th><td>01/01/27</td><td>01/15/27</td><td>02/01/27</td><td>02/15/27</td></tr>
+<tr><th scope='row'>April</th><td>02/01/27</td><td>02/15/27</td><td>03/01/27</td><td>03/15/27</td></tr>
+<tr><th scope='row'>May</th><td>03/01/27</td><td>03/15/27</td><td>04/01/27</td><td>04/15/27</td></tr>
+<tr><th scope='row'>June</th><td>04/01/27</td><td>04/15/27</td><td>05/01/27</td><td>05/15/27</td></tr>
+<tr><th scope='row'>July</th><td>05/01/27</td><td>05/15/27</td><td>06/01/27</td><td>06/15/27</td></tr>
+<tr><th scope='row'>August</th><td>06/01/27</td><td>06/15/27</td><td>07/01/27</td><td>07/15/27</td></tr>
+<tr><th scope='row'>September</th><td>07/01/27</td><td>07/15/27</td><td>08/01/27</td><td>08/15/27</td></tr>
+<tr><th scope='row'>October</th><td>08/01/27</td><td>08/15/27</td><td>09/01/27</td><td>09/15/27</td></tr>
+<tr><th scope='row'>November</th><td>09/01/27</td><td>09/15/27</td><td>10/01/27</td><td>10/15/27</td></tr>
+<tr><th scope='row'>December</th><td>10/01/27</td><td>10/15/27</td><td>11/01/27</td><td>11/15/27</td></tr>
+</tbody></table>
+
+<h2>5. Emergency Changes &amp; Flexible Shift Swaps</h2>
+<p>If an <strong>unexpected need</strong> arises after the schedule is posted:</p>
+<ul><li><strong>Emergency Absences:</strong> Include medical emergencies, bereavement, childcare/family crises, or jury duty.</li>
+<li><strong>Flexible Shift Swaps:</strong> You may arrange coverage for non-emergency time off as long as:
+<ul><li>The covering staff is fully qualified.</li>
+<li>Swap is <strong>approved in advance</strong> (at least 24 hours) by Jo or Megan.</li>
+<li>Swap is <strong>documented in writing</strong> and shared with management.</li>
+<li>It does <strong>not create overtime</strong> unless approved by leadership.</li></ul></li></ul>
+
+<h2>6. Unplanned Absences (Call-Off Procedure)</h2>
+<p>For sudden illness or emergencies:</p>
+<ul>
+<li>Notify the Lead RN (Megan Niederkorn) and the Clinic Manager (Jo) or Director (Vicki) <strong>at least 1 hour before your shift starts</strong>. If Jo is out on Wednesdays, contact Vicki. If Vicki is out on Fridays, contact Jo.</li>
+<li>If you are a member of a Team, you also need to notify your <strong>Team RN</strong>.</li>
+<li>You must <strong>receive confirmation</strong> (text or direct call). Voicemail or email is not sufficient.</li>
+<li>Include your expected return date in your update.</li>
+<li style="list-style:none;margin-left:-20px"><div class="key" style="margin:4px 0"><strong>If you are out unexpectedly, inform the Lead RN and Clinic Manager (or Director) by 4:00 pm that day whether you will work the next day.</strong> If you are a member of a Team, include your Team RN in your notification of your status.</div></li>
+<li>Absences over one day require a direct conversation with Jo.</li></ul>
+<h3>PTO/UTO Usage</h3>
+<div class="key">Unplanned absences must be covered using <strong>available PTO</strong> or, if exhausted, marked as <strong>UTO</strong> in alignment with hospital policy.</div>
+
+<p style="margin-top:18px">We appreciate your dedication and flexibility. These guidelines are designed to support a sustainable work environment where all staff are valued, and patient care remains uninterrupted.</p>
+<p><strong>Thank you for planning ahead and being proactive with your time off.</strong></p>
+<p><strong>Enjoy your PTO!</strong></p>
+
+        <p style="font-size:11px;color:#666;border-top:1px solid #ccc;padding-top:8px;margin-top:20px;">RHC Primary Care Clinic | PTO Request Guidelines 2027 | Dated: 12/22/26 | For internal use only</p>
+      </div></div>
+    </details>
+  </div>
+
+</main>
+
+<footer>
+  <p><strong>RHC PTO Planning 2027</strong> &nbsp;•&nbsp; For internal use only &nbsp;•&nbsp;
+  Also see: <a href="#guidelines-wrap">PTO Guidelines</a> &nbsp;|&nbsp; <a href="https://jblaise1310.github.io/rhc-today/staffing-updates.html">Staffing &amp; Schedules</a> &nbsp;|&nbsp; <a href="https://jblaise1310.github.io/rhc-today/workflows-policy.html">Workflows &amp; Policy</a></p>
+</footer>
+
+<script>
+function printGuidelines(e){
+  if(e){e.preventDefault();e.stopPropagation();}
+  var d=document.getElementById('g-details');var was=d.open;d.open=true;
+  document.body.classList.add('print-g');
+  window.onafterprint=function(){document.body.classList.remove('print-g');d.open=was;window.onafterprint=null;};
+  setTimeout(function(){window.print();},50);
+}
+</script>
+</body>
+</html>
