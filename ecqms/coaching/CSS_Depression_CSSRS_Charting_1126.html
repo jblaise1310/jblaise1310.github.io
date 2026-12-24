@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Depression and C-SSRS Charting: Primary Care Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12264A; --navy-mid:#1D3C6E; --teal:#12786B; --teal-tint:#E4F1EE;
+    --gold:#F0AE00; --gold-tint:#FFF3CC; --coral:#C8401C; --cream:#FBF7EF;
+    --ink:#17202E; --soft:#4F5B6B; --track:#DDE5EF; --line:#E3DCC9;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#D9E1EC;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);}
+  .sheet{max-width:760px;margin:28px auto;background:var(--cream);box-shadow:0 12px 40px rgba(18,38,74,.25);overflow:hidden;}
+
+  .header{background:linear-gradient(155deg,var(--navy) 0%,var(--navy-mid) 100%);padding:30px 44px 26px;position:relative;overflow:hidden;}
+  .header::after{content:"";position:absolute;right:-60px;top:-60px;width:210px;height:210px;border-radius:50%;background:rgba(240,174,0,.16);}
+  .clinic{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.03em;margin:0 0 10px;position:relative;}
+  .headline{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:38px;line-height:1.08;color:#fff;margin:0 0 12px;max-width:560px;position:relative;}
+  .subhead{font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.9);max-width:540px;margin:0;position:relative;}
+
+  .section{padding:26px 44px 0;}
+  .h2{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;color:var(--navy);margin:0 0 12px;}
+
+  /* status */
+  .stat-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 22px 16px;margin-bottom:12px;}
+  .stat-top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:10px;}
+  .stat-name{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;margin:0 0 2px;}
+  .stat-sub{font-size:12px;color:var(--soft);margin:0;}
+  .stat-fig{text-align:right;white-space:nowrap;}
+  .stat-num{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;line-height:1;color:var(--navy);}
+  .stat-num.gap{color:var(--coral);}
+  .stat-lbl{font-size:11px;font-weight:600;color:var(--soft);margin-top:3px;}
+  .bar{position:relative;height:18px;background:var(--track);border-radius:9px;}
+  .fill{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,var(--teal),#2FA08F);}
+  .fill.warn{background:linear-gradient(90deg,#E08A00,var(--gold));}
+  .goal{position:absolute;right:0;top:-5px;bottom:-5px;width:3px;background:var(--navy);border-radius:2px;}
+  .bar-labels{display:flex;justify-content:space-between;font-size:10.5px;color:var(--soft);margin-top:6px;font-weight:600;}
+  .note-src{font-size:10.5px;color:var(--soft);margin:2px 0 0;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .gh{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border-radius:7px;color:#fff;margin-bottom:8px;}
+  .gh.dep{background:var(--teal);} .gh.css{background:var(--navy-mid);}
+  .stat-card{padding:14px 16px 14px;margin-bottom:10px;}
+  .stat-name{font-size:13.5px !important;line-height:1.25;}
+  .stat-num{font-size:28px !important;}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .step{background:#fff;border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:10px;padding:16px 16px 14px;}
+  .step.s3{border-top-color:var(--gold);}
+  .step .n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:14px;align-items:center;justify-content:center;margin-bottom:8px;font-family:'Space Grotesk',sans-serif;}
+  .step h3{font-family:'Space Grotesk',sans-serif;font-size:16px;margin:0 0 6px;color:var(--navy);}
+  .step p,.step li{font-size:12.5px;line-height:1.45;color:#2B3544;margin:0 0 5px;}
+  .step ul{margin:0;padding-left:16px;}
+
+  /* ask */
+  .ask{margin:18px 44px 0;background:var(--gold);border-radius:12px;padding:18px 24px;display:flex;gap:18px;align-items:center;}
+  .ask .tag{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:rgba(255,255,255,.55);padding:5px 10px;border-radius:20px;white-space:nowrap;}
+  .ask p{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;line-height:1.25;color:var(--navy);}
+
+  /* two column entry */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .col{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+  .col .ch{padding:10px 16px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14.5px;color:#fff;}
+  .col.dep .ch{background:var(--teal);}
+  .col.css .ch{background:var(--navy-mid);}
+  .col .cb{padding:12px 16px 12px;}
+  .col .lab{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:0 0 4px;}
+  .col ol,.col ul{margin:0 0 10px;padding-left:18px;}
+  .col li{font-size:12.5px;line-height:1.45;margin-bottom:3px;color:#2B3544;}
+  .col p{font-size:12.5px;line-height:1.45;margin:0 0 10px;color:#2B3544;}
+  .path{font-family:'Inter',sans-serif;font-weight:700;color:var(--navy);}
+  .chip{display:inline-block;background:var(--gold-tint);border:1px solid #EBCB63;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600;color:#5A4300;}
+
+  .own{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .own div{border-radius:10px;padding:14px 16px;font-size:12.5px;line-height:1.5;}
+  .own .yes{background:var(--teal-tint);border:1px solid #B7D9D2;color:#0E4F46;}
+  .own .no{background:#FBE9E3;border:1px solid #EFC3B6;color:#7A2A12;}
+  .own b{font-family:'Space Grotesk',sans-serif;font-size:14px;display:block;margin-bottom:4px;}
+  .own ul{margin:0;padding-left:17px;}
+
+  .lifeline{margin:14px 44px 0;display:flex;align-items:center;gap:14px;background:var(--navy);border-radius:10px;padding:12px 20px;color:#fff;}
+  .lifeline .num{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:var(--gold);line-height:1;}
+  .lifeline span{font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.92);}
+
+  .footer{margin-top:18px;background:var(--navy);padding:14px 44px 16px;display:flex;justify-content:space-between;gap:16px;font-size:12px;color:rgba(255,255,255,.85);}
+  .footer b{color:var(--gold);}
+
+  @page{size:letter;margin:0;}
+  .col,.own div,.step,.stat-card,.ask,.lifeline{break-inside:avoid;}
+  @media print{
+    html,body{background:#fff;}
+    .sheet{margin:0 auto;box-shadow:none;max-width:none;width:100%;zoom:.9;}
+        *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="header">
+    <p class="clinic">Primary Care Clinic &nbsp;|&nbsp; Clinical Support Staff</p>
+    <h1 class="headline">Every positive screen gets a Communication Book entry.</h1>
+    <p class="subhead">Depression screen and C-SSRS.</p>
+  </div>
+
+  <div class="section">
+    <h2 class="h2">Where we are: November 2026</h2>
+    <div class="grid2">
+      <div>
+        <div class="gh dep">Depression screen</div>
+        <div class="stat-card">
+          <div class="stat-top"><div><p class="stat-name">Screened</p><p class="stat-sub">1,105 of 1,361 visits</p></div><div class="stat-fig"><div class="stat-num">81%</div></div></div>
+          <div class="bar"><div class="fill" style="width:81%"></div><div class="goal"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><div><p class="stat-name">Positive screens (5+) with a Communication Book entry</p><p class="stat-sub">57 of 77, 20 missing</p></div><div class="stat-fig"><div class="stat-num gap">74%</div></div></div>
+          <div class="bar"><div class="fill warn" style="width:74%"></div><div class="goal"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="gh css">C-SSRS</div>
+        <div class="stat-card">
+          <div class="stat-top"><div><p class="stat-name">Screened</p><p class="stat-sub">1,237 of 1,548 encounters</p></div><div class="stat-fig"><div class="stat-num">80%</div></div></div>
+          <div class="bar"><div class="fill" style="width:80%"></div><div class="goal"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top"><div><p class="stat-name">Positive screens with a Communication Book entry</p><p class="stat-sub">12 of 15, 3 missing</p></div><div class="stat-fig"><div class="stat-num gap">80%</div></div></div>
+          <div class="bar"><div class="fill warn" style="width:80%"></div><div class="goal"></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="note-src">Goal: 100% on every bar. Sources: CSS Depression Screening Workflow Adoption report and Zero Suicide monthly report (Clinic), November 2026.</p>
+  </div>
+
+ <div class="ask">
+    <span class="tag">Today's ask</span>
+    <p>Document the provider notification in the Communication Book for positive screens.</p>
+  </div>
+
+  <div class="section">
+    <h2 class="h2">What to enter</h2>
+    <div class="cols">
+      <div class="col dep">
+        <div class="ch">Depression screen</div>
+        <div class="cb">
+          <p class="lab">Score 5 or higher</p>
+          <ol>
+            <li><span class="path">Forms &rarr; Communication Book &rarr; Physician Communication Log</span></li>
+            <li>Date, time, provider notified</li>
+            <li>Reason: <span class="chip">Other: Positive Depression Screening</span></li>
+            <li>Green check mark to save</li>
+          </ol>
+          <p class="lab">Declines or unable</p>
+          <ol>
+            <li><span class="path">Forms &rarr; MIPS Quality Exclusions</span></li>
+            <li>Depression Screening, Adult or Adolescent, reason, sign</li>
+          </ol>
+        </div>
+      </div>
+      <div class="col css">
+        <div class="ch">C-SSRS</div>
+        <div class="cb">
+          <p class="lab">Any positive answer</p>
+          <ul>
+            <li>Tell the provider, then document it in the <span class="path">Communication Book</span>, dated to the encounter</li>
+            <li>To check: Documents, then the Communication Book row. Look for <span class="chip">Reason: Physician Notified</span></li>
+          </ul>
+          <p class="lab">Declines or unable</p>
+          <ul>
+            <li>C-SSRS Additional Information: <span class="chip">Refused Screening</span></li>
+            <li>Still tell the provider and log it</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span><b>Questions: Ask Vicki or Jo.</b></span>
+    <span>Prepared by Jo Blaise, RN-DNP &nbsp;|&nbsp; Manager: Clinic</span>
+  </div>
+</div>
+</body>
+</html>
