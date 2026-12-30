@@ -95,6 +95,7 @@
       .main { padding: 24px 20px 60px; }
     }
   </style>
+  <link rel="stylesheet" href="assets/theme.css" />
 </head>
 <body>
 
@@ -109,36 +110,7 @@
   </header>
 
   <div class="layout">
-    <nav class="sidebar" aria-label="Site navigation">
-      <div class="sidebar-section">
-        <span class="sidebar-label">Specialties</span>
-        <a class="nav-link" href="specialties/bh.html"><span class="nav-dot" style="background:var(--c-bh)"></span>Behavioral Health</a>
-        <a class="nav-link" href="specialties/general-surgery.html"><span class="nav-dot" style="background:var(--c-gen-surg)"></span>General Surgery</a>
-        <a class="nav-link" href="specialties/neurology.html"><span class="nav-dot" style="background:var(--c-neuro)"></span>Neurology</a>
-        <a class="nav-link" href="specialties/oncology.html"><span class="nav-dot" style="background:var(--c-onco)"></span>Oncology</a>
-        <a class="nav-link" href="specialties/orthopedics.html"><span class="nav-dot" style="background:var(--c-ortho)"></span>Orthopedics</a>
-        <a class="nav-link" href="specialties/pain.html"><span class="nav-dot" style="background:var(--c-pain)"></span>Pain Management</a>
-        <a class="nav-link" href="specialties/pt-ot.html"><span class="nav-dot" style="background:var(--c-pt-ot)"></span>PT / OT</a>
-        <a class="nav-link" href="specialties/pulmonary.html"><span class="nav-dot" style="background:var(--c-pulm)"></span>Pulmonary</a>
-      </div>
-      <hr class="sidebar-divider" />
-      <div class="sidebar-section">
-        <span class="sidebar-label">Special Processing</span>
-        <a class="nav-link special" href="special/va.html"><span class="nav-dot" style="background:var(--gold)"></span>VA Referrals</a>
-        <a class="nav-link special" href="special/workers-comp.html"><span class="nav-dot" style="background:var(--gold)"></span>Workers' Comp</a>
-      </div>
-      <hr class="sidebar-divider" />
-      <div class="sidebar-section">
-        <span class="sidebar-label">Resources</span>
-        <a class="nav-link" href="workflow.html"><span class="nav-dot" style="background:var(--teal)"></span>Workflow Overview</a>
-        <a class="nav-link" href="inbound-referrals.html"><span class="nav-dot" style="background:var(--teal)"></span>Inbound Referrals</a>
-        <a class="nav-link active" href="daily-fax-report.html"><span class="nav-dot" style="background:var(--teal)"></span>Daily Fax Report</a>
-        <a class="nav-link" href="report-request.html"><span class="nav-dot" style="background:var(--teal)"></span>Report Request</a>
-        <a class="nav-link" href="outbound-worklist.html"><span class="nav-dot" style="background:var(--teal)"></span>Outbound Worklist</a>
-        <a class="nav-link" href="home-health.html"><span class="nav-dot" style="background:var(--teal)"></span>Home Health</a>
-        <a class="nav-link" href="job-aid.html"><span class="nav-dot" style="background:var(--teal)"></span>Job Aid</a>
-      </div>
-      <hr class="sidebar-divider" />
+    <nav class="sidebar" id="site-nav" aria-label="Site navigation" data-root="">
       <div class="page-nav">
         <span class="page-nav-label">On this page</span>
         <a class="page-nav-link" href="#run-report">Run the Report</a>
@@ -148,6 +120,7 @@
         <a class="page-nav-link" href="#quickref">Quick Reference</a>
       </div>
     </nav>
+    <script src="assets/site.js"></script>
 
     <main class="main">
 
@@ -160,7 +133,7 @@
       <div class="page-header">
         <div class="page-eyebrow">Referral Specialist Workflow</div>
         <h1>Daily Fax Report</h1>
-        <p>Run each morning to check the status of faxes sent the previous day. Any faxes showing <strong style="color:#B2EBF2">Untransmitted</strong> must be verified and resent before they are considered processed.</p>
+        <p>Run each morning to check the status of faxes sent the previous day. Any faxes showing <strong style="color:#C8DDE8">Untransmitted</strong> must be verified and resent before they are considered processed.</p>
       </div>
 
       <div class="callout info">
@@ -263,7 +236,7 @@
 
       <p class="section-heading" id="quickref">Quick Reference Checklist</p>
       <div class="qr-card">
-        <h3>&#9997; Daily Fax Report Checklist</h3>
+        <h3>Daily Fax Report Checklist</h3>
         <ul>
           <li>Open <strong>DA2 App</strong> in Cerner &rarr; search <strong>PROVIDER LETTER REPORT</strong></li>
           <li>Right-click &rarr; <strong>Run Report</strong> (or open from Recent Reports tab)</li>

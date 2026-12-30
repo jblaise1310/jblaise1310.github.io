@@ -101,6 +101,7 @@
     .wl-card-name.pending { color: var(--slate); font-style: italic; font-weight: 400; }
     @media (max-width: 700px) { .worklist-strip { grid-template-columns: 1fr 1fr; } }
   </style>
+  <link rel="stylesheet" href="../assets/theme.css" />
 </head>
 <body>
   <header class="topbar">
@@ -111,36 +112,7 @@
     <div class="topbar-right"><a class="topbar-back" href="../index.html">&#8592; All Specialties</a></div>
   </header>
   <div class="layout">
-    <nav class="sidebar" aria-label="Specialty navigation">
-      <div class="sidebar-section">
-        <span class="sidebar-label">Specialties</span>
-        <a class="nav-link" href="bh.html"><span class="nav-dot" style="background:var(--c-bh)"></span>Behavioral Health</a>
-        <a class="nav-link active" href="general-surgery.html" style="border-left-color:var(--c-gen-surg)"><span class="nav-dot" style="background:var(--c-gen-surg)"></span>General Surgery</a>
-        <a class="nav-link" href="neurology.html"><span class="nav-dot" style="background:var(--c-neuro)"></span>Neurology</a>
-        <a class="nav-link" href="oncology.html"><span class="nav-dot" style="background:var(--c-onco)"></span>Oncology</a>
-        <a class="nav-link" href="orthopedics.html"><span class="nav-dot" style="background:var(--c-ortho)"></span>Orthopedics</a>
-        <a class="nav-link" href="pain.html"><span class="nav-dot" style="background:var(--c-pain)"></span>Pain Management</a>
-        <a class="nav-link" href="pt-ot.html"><span class="nav-dot" style="background:var(--c-pt-ot)"></span>PT / OT</a>
-        <a class="nav-link" href="pulmonary.html"><span class="nav-dot" style="background:var(--c-pulm)"></span>Pulmonary</a>
-      </div>
-      <hr class="sidebar-divider" />
-      <div class="sidebar-section">
-        <span class="sidebar-label">Special Processing</span>
-        <a class="nav-link special" href="../special/va.html"><span class="nav-dot" style="background:var(--gold)"></span>VA Referrals</a>
-        <a class="nav-link special" href="../special/workers-comp.html"><span class="nav-dot" style="background:var(--gold)"></span>Workers&rsquo; Comp</a>
-      </div>
-      <hr class="sidebar-divider" />
-      <div class="sidebar-section">
-        <span class="sidebar-label">Resources</span>
-        <a class="nav-link" href="../workflow.html"><span class="nav-dot" style="background:var(--teal)"></span>Workflow Overview</a>
-        <a class="nav-link" href="../inbound-referrals.html"><span class="nav-dot" style="background:var(--teal)"></span>Inbound Referrals</a>
-        <a class="nav-link" href="../daily-fax-report.html"><span class="nav-dot" style="background:var(--teal)"></span>Daily Fax Report</a>
-        <a class="nav-link" href="../report-request.html"><span class="nav-dot" style="background:var(--teal)"></span>Report Request</a>
-        <a class="nav-link" href="../outbound-worklist.html"><span class="nav-dot" style="background:var(--teal)"></span>Outbound Worklist</a>
-        <a class="nav-link" href="../home-health.html"><span class="nav-dot" style="background:var(--teal)"></span>Home Health</a>
-        <a class="nav-link" href="../job-aid.html"><span class="nav-dot" style="background:var(--teal)"></span>Job Aid</a>
-      </div>
-      <hr class="sidebar-divider" />
+    <nav class="sidebar" id="site-nav" aria-label="Site navigation" data-root="../">
       <div class="page-nav">
         <span class="page-nav-label">On this page</span>
         <a class="page-nav-link" href="#worklist">Worklist</a>
@@ -151,6 +123,7 @@
         <a class="page-nav-link" href="#contact">Contact</a>
       </div>
     </nav>
+    <script src="../assets/site.js"></script>
     <main class="main">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="../index.html">Referral Management</a>
@@ -158,12 +131,11 @@
         <span>General Surgery</span>
       </nav>
       <div class="spec-header">
-        <div class="spec-icon">🔬</div>
         <div>
           <div class="spec-eyebrow">Specialty Referral Guidelines</div>
           <div class="spec-title">General Surgery</div>
           <div class="spec-subtitle">Surgical consults for abdominal, gastrointestinal, and soft tissue conditions. Includes Dr. Gazenko (internal) and external surgical referrals.</div>
-          <div class="spec-contact">&#128222; Contact information to be confirmed</div>
+          <div class="spec-contact">Contact information to be confirmed</div>
         </div>
       </div>
 
@@ -206,7 +178,7 @@
             <span style="color:var(--slate);font-weight:400;text-transform:none;letter-spacing:0;font-size:0.78rem;">Oncology provider referrals</span>
           </div>
           <div class="worklist-strip">
-            <div class="wl-card hospital-card"><div class="wl-card-stage">Review &mdash; Stage 1</div><div class="wl-card-name">Hospital Social Worker</div></div>
+            <div class="wl-card hospital-card"><div class="wl-card-stage">Review &mdash; Stage 1</div><div class="wl-card-name">ONC MA</div></div>
             <div class="wl-card hospital-card"><div class="wl-card-stage">Process &mdash; Stage 2</div><div class="wl-card-name">Team RN</div></div>
             <div class="wl-card hospital-card"><div class="wl-card-stage">Schedule &mdash; 3A</div><div class="wl-card-name">Team RN</div></div>
             <div class="wl-card hospital-card"><div class="wl-card-stage">Complete &mdash; 3B</div><div class="wl-card-name">Team RN</div></div>
@@ -231,7 +203,7 @@
       <section id="reasons">
         <p class="section-heading">Common Referral Reasons</p>
         <div class="info-card">
-          <h3>&#128203; Typical Reasons for Referral</h3>
+          <h3>Typical Reasons for Referral</h3>
           <ul><li>Hernia repair evaluation (inguinal, umbilical, ventral)</li><li>Gallbladder disease / cholecystitis</li><li>Appendicitis follow-up</li><li>Skin or soft tissue mass or lesion</li><li>Colorectal evaluation</li><li>Abdominal pain of surgical concern</li><li>Post-bariatric follow-up</li></ul>
         </div>
       </section>
@@ -239,11 +211,11 @@
       <section id="requirements">
         <p class="section-heading">Referral Requirements</p>
         <div class="info-card">
-          <h3>&#9888; Patient Eligibility</h3>
+          <h3>Patient Eligibility</h3>
           <p><strong>BMI must be 40 or below</strong> for a consultation referral to be accepted. Confirm the patient's BMI before submitting.</p>
         </div>
         <div class="info-card">
-          <h3>&#128196; Required with Every Referral</h3>
+          <h3>Required with Every Referral</h3>
           <ul>
             <li>Clinical / office visit notes</li>
             <li>Previous colonoscopy report if available</li>
@@ -255,7 +227,7 @@
             <section id="docs">
         <p class="section-heading">Commonly Attached Documents</p>
         <div class="info-card">
-          <h3>&#128196; Documents to Gather</h3>
+          <h3>Documents to Gather</h3>
           <ul><li>Office visit note</li><li>Lab results</li><li>Imaging reports if available</li></ul>
         </div>
       </section>
@@ -263,7 +235,7 @@
       <section id="notes">
         <p class="section-heading">Processing Notes</p>
         <div class="info-card">
-          <h3>&#9998; Notes &amp; Reminders</h3>
+          <h3>Notes &amp; Reminders</h3>
           <ul><li>Internal referrals to Dr. Gazenko have a separate worklist: Dr. Gazenko handles Review and Process; RN Gen Surg handles scheduling and completion</li><li>External General Surgery referrals are managed by Referral Specialist with discharge scheduling</li><li>Colonoscopy referrals follow a similar path but process through Dr. Tinguely — verify current assignment</li><li>Include imaging study details and dates in referral comments when available</li></ul>
         </div>
       </section>
@@ -271,7 +243,7 @@
       <section id="contact">
         <p class="section-heading">Contact</p>
         <div class="info-card">
-          <h3>&#128222; Team RN &mdash; Leah &nbsp; x3888</h3>
+          <h3>Team RN &mdash; Leah &nbsp; x3888</h3>
           <ul>
             <li>Referral submission questions</li>
             <li>Incomplete referral follow-up</li>

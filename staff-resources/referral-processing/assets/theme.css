@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Site theme. This file controls the colors for the whole site.
+   Palette:  navy and white for structure, grays for secondary content.
+             One soft blue (#6BB5C3) marks the current page and hover states.
+   Meaning:  amber = caution or provisional.  red = stop or important.
+   Everything else is navy, white, or gray. Change a color here and it
+   changes on every page.
+   ========================================================================== */
+:root {
+  --navy: #0D2B45;
+  --navy-mid: #163D5F;
+  --ink: #1A2E3B;
+  --ink-soft: #3D5363;
+  --gray-50: #F6F8FA;
+  --gray-100: #EEF2F6;
+  --gray-200: #E1E7ED;
+  --gray-300: #CBD5DE;
+  --gray-500: #6B7F8E;
+  --mark: #6BB5C3;
+  --amber: #B7892B;  --amber-bg: #FBF6E8;  --amber-ink: #7A5A12;
+  --stop: #B03A2E;   --stop-bg: #FBEEEC;
+
+  /* per-specialty colors are retired: every page uses the same accent */
+  --accent: #0D2B45; --accent-light: #EEF2F6; --accent-dim: #0D2B45;
+  --bg: #F6F8FA;
+  --teal-dim: #14546F;   /* link color */
+}
+body { background: var(--gray-50); color: var(--ink); }
+
+/* ---------- top bar and footer ---------- */
+.topbar { border-bottom: 1px solid rgba(255,255,255,.14) !important; }
+.topbar-logo span { color: #9FB6C7 !important; }
+.topbar-badge { background: rgba(255,255,255,.12) !important; color: #C8DDE8 !important; }
+.topbar-right, .topbar-back { color: #9FB6C7 !important; }
+.site-footer { border-top: 1px solid rgba(255,255,255,.14) !important; }
+.site-footer a { color: #C8DDE8 !important; }
+
+/* ---------- sidebar ---------- */
+.nav-dot { display: none !important; }
+.nav-link, .nav-link.special { color: #C8DDE8 !important; }
+.nav-link:hover, .nav-link.special:hover { background: rgba(255,255,255,.07) !important; color: #fff !important; }
+.nav-link.active, .nav-link.special.active { background: rgba(255,255,255,.09) !important; color: #fff !important; border-left-color: var(--mark) !important; }
+.page-nav-link:hover { border-left-color: var(--mark) !important; color: #fff !important; }
+@media (max-width: 768px) {
+  .nav-link.active { border-left-color: transparent !important; border-bottom-color: var(--mark) !important; }
+}
+
+/* ---------- page headers: one flat navy treatment ---------- */
+.hero, .page-header, .spec-header, .spec-header.teal {
+  background: linear-gradient(135deg, #0D2B45 0%, #163D5F 100%) !important;
+}
+.hero::after { display: none !important; }
+.hero-eyebrow, .page-eyebrow, .spec-eyebrow { color: #9FB6C7 !important; }
+.spec-icon, .card-icon { display: none !important; }
+.page-header p, .hero p, .spec-subtitle { color: #C3D3DF !important; }
+
+/* ---------- home page cards and links ---------- */
+.specialty-card, .specialty-card.special {
+  background: #fff !important; border-left: 3px solid var(--navy) !important;
+}
+.specialty-card.special .card-name { color: var(--ink) !important; }
+.card-badge, .specialty-card.special .card-badge { background: var(--gray-100) !important; color: var(--ink-soft) !important; }
+.quick-link { color: var(--navy) !important; }
+.quick-link:hover { background: var(--gray-100) !important; border-color: var(--gray-500) !important; }
+.workflow-callout { border-left: 4px solid var(--navy) !important; }
+.workflow-callout h3, .status-tag-value { color: var(--navy) !important; }
+
+/* ---------- callouts: neutral by default, amber for caution, red for stop ---------- */
+.callout, .callout.info, .callout.tip, .callout.decision, .callout.purple {
+  border-left: 4px solid var(--navy) !important; background: var(--gray-100) !important; color: var(--ink);
+}
+.callout strong, .callout .label, .callout.info strong, .callout.tip .label, .callout.decision .label { color: var(--navy) !important; }
+.callout.warn, .callout.provisional {
+  border-left: 4px solid var(--amber) !important; background: var(--amber-bg) !important;
+}
+.callout.provisional { border: 1px dashed #D9C288 !important; border-left: 4px solid var(--amber) !important; }
+.callout.warn strong, .callout.provisional strong, .callout.provisional .label { color: var(--amber-ink) !important; }
+.callout.stop, .callout.important {
+  border-left: 4px solid var(--stop) !important; background: var(--stop-bg) !important;
+}
+.callout.stop .label, .callout.important .label, .callout.stop strong, .callout.important strong { color: var(--stop) !important; }
+
+/* ---------- worklist tracks: differ by shade of navy, not by hue ---------- */
+.track-badge, .track-badge.internal, .track-badge.external, .track-badge.hospital {
+  background: var(--gray-200) !important; color: var(--navy) !important;
+}
+.wl-card, .wl-card.external-card, .wl-card.hospital-card { border-top-color: var(--navy) !important; }
+.wl-card.hospital-card { border-top-color: #3A5F80 !important; }
+.wl-card.external-card { border-top-color: #8FA3B3 !important; }
+
+/* ---------- workflow stages and status badges ---------- */
+.stage-1 .stage-header, .stage-2 .stage-header, .stage-3 .stage-header { background: var(--navy-mid) !important; }
+.stage-badge, .b-review, .b-process, .b-sched, .b-verify, .b-psr { background: var(--gray-200) !important; color: var(--navy) !important; }
+.status-inline { background: var(--gray-200) !important; color: var(--navy) !important; }
+
+/* ---------- pills (Pulmonary table, fax report) ---------- */
+.pill-required { background: var(--navy) !important; color: #fff !important; }
+.pill-not-required { background: #fff !important; color: var(--ink-soft) !important; border: 1px solid var(--gray-300) !important; }
+.pill-optional, .pill-na { background: var(--gray-100) !important; color: var(--ink-soft) !important; }
+.pill-green, .pill-blue { background: var(--gray-200) !important; color: var(--navy) !important; }
+.pill-red { background: var(--stop-bg) !important; color: var(--stop) !important; }
+
+/* ---------- cards, chips, tags ---------- */
+.validity-card { border-top-color: var(--navy) !important; }
+.validity-card-window { color: var(--navy) !important; }
+.info-card.good, .info-card.bad { border-top: 4px solid var(--navy) !important; }
+.chip { background: var(--gray-100) !important; color: var(--navy) !important; border: 1px solid var(--gray-300) !important; }
+.step-group { color: var(--navy) !important; }
+.note-tag { background: var(--gray-100) !important; color: var(--ink-soft) !important; border: 1px solid var(--gray-300) !important; }
+.tag-glitch { background: var(--amber-bg) !important; color: var(--amber-ink) !important; border: 1px solid #E3CF94 !important; }
+.wl-table td:first-child a { color: var(--navy) !important; border-bottom: 1px dotted var(--gray-500) !important; }
+.decision-path.existing, .decision-path.new-pt { background: var(--gray-50) !important; border: 1px solid var(--gray-300) !important; }
+.decision-path.existing .decision-path-label, .decision-path.new-pt .decision-path-label { color: var(--navy) !important; }
+.sub-section.existing, .sub-section.new-pt, .sub-section.extra { background: var(--gray-50) !important; border-left: 3px solid var(--navy) !important; }
+.sub-section.existing .sub-section-label, .sub-section.new-pt .sub-section-label, .sub-section.extra .sub-section-label { color: var(--navy) !important; }
+
+/* ---------- search ---------- */
+.rtype, .t-specialty, .t-special-processing, .t-workflow, .t-reference, .t-autotext { background: var(--gray-200) !important; color: var(--ink-soft) !important; }
+.result:hover, .result:focus { border-color: var(--navy) !important; }
+.search-box input:focus { border-color: var(--mark) !important; }
+.more { color: var(--navy) !important; border-color: var(--gray-500) !important; }
+.more:hover { background: var(--gray-100) !important; }
+.suggest .lbl, .hint { color: #9FB6C7 !important; }
+.search-status { color: var(--ink-soft) !important; }
+
+/* ---------- AutoText ---------- */
+.at-copy { color: var(--navy) !important; border-color: var(--gray-500) !important; }
+.at-copy:hover { background: var(--gray-100) !important; }
+.at-copy.done { background: var(--navy) !important; color: #fff !important; }
+.at-card:target { outline-color: var(--navy) !important; }

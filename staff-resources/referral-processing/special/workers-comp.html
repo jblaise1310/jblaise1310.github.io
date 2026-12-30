@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Workers' Compensation | Primary Care Clinic Referral Management</title>
+  <title>Workers' Compensation | Referral Management</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -12,10 +12,11 @@
     :root {
       --navy:#0D2B45; --navy-mid:#163D5F; --teal:#028090; --teal-light:#E1F5F7;
       --teal-dim:#01606D; --gold:#C9982A; --gold-light:#FDF6E3; --gold-dim:#A87C1E;
-      --slate:#546E7A; --bg:#F8FAFB; --white:#FFFFFF; --border:#D5DDE2;
-      --text:#1A2E3B; --text-mid:#3D5363; --sidebar-w:272px;
-      --accent:#8B6914; --accent-light:#FDF6E3; --accent-dim:#6B5010;
-      --c-bh:#7C5CBF; --c-cardio:#C0392B; --c-gen-surg:#1A6B3C; --c-neuro:#2471A3;
+      --slate:#546E7A; --slate-light:#ECEFF1; --bg:#F8FAFB; --white:#FFFFFF;
+      --border:#D5DDE2; --text:#1A2E3B; --text-mid:#3D5363;
+      --green:#1A6B3C; --green-light:#E8F5E9; --red:#C0392B; --red-light:#FDECEA;
+      --sidebar-w:272px;
+      --c-bh:#7C5CBF; --c-gen-surg:#1A6B3C; --c-neuro:#2471A3;
       --c-onco:#A04000; --c-ortho:#117A8B; --c-pain:#6E2F6E; --c-pt-ot:#1E7B5E; --c-pulm:#1D6FA4;
     }
     html { scroll-behavior: smooth; }
@@ -35,38 +36,116 @@
     .sidebar-label { font-size: 0.63rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #7AAFC8; padding: 0 20px 8px; display: block; }
     .nav-link { display: flex; align-items: center; gap: 10px; padding: 9px 20px 9px 16px; text-decoration: none; font-size: 0.84rem; font-weight: 500; color: #C8DDE8; border-left: 3px solid transparent; transition: background 0.15s, color 0.15s; }
     .nav-link:hover { background: rgba(255,255,255,0.07); color: var(--white); }
-    .nav-link.active { background: rgba(255,255,255,0.07); color: var(--white); font-weight: 600; border-left-color: var(--accent); }
+    .nav-link.active { background: rgba(255,255,255,0.07); color: var(--white); font-weight: 600; border-left-color: var(--teal); }
     .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
     .sidebar-divider { margin: 8px 20px; border: none; border-top: 1px solid rgba(255,255,255,0.08); }
     .nav-link.special { color: #F0D98A; }
-    .nav-link.special:hover, .nav-link.special.active { background: rgba(201,152,42,0.12); color: var(--gold); border-left-color: var(--gold); }
-    .main { flex: 1; padding: 40px 48px 80px; max-width: 860px; }
+    .nav-link.special:hover { background: rgba(201,152,42,0.12); color: var(--gold); }
+    .page-nav { padding: 12px 0 8px; }
+    .page-nav-label { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #4A7A96; padding: 0 20px 6px; display: block; }
+    .page-nav-link { display: block; padding: 6px 20px 6px 26px; font-size: 0.78rem; color: #90B8CC; text-decoration: none; border-left: 3px solid transparent; transition: color 0.15s, border-color 0.15s; }
+    .page-nav-link:hover { color: var(--white); border-left-color: var(--teal); }
+    .main { flex: 1; padding: 40px 48px 80px; max-width: 920px; }
     .breadcrumb { font-size: 0.75rem; color: var(--slate); margin-bottom: 24px; display: flex; align-items: center; gap: 6px; }
     .breadcrumb a { color: var(--teal-dim); text-decoration: none; }
-    .spec-header { display: flex; align-items: flex-start; gap: 20px; background: linear-gradient(135deg, var(--accent-dim) 0%, var(--accent) 100%); border-radius: 12px; padding: 32px 36px; margin-bottom: 36px; color: var(--white); }
-    .spec-icon { font-size: 2.8rem; flex-shrink: 0; }
-    .spec-eyebrow { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 6px; }
-    .spec-title { font-family: 'DM Serif Display', serif; font-size: 2rem; font-weight: 400; color: var(--white); margin-bottom: 6px; }
-    .spec-subtitle { font-size: 0.88rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
-    .placeholder-card { background: var(--white); border: 2px dashed var(--border); border-radius: 10px; padding: 40px 36px; margin-bottom: 20px; text-align: center; }
-    .placeholder-card p { font-size: 0.85rem; color: var(--slate); line-height: 1.65; }
-    .placeholder-card strong { color: var(--text); display: block; font-size: 1rem; margin-bottom: 8px; }
-    .callout { border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; border-left: 4px solid var(--gold); background: var(--gold-light); font-size: 0.85rem; line-height: 1.65; color: var(--text); }
-    .callout strong { color: var(--gold-dim); }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .page-header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); border-radius: 12px; padding: 32px 38px; margin-bottom: 32px; color: var(--white); }
+    .page-eyebrow { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+    .page-header h1 { font-family: 'DM Serif Display', serif; font-size: 1.9rem; font-weight: 400; color: var(--white); margin-bottom: 8px; }
+    .page-header p { font-size: 0.88rem; color: #9BBDD0; line-height: 1.65; max-width: 600px; }
+    .section-heading { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--slate); margin: 8px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .callout { border-radius: 8px; padding: 14px 18px; margin-bottom: 24px; font-size: 0.84rem; line-height: 1.65; }
+    .callout.info { border-left: 4px solid var(--teal); background: var(--teal-light); }
+    .callout.warn { border-left: 4px solid var(--gold); background: var(--gold-light); }
+    .callout strong { color: var(--teal-dim); }
+    .callout.warn strong { color: var(--gold-dim); }
+    .info-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 22px 26px; margin-bottom: 20px; }
+    .info-card h3 { font-size: 0.92rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+    .info-card p, .info-card li { font-size: 0.85rem; color: var(--text-mid); line-height: 1.65; }
+    .info-card ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    .two-col .info-card { margin-bottom: 0; }
+    .info-card.good { border-top: 4px solid var(--green); }
+    .info-card.bad { border-top: 4px solid var(--red); }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .chip { background: var(--teal-light); color: var(--teal-dim); font-size: 0.82rem; font-weight: 600; padding: 7px 16px; border-radius: 20px; border: 1px solid #A0D8DE; }
+    .steps { display: flex; flex-direction: column; margin-bottom: 32px; }
+    .step { display: flex; }
+    .step-left { display: flex; flex-direction: column; align-items: center; width: 52px; flex-shrink: 0; }
+    .step-num { width: 38px; height: 38px; border-radius: 50%; background: var(--navy); color: var(--white); font-size: 0.9rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 3px solid var(--bg); }
+    .step-line { width: 2px; background: var(--border); flex: 1; min-height: 16px; }
+    .step:last-child .step-line { display: none; }
+    .step-content { padding: 6px 0 24px 16px; flex: 1; }
+    .step-title { font-size: 0.96rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .step-body { font-size: 0.84rem; color: var(--text-mid); line-height: 1.68; }
+    .step-group { font-size: 0.8rem; font-weight: 700; color: var(--teal-dim); margin: 6px 0 12px; }
+    .placeholder-card { background: var(--white); border: 2px dashed var(--border); border-radius: 10px; padding: 20px 24px; margin-bottom: 20px; font-size: 0.84rem; color: var(--slate); line-height: 1.6; }
+    .placeholder-card strong { color: var(--text); display: block; margin-bottom: 4px; }
+    .qr-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 22px 26px; margin-bottom: 20px; }
+    .qr-card h3 { font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+    .qr-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .qr-card li { font-size: 0.84rem; color: var(--text-mid); line-height: 1.65; }
+    .search-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .search-bar input { flex: 1; min-width: 220px; padding: 11px 16px; font-family: inherit; font-size: 0.9rem; border: 1px solid var(--border); border-radius: 8px; background: var(--white); color: var(--text); }
+    .search-bar input:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+    .result-count { font-size: 0.78rem; color: var(--slate); }
+    .wl-table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 28px; }
+    .wl-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; background: var(--white); }
+    .wl-table thead th { background: var(--navy); color: var(--white); padding: 12px 16px; text-align: left; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; position: sticky; top: 0; }
+    .wl-table tbody tr { border-bottom: 1px solid var(--border); }
+    .wl-table tbody tr:last-child { border-bottom: none; }
+    .wl-table tbody tr:hover { background: #F0F6FA; }
+    .wl-table td { padding: 12px 16px; vertical-align: top; color: var(--text-mid); line-height: 1.55; }
+    .wl-table td:first-child { font-weight: 600; color: var(--text); width: 26%; }
+    .wl-table td:first-child a { color: var(--teal-dim); text-decoration: none; border-bottom: 1px dotted var(--teal); }
+    .wl-table td:first-child a:hover { color: var(--navy); }
+    .note-tag { display: inline-block; background: var(--gold-light); color: var(--gold-dim); border: 1px solid #F0D98A; font-size: 0.78rem; line-height: 1.5; padding: 3px 10px; border-radius: 6px; }
+    .no-results { display: none; padding: 24px; text-align: center; color: var(--slate); font-size: 0.85rem; background: var(--white); }
     .site-footer { background: var(--navy); color: #7AAFC8; text-align: center; padding: 18px 28px; font-size: 0.75rem; border-top: 2px solid var(--teal); }
     .site-footer a { color: var(--teal); text-decoration: none; }
     @media (max-width: 768px) {
       .layout { flex-direction: column; }
       .sidebar { width: 100%; height: auto; position: static; flex-direction: row; overflow-x: auto; overflow-y: hidden; padding: 8px 0; }
       .sidebar-section { padding: 0; display: flex; align-items: center; }
-      .sidebar-label { display: none; }
+      .sidebar-label, .page-nav-label, .page-nav { display: none; }
       .nav-link { white-space: nowrap; border-left: none; border-bottom: 3px solid transparent; padding: 8px 14px; }
-      .nav-link.active { border-bottom-color: var(--accent); border-left-color: transparent; }
+      .nav-link.active { border-bottom-color: var(--teal); border-left-color: transparent; }
       .sidebar-divider { display: none; }
       .main { padding: 24px 20px 60px; }
-      .spec-header { flex-direction: column; padding: 24px 22px; }
+      .two-col { grid-template-columns: 1fr; }
+      .wl-table td:first-child { width: auto; }
     }
+
+    .spec-header { display: flex; align-items: flex-start; gap: 20px; background: linear-gradient(135deg, #6B5010 0%, #8B6914 100%); border-radius: 12px; padding: 30px 36px; margin-bottom: 28px; color: var(--white); }
+    .spec-header.teal { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); }
+    .spec-icon { font-size: 2.6rem; flex-shrink: 0; }
+    .spec-eyebrow { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 6px; }
+    .spec-title { font-family: 'DM Serif Display', serif; font-size: 2rem; font-weight: 400; color: var(--white); margin-bottom: 6px; }
+    .spec-subtitle { font-size: 0.88rem; color: rgba(255,255,255,0.8); line-height: 1.6; max-width: 640px; }
+    .sec { margin-bottom: 42px; scroll-margin-top: 76px; }
+    .sec-title { font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 1.4rem; color: var(--navy); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .sec h3 { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); margin: 20px 0 10px; }
+    .callout .label { display: block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3px; }
+    .callout.tip { border-left: 4px solid var(--teal); background: var(--teal-light); }
+    .callout.tip .label { color: var(--teal-dim); }
+    .callout.important { border-left: 4px solid var(--red); background: var(--red-light); }
+    .callout.important .label { color: var(--red); }
+    .callout.decision { border-left: 4px solid var(--navy); background: #E8EEF4; }
+    .callout.decision .label { color: var(--navy); }
+    .callout.provisional { border: 1px dashed var(--gold); border-left: 4px solid var(--gold); background: var(--gold-light); }
+    .callout.provisional .label { color: var(--gold-dim); }
+    .callout.stop { border-left: 4px solid var(--red); background: var(--red-light); }
+    .callout.stop .label { color: var(--red); }
+    .callout a { color: inherit; font-weight: 600; }
+    ol.howto { list-style: none; counter-reset: h; display: flex; flex-direction: column; gap: 8px; margin: 0 0 18px; padding: 0; }
+    ol.howto li { counter-increment: h; position: relative; padding-left: 38px; font-size: 0.86rem; color: var(--text-mid); line-height: 1.6; }
+    ol.howto li::before { content: counter(h); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 0.74rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    ul.bul { padding-left: 20px; margin: 0 0 18px; display: flex; flex-direction: column; gap: 5px; }
+    ul.bul li { font-size: 0.86rem; color: var(--text-mid); line-height: 1.6; }
+    .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 768px) { .two-up { grid-template-columns: 1fr; } .spec-header { flex-direction: column; padding: 24px 22px; } }
   </style>
+  <link rel="stylesheet" href="../assets/theme.css" />
 </head>
 <body>
   <header class="topbar">
@@ -74,66 +153,102 @@
       <span class="topbar-logo">Primary Care <span>Referral Management</span></span>
       <span class="topbar-badge">Staff Resource</span>
     </div>
-    <div class="topbar-right"><a class="topbar-back" href="../index.html">&#8592; All Specialties</a></div>
+    <div class="topbar-right"><a class="topbar-back" href="../index.html">&#8592; Home</a></div>
   </header>
   <div class="layout">
-    <nav class="sidebar" aria-label="Site navigation">
-      <div class="sidebar-section">
-        <span class="sidebar-label">Specialties</span>
-        <a class="nav-link" href="../specialties/bh.html"><span class="nav-dot" style="background:var(--c-bh)"></span>Behavioral Health</a>
-        <a class="nav-link" href="../specialties/general-surgery.html"><span class="nav-dot" style="background:var(--c-gen-surg)"></span>General Surgery</a>
-        <a class="nav-link" href="../specialties/neurology.html"><span class="nav-dot" style="background:var(--c-neuro)"></span>Neurology</a>
-        <a class="nav-link" href="../specialties/oncology.html"><span class="nav-dot" style="background:var(--c-onco)"></span>Oncology</a>
-        <a class="nav-link" href="../specialties/orthopedics.html"><span class="nav-dot" style="background:var(--c-ortho)"></span>Orthopedics</a>
-        <a class="nav-link" href="../specialties/pain.html"><span class="nav-dot" style="background:var(--c-pain)"></span>Pain Management</a>
-        <a class="nav-link" href="../specialties/pt-ot.html"><span class="nav-dot" style="background:var(--c-pt-ot)"></span>PT / OT</a>
-        <a class="nav-link" href="../specialties/pulmonary.html"><span class="nav-dot" style="background:var(--c-pulm)"></span>Pulmonary</a>
-      </div>
-      <hr class="sidebar-divider" />
-      <div class="sidebar-section">
-        <span class="sidebar-label">Special Processing</span>
-        <a class="nav-link special " href="va.html"><span class="nav-dot" style="background:var(--gold)"></span>VA Referrals</a>
-        <a class="nav-link special active" href="workers-comp.html"><span class="nav-dot" style="background:var(--gold)"></span>Workers&rsquo; Comp</a>
-      </div>
-      <hr class="sidebar-divider" />
-      <div class="sidebar-section">
-        <span class="sidebar-label">Resources</span>
-        <a class="nav-link" href="../workflow.html"><span class="nav-dot" style="background:var(--teal)"></span>Workflow Overview</a>
-        <a class="nav-link" href="../inbound-referrals.html"><span class="nav-dot" style="background:var(--teal)"></span>Inbound Referrals</a>
-        <a class="nav-link" href="../daily-fax-report.html"><span class="nav-dot" style="background:var(--teal)"></span>Daily Fax Report</a>
-        <a class="nav-link" href="../report-request.html"><span class="nav-dot" style="background:var(--teal)"></span>Report Request</a>
-        <a class="nav-link" href="../outbound-worklist.html"><span class="nav-dot" style="background:var(--teal)"></span>Outbound Worklist</a>
-        <a class="nav-link" href="../home-health.html"><span class="nav-dot" style="background:var(--teal)"></span>Home Health</a>
-        <a class="nav-link" href="../job-aid.html"><span class="nav-dot" style="background:var(--teal)"></span>Job Aid</a>
+    <nav class="sidebar" id="site-nav" aria-label="Site navigation" data-root="../">
+      <div class="page-nav">
+        <span class="page-nav-label">On this page</span>
+        <a class="page-nav-link" href="#recognize">Recognize WC</a>
+        <a class="page-nav-link" href="#sticky">Sticky Note</a>
+        <a class="page-nav-link" href="#verify">Verify a Claim</a>
+        <a class="page-nav-link" href="#denied">Claim Denied</a>
+        <a class="page-nav-link" href="#authorize">Authorization First</a>
+        <a class="page-nav-link" href="#frequency">Frequency and Duration</a>
+        <a class="page-nav-link" href="#packet">Authorization Packet</a>
+        <a class="page-nav-link" href="#contact">Missing Adjuster Info</a>
+        <a class="page-nav-link" href="#send">Send Through Cerner</a>
+        <a class="page-nav-link" href="#ed">ED Referrals</a>
       </div>
     </nav>
+    <script src="../assets/site.js"></script>
     <main class="main">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="../index.html">Referral Management</a>
         <span style="color:var(--border)">&#8250;</span>
-        <span>Workers' Compensation</span>
+        <span>Workers&rsquo; Compensation</span>
       </nav>
-      <div class="spec-header">
-        <div class="spec-icon">📋</div>
-        <div>
-          <div class="spec-eyebrow">Special Processing</div>
-          <div class="spec-title">Workers' Compensation</div>
-          <div class="spec-subtitle">Occupational injury referrals. Separate authorization and billing workflows apply.</div>
-        </div>
-      </div>
-      <div class="callout">
-        <strong>Content coming soon:</strong> This page is reserved for Workers' Compensation processing guidelines. Content will be added as workflows are confirmed and documented.
-      </div>
-      <div class="placeholder-card">
-        <strong>Processing guidelines to be added</strong>
-        <p>Requirements, routing instructions, authorization steps, and contact information for Workers' Compensation referrals will be documented here.</p>
-      </div>
+      <div class="spec-header"><div>
+        <div class="spec-eyebrow">Special Processing</div><div class="spec-title">Workers&rsquo; Compensation</div><div class="spec-subtitle">Occupational injury referrals. Recognize the claim, get authorization from the adjuster first, and only then send the referral to the treatment or specialty destination.</div></div></div>
+<div class="callout provisional"><span class="label">Provisional workflow</span>Ownership of workers&rsquo; compensation and VA authorization is still being decided: it may stay with Referral Management or move to the authorization/revenue-cycle team. Confirm provisional items before treating them as final policy. Use the separate, maintained insurance authorization reference sheet instead of relying on memory.</div>
+<div class="callout stop"><span class="label">Stop and ask</span>Stop and ask before processing any workers&rsquo; compensation referral. Also stop for: missing or conflicting authorization information, missing frequency and duration, missing adjuster contact information, a claim or authorization denial, an authorization that does not match the diagnosis or body part, an ED-originated referral, an unverified external fax number, or repeated Cerner fax failures.</div>
+<section class="sec" id="recognize"><h2 class="sec-title">1. Recognize a Workers&rsquo; Compensation Referral</h2>
+<div class="callout tip"><span class="label">Workflow Tip</span>A workers&rsquo; compensation referral may not be clearly flagged in the insurance field. Look for multiple indicators before processing it as an ordinary referral.</div>
+<h3>Possible indicators</h3>
+<ul class="bul"><li>&ldquo;WC&rdquo; in the referral reason</li><li>Work-related injury described in the office note</li><li>WC-164 in the chart</li><li>Workers&rsquo; compensation sticky note</li><li>Employer, claim, or adjuster information</li><li>Date of injury</li><li>Work restrictions or return-to-work guidance</li></ul>
+<h3>How to</h3>
+<ol class="howto"><li>Review the referral reason and insurance field.</li><li>Check for a workers&rsquo; compensation sticky note.</li><li>Search the chart for a WC-164.</li><li>Review the relevant office note for a work-related mechanism of injury.</li><li>Confirm the date of injury and decide whether this is a new or existing claim.</li><li>Do not send directly to the service destination until the authorization requirement is addressed.</li><li>If the referral may be workers&rsquo; compensation but is not clearly identified, stop and clarify.</li></ol>
+<div class="autotext" data-id="REFWCCLARIFY"></div>
+</section>
+<section class="sec" id="sticky"><h2 class="sec-title">2. Workers&rsquo; Compensation Sticky Note</h2>
+<div class="callout tip"><span class="label">Workflow Tip</span>One patient may have multiple injuries and claim numbers. Keep each claim clearly separated, and preserve older claim notes for historical reference.</div>
+<div class="autotext" data-id="STICKY_WC"></div>
+<h3>How to</h3>
+<ol class="howto"><li>Create a new sticky note rather than overwriting another department&rsquo;s note.</li><li>Begin with WORKERS&rsquo; COMPENSATION.</li><li>Enter the date of injury and the body part or injury.</li><li>Enter the employer and carrier.</li><li>Tell the claim number apart from a case or policy number.</li><li>Add complete adjuster contact information.</li><li>Add the current claim and authorization status.</li><li>Date and initial the entry.</li><li>Keep older claim notes available for reference.</li></ol>
+</section>
+<section class="sec" id="verify"><h2 class="sec-title">3. Verify a Claim</h2>
+<ol class="howto"><li>Check sticky notes for available claim information.</li><li>Review the WC-164.</li><li>Confirm the date of injury, employer, injury, claim or case number, and carrier.</li><li>If available, use the carrier&rsquo;s provider portal and the patient identifiers it requires.</li><li>Check whether the claim is active, pending, or denied.</li><li>Capture the claim number and adjuster contact information.</li><li>Save or scan the supporting claim document into the approved chart category.</li><li>Update the sticky note.</li><li>If the portal does not show a denial reason, contact the adjuster.</li></ol>
+<div class="callout important"><span class="label">Important</span>Do not guess a denial reason from the clinical narrative. Get the carrier&rsquo;s documented reason whenever possible.</div>
+</section>
+<section class="sec" id="denied"><h2 class="sec-title">4. Claim Denied</h2>
+<div class="callout tip"><span class="label">Workflow Tip</span>A referral may still go ahead under active private insurance or self-pay after a workers&rsquo; compensation denial, but the denial and the new payment route must be clearly documented.</div>
+<ol class="howto"><li>Confirm the denial with the carrier or adjuster.</li><li>Obtain the denial documentation and scan it into the chart.</li><li>Update the sticky note with the denial status, the date confirmed, and the adjuster information.</li><li>Notify the ordering provider.</li><li>Add a referral comment stating the claim was denied and the denial was scanned.</li><li>Remove workers&rsquo; compensation as the referral funding source.</li><li>Proceed under active private insurance or self-pay when appropriate.</li><li>Do not assume inactive insurance is available.</li></ol>
+<div class="autotext" data-id="REFWCDENIED"></div>
+<div class="autotext" data-id="REFWCDENIEDCOMMENT"></div>
+<div class="autotext" data-id="REFWCDENIALREASON"></div>
+<div class="callout provisional"><span class="label">Provisional workflow</span>Not yet decided: whether the clinic or the carrier is responsible for telling the patient about a claim denial, and whether the denial document lives only in the chart or must also be attached to the referral.</div>
+</section>
+<section class="sec" id="authorize"><h2 class="sec-title">5. Authorization Comes Before the Destination</h2>
+<div class="callout tip"><span class="label">Workflow Tip</span>For workers&rsquo; compensation, send the request to the adjuster first. After approval, send the referral to the treatment or specialty destination.</div>
+<ol class="howto"><li>Confirm the referral is tied to an active workers&rsquo; compensation claim.</li><li>Get the adjuster&rsquo;s verified fax or email.</li><li>Confirm the required clinical documentation is available.</li><li>Verify frequency and duration when they apply.</li><li>Send the authorization packet to the adjuster.</li><li>Use the pending-authorization status.</li><li>Document the date, adjuster, method, destination, and claim number.</li><li>Follow up according to the carrier&rsquo;s turnaround time.</li><li>When approval arrives, scan or attach it.</li><li>Send the approved referral to the service destination and update the status.</li></ol>
+<div class="autotext" data-id="REFWCPENDING"></div>
+</section>
+<section class="sec" id="frequency"><h2 class="sec-title">6. Frequency and Duration for Treatment</h2>
+<div class="callout tip"><span class="label">Workflow Tip</span>Workers&rsquo; compensation treatment referrals cannot be open-ended. Physical therapy, occupational therapy, chiropractic care, and massage therapy generally need a defined frequency and duration.</div>
+<ol class="howto"><li>Review the referral order, the WC-164, and the provider&rsquo;s assessment and plan.</li><li>Look for a defined frequency and duration.</li><li>If it is missing, stop the authorization request and message the ordering provider.</li><li>Do not create a duration yourself.</li><li>Do not rely on &ldquo;at therapist discretion&rdquo; unless the payer has confirmed it is acceptable.</li><li>Add the provider&rsquo;s response and continue the authorization submission.</li></ol>
+<div class="autotext" data-id="REFWCFREQ"></div>
+<div class="autotext" data-id="REFWCFREQCLARIFY"></div>
+</section>
+<section class="sec" id="packet"><h2 class="sec-title">7. Authorization Packet</h2>
+<h3>Include as applicable</h3>
+<ul class="bul"><li>Referral or order</li><li>Relevant office note</li><li>Signed WC-164</li><li>Relevant imaging or test results</li><li>Claim number</li><li>Date of injury</li><li>Adjuster information</li><li>Frequency and duration, when required</li></ul>
+<div class="callout important"><span class="label">Important</span>Remove unrelated records and unnecessary automatically generated sections. The reviewer should receive only what is needed for the authorization decision.</div>
+<div class="autotext" data-id="REFWCFAX"></div>
+<p style="font-size:.84rem;color:var(--text-mid);margin-bottom:14px;">To build the packet, see <a href="../report-request.html" style="color:var(--teal-dim);font-weight:600;">Report Request</a>.</p></section>
+<section class="sec" id="contact"><h2 class="sec-title">8. Missing Adjuster Information</h2>
+<div class="callout tip"><span class="label">Workflow Tip</span>Do not send PHI to an unverified fax number found through a general web search.</div>
+<ol class="howto"><li>Review the sticky note, WC-164, scanned claim documents, and prior claim history.</li><li>Use the carrier&rsquo;s verified provider portal when available.</li><li>Call the carrier or adjuster when needed.</li><li>Be ready to give the claim number or patient identifiers.</li><li>Confirm whether the number you were given is a phone or a fax.</li><li>Document the verified contact information in the sticky note and the referral.</li></ol>
+<div class="autotext" data-id="REFWCNEEDCONTACT"></div>
+<div class="autotext" data-id="COMMENT_WCCONTACT"></div>
+</section>
+<section class="sec" id="send"><h2 class="sec-title">9. Send to an Adjuster Through Cerner</h2>
+<ol class="howto"><li>Open the referral and confirm the status fits pending authorization.</li><li>Confirm the packet has the referral, office note, signed WC-164, and other relevant documents.</li><li>Select <strong>Generate</strong>, then <strong>Send</strong>.</li><li>Open <strong>Recipient</strong>.</li><li>Choose or add an external miscellaneous recipient.</li><li>Enter an identifying recipient name, such as the carrier and claim number.</li><li>Enter only the verified 10-digit fax number.</li><li>Confirm the transmission method is <strong>Fax</strong>.</li><li>Remove the generic External Miscellaneous recipient so the packet is not routed back internally.</li><li>Remove unnecessary packet sections.</li><li>Review the page count and the included documents.</li><li>Send, then check the fax transmission report.</li><li>If the transmission fails, use the approved backup process and report repeated failures for investigation.</li></ol>
+<div class="callout provisional"><span class="label">Provisional workflow</span>Repeated failures to certain workers&rsquo; compensation fax destinations (for example, Pinnacol) have been handled by sending through Outlook as a backup. Treat this double-send as a temporary workaround while the Cerner fax failure is investigated.</div>
+<p style="font-size:.84rem;color:var(--text-mid);">For general External Miscellaneous steps, see <a href="../external-referrals.html" style="color:var(--teal-dim);font-weight:600;">External Referrals</a>.</p></section>
+<section class="sec" id="ed"><h2 class="sec-title">10. ED Work-Related Referrals</h2>
+<div class="callout tip"><span class="label">Workflow Tip</span>An ED recommendation should not skip the authorization process. The intended flow is ED evaluation, follow-up with a primary or managing provider, authorization, and then the specialty or treatment referral.</div>
+<ol class="howto"><li>Confirm where the referral originated.</li><li>Review the insurance and claim information.</li><li>Decide whether authorization already exists.</li><li>Decide whether a primary or managing provider has taken over the case.</li><li>Do not send directly to the specialty only because the ED recommended it.</li><li>Escalate for authorization or workflow clarification.</li><li>Document why the referral is being held.</li></ol>
+<div class="autotext" data-id="REFEDAUTH"></div>
+<div class="autotext" data-id="COMMENT_ED"></div>
+<div class="callout provisional"><span class="label">Provisional workflow</span>ED workers&rsquo; compensation routing: department ownership and the escalation path still need to be confirmed.</div>
+</section>
+
     </main>
   </div>
   <footer class="site-footer">
-    Primary Care Clinic &mdash; Pagosa Springs Medical Center &nbsp;|&nbsp;
-    Referral Management Resource &nbsp;|&nbsp;
+    Primary Care Clinic &nbsp;|&nbsp; Referral Management Resource &nbsp;|&nbsp;
     <a href="https://jblaise1310.github.io/rhc-today">RHC Today</a>
   </footer>
+  <script src="../assets/autotext.js"></script>
 </body>
 </html>

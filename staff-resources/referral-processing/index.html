@@ -485,6 +485,8 @@
       .specialty-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="assets/search.css" />
+  <link rel="stylesheet" href="assets/theme.css" />
 </head>
 <body>
 
@@ -500,117 +502,58 @@
   <div class="layout">
 
     <!-- ── Sidebar ────────────────────────────────────────────── -->
-    <nav class="sidebar" aria-label="Specialty navigation">
-
-      <div class="sidebar-section">
-        <span class="sidebar-label">Specialties</span>
-
-        <a class="nav-link" href="specialties/bh.html" style="--accent: var(--c-bh)">
-          <span class="nav-dot" style="background: var(--c-bh)"></span>
-          Behavioral Health
-        </a>
-        <a class="nav-link" href="specialties/general-surgery.html" style="--accent: var(--c-gen-surg)">
-          <span class="nav-dot" style="background: var(--c-gen-surg)"></span>
-          General Surgery
-        </a>
-        <a class="nav-link" href="specialties/neurology.html" style="--accent: var(--c-neuro)">
-          <span class="nav-dot" style="background: var(--c-neuro)"></span>
-          Neurology
-        </a>
-        <a class="nav-link" href="specialties/oncology.html" style="--accent: var(--c-onco)">
-          <span class="nav-dot" style="background: var(--c-onco)"></span>
-          Oncology
-        </a>
-        <a class="nav-link" href="specialties/orthopedics.html" style="--accent: var(--c-ortho)">
-          <span class="nav-dot" style="background: var(--c-ortho)"></span>
-          Orthopedics
-        </a>
-        <a class="nav-link" href="specialties/pain.html" style="--accent: var(--c-pain)">
-          <span class="nav-dot" style="background: var(--c-pain)"></span>
-          Pain Management
-        </a>
-        <a class="nav-link" href="specialties/pt-ot.html" style="--accent: var(--c-pt-ot)">
-          <span class="nav-dot" style="background: var(--c-pt-ot)"></span>
-          PT / OT
-        </a>
-        <a class="nav-link" href="specialties/pulmonary.html" style="--accent: var(--c-pulm)">
-          <span class="nav-dot" style="background: var(--c-pulm)"></span>
-          Pulmonary
-        </a>
-      </div>
-
-      <hr class="sidebar-divider" />
-
-      <div class="sidebar-section">
-        <span class="sidebar-label">Special Processing</span>
-        <a class="nav-link special" href="special/va.html">
-          <span class="nav-dot"></span>
-          VA Referrals
-        </a>
-        <a class="nav-link special" href="special/workers-comp.html">
-          <span class="nav-dot"></span>
-          Workers&rsquo; Comp
-        </a>
-      </div>
-
-      <hr class="sidebar-divider" />
-
-      <div class="sidebar-section">
-        <span class="sidebar-label">Resources</span>
-        <a class="nav-link" href="workflow.html"><span class="nav-dot" style="background:var(--teal)"></span>Workflow Overview</a>
-        <a class="nav-link" href="inbound-referrals.html"><span class="nav-dot" style="background:var(--teal)"></span>Inbound Referrals</a>
-        <a class="nav-link" href="daily-fax-report.html"><span class="nav-dot" style="background:var(--teal)"></span>Daily Fax Report</a>
-        <a class="nav-link" href="report-request.html"><span class="nav-dot" style="background:var(--teal)"></span>Report Request</a>
-        <a class="nav-link" href="outbound-worklist.html"><span class="nav-dot" style="background:var(--teal)"></span>Outbound Worklist</a>
-        <a class="nav-link" href="home-health.html"><span class="nav-dot" style="background:var(--teal)"></span>Home Health</a>
-        <a class="nav-link" href="job-aid.html"><span class="nav-dot" style="background:var(--teal)"></span>Job Aid</a>
-      </div>
-
+    <nav class="sidebar" id="site-nav" aria-label="Site navigation" data-root="">
     </nav>
+    <script src="assets/site.js"></script>
 
     <!-- ── Main content ──────────────────────────────────────── -->
     <main class="main">
 
-      <!-- Hero -->
-      <section class="hero">
+      <!-- Search -->
+      <section class="hero search-hero" role="search">
         <div class="hero-eyebrow">Referral Management</div>
-        <h1>Your complete guide to<br>processing referrals.</h1>
-        <p>Everything your team needs to route, manage, and track referrals accurately — organized by specialty and processing type. Select a specialty from the sidebar or the cards below.</p>
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <span class="hero-stat-num">8</span>
-            <span class="hero-stat-label">Specialties</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-num">2</span>
-            <span class="hero-stat-label">Special Processes</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-num">4</span>
-            <span class="hero-stat-label">Workflow Guides</span>
-          </div>
+        <h1>What do you need to find?</h1>
+        <p>Search any term: a specialty, a form, a status, a task, or an AutoText shortcut.</p>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+          <input id="site-search" type="search" autocomplete="off" spellcheck="false" placeholder="Try: workers comp, fax failed, BMI, .REFWCDENIED" aria-label="Search the Referral Management site" />
+          <button type="button" id="search-clear" aria-label="Clear search" hidden>&times;</button>
         </div>
+        <div class="suggest"><span class="lbl">Popular</span>
+          <button type="button" data-q="workers comp">workers comp</button>
+          <button type="button" data-q="VA authorization">VA authorization</button>
+          <button type="button" data-q="fax failed">fax failed</button>
+          <button type="button" data-q="PFT">PFT</button>
+          <button type="button" data-q="home health">home health</button>
+          <button type="button" data-q="BMI">BMI</button>
+          <button type="button" data-q="frequency and duration">frequency and duration</button>
+        </div>
+        <div class="hint">Tip: press <kbd>/</kbd> to jump to the search box.</div>
       </section>
+      <div class="search-status" id="search-status" aria-live="polite"></div>
+      <section class="results" id="results" aria-label="Search results"></section>
+
+      <div id="browse">
 
       <!-- Pre-visit workflow callout -->
       <section class="workflow-callout">
-        <h3>⚙ Pre-Visit Order Workflow</h3>
+        <h3>Pre-Visit Order Workflow</h3>
         <div class="workflow-steps">
           <div class="workflow-step">
             <span class="step-num">1</span>
-            <span><span class="step-role">Provider</span> — Writes referral order and adds comments noting any pending labs, imaging, or screenings required before the specialist visit.</span>
+            <span><span class="step-role">Provider</span>: Writes referral order and adds comments noting any pending labs, imaging, or screenings required before the specialist visit.</span>
           </div>
           <div class="workflow-step">
             <span class="step-num">2</span>
-            <span><span class="step-role">Referral Specialist</span> — Reviews comments and sets status to <strong>Prep for send / Additional information needed</strong> if pending orders are present.</span>
+            <span><span class="step-role">Referral Specialist</span>: Reviews comments and sets status to <strong>Prep for send / Additional information needed</strong> if pending orders are present.</span>
           </div>
           <div class="workflow-step">
             <span class="step-num">3</span>
-            <span><span class="step-role">PSR</span> — Monitors referrals with the &ldquo;Additional information needed&rdquo; substatus daily. Attaches results when available, removes substatus, and reassigns to Vickie Perales.</span>
+            <span><span class="step-role">PSR</span>: Monitors referrals with the &ldquo;Additional information needed&rdquo; substatus daily. Attaches results when available, removes substatus, and reassigns to the Referral Specialist.</span>
           </div>
           <div class="workflow-step">
             <span class="step-num">4</span>
-            <span><span class="step-role">Vickie Perales</span> — Reviews for accuracy and completeness, then sends. If documents are incomplete, adds substatus back and unassigns — returns to PSR queue.</span>
+            <span><span class="step-role">Referral Specialist (final review)</span>: Reviews for accuracy and completeness, then sends. If documents are incomplete, adds substatus back and unassigns, and the referral returns to the PSR queue.</span>
           </div>
         </div>
       </section>
@@ -626,7 +569,7 @@
         <div class="status-tag">
           <span class="status-tag-label">Ready for Review</span>
           <span class="status-tag-value">Prep for send</span>
-          <span class="status-tag-sub">Assigned: Vickie Perales</span>
+          <span class="status-tag-sub">Assigned: Referral Specialist</span>
         </div>
         <div class="status-tag">
           <span class="status-tag-label">Issue Found</span>
@@ -645,7 +588,6 @@
       <div class="specialty-grid">
 
         <a class="specialty-card" href="specialties/bh.html" style="--accent: var(--c-bh); --icon-bg: #F3EFFC">
-          <div class="card-icon">🧠</div>
           <div class="card-body">
             <span class="card-name">Behavioral Health</span>
             <span class="card-sub">BH / Mental Health</span>
@@ -653,7 +595,6 @@
         </a>
 
         <a class="specialty-card" href="specialties/general-surgery.html" style="--accent: var(--c-gen-surg); --icon-bg: #E8F5E9">
-          <div class="card-icon">🔬</div>
           <div class="card-body">
             <span class="card-name">General Surgery</span>
             <span class="card-sub">Surgical consults</span>
@@ -661,7 +602,6 @@
         </a>
 
         <a class="specialty-card" href="specialties/neurology.html" style="--accent: var(--c-neuro); --icon-bg: #E3F2FD">
-          <div class="card-icon">⚡</div>
           <div class="card-body">
             <span class="card-name">Neurology</span>
             <span class="card-sub">Neurological evaluations</span>
@@ -669,7 +609,6 @@
         </a>
 
         <a class="specialty-card" href="specialties/oncology.html" style="--accent: var(--c-onco); --icon-bg: #FBE9E7">
-          <div class="card-icon">🔴</div>
           <div class="card-body">
             <span class="card-name">Oncology</span>
             <span class="card-sub">Cancer care referrals</span>
@@ -677,7 +616,6 @@
         </a>
 
         <a class="specialty-card" href="specialties/orthopedics.html" style="--accent: var(--c-ortho); --icon-bg: #E0F7FA">
-          <div class="card-icon">🦴</div>
           <div class="card-body">
             <span class="card-name">Orthopedics</span>
             <span class="card-sub">Musculoskeletal &amp; joints</span>
@@ -685,7 +623,6 @@
         </a>
 
         <a class="specialty-card" href="specialties/pain.html" style="--accent: var(--c-pain); --icon-bg: #F3E5F5">
-          <div class="card-icon">💊</div>
           <div class="card-body">
             <span class="card-name">Pain Management</span>
             <span class="card-sub">Chronic &amp; acute pain</span>
@@ -693,7 +630,6 @@
         </a>
 
         <a class="specialty-card" href="specialties/pt-ot.html" style="--accent: var(--c-pt-ot); --icon-bg: #E8F5E9">
-          <div class="card-icon">🏃</div>
           <div class="card-body">
             <span class="card-name">PT / OT</span>
             <span class="card-sub">Physical &amp; occupational therapy</span>
@@ -701,7 +637,6 @@
         </a>
 
         <a class="specialty-card" href="specialties/pulmonary.html" style="--accent: var(--c-pulm); --icon-bg: #E3F2FD">
-          <div class="card-icon">🫁</div>
           <div class="card-body">
             <span class="card-name">Pulmonary</span>
             <span class="card-sub">Lung &amp; respiratory</span>
@@ -715,7 +650,6 @@
       <div class="specialty-grid">
 
         <a class="specialty-card special" href="special/va.html">
-          <div class="card-icon" style="background: #FDF6E3">🎖️</div>
           <div class="card-body">
             <span class="card-name">VA Referrals</span>
             <span class="card-sub">Veterans Affairs — community care</span>
@@ -724,7 +658,6 @@
         </a>
 
         <a class="specialty-card special" href="special/workers-comp.html">
-          <div class="card-icon" style="background: #FDF6E3">📋</div>
           <div class="card-body">
             <span class="card-name">Workers&rsquo; Compensation</span>
             <span class="card-sub">Occupational injury referrals</span>
@@ -736,16 +669,9 @@
 
       <!-- Quick links -->
       <p class="section-heading">Resources</p>
-      <div class="quick-links">
-        <a class="quick-link" href="workflow.html">⚙ Workflow Overview</a>
-        <a class="quick-link" href="inbound-referrals.html">📥 Inbound Referrals</a>
-        <a class="quick-link" href="daily-fax-report.html">📠 Daily Fax Report</a>
-        <a class="quick-link" href="report-request.html">🖨 Report Request</a>
-        <a class="quick-link" href="outbound-worklist.html">📤 Outbound Worklist</a>
-        <a class="quick-link" href="home-health.html">🏡 Home Health</a>
-        <a class="quick-link" href="job-aid.html">📄 Job Aid (All Roles)</a>
-        <a class="quick-link" href="https://jblaise1310.github.io/rhc-today" target="_blank">🏠 RHC Today Home</a>
-      </div>
+      <div class="quick-links" id="quick-links"></div>
+
+      </div><!-- /browse -->
 
     </main>
   </div>
@@ -757,17 +683,8 @@
     <a href="https://jblaise1310.github.io/rhc-today">RHC Today</a>
   </footer>
 
-  <script>
-    // Highlight active nav link based on current page
-    const links = document.querySelectorAll('.nav-link');
-    const current = window.location.pathname.split('/').pop();
-    links.forEach(link => {
-      const href = link.getAttribute('href').split('/').pop();
-      if (href === current || (current === '' && href === 'index.html')) {
-        link.classList.add('active');
-      }
-    });
-  </script>
-
+  <script src="assets/autotext.js"></script>
+  <script src="assets/search-index.js"></script>
+  <script src="assets/search.js"></script>
 </body>
 </html>

@@ -251,6 +251,7 @@
     .wl-card-name.pending { color: var(--slate); font-style: italic; font-weight: 400; }
     @media (max-width: 700px) { .worklist-strip { grid-template-columns: 1fr 1fr; } }
   </style>
+  <link rel="stylesheet" href="../assets/theme.css" />
 </head>
 <body>
 
@@ -268,43 +269,7 @@
   <div class="layout">
 
     <!-- Sidebar -->
-    <nav class="sidebar" aria-label="Specialty navigation">
-
-      <div class="sidebar-section">
-        <span class="sidebar-label">Specialties</span>
-        <a class="nav-link" href="bh.html"><span class="nav-dot" style="background:var(--c-bh)"></span>Behavioral Health</a>
-        <a class="nav-link" href="general-surgery.html"><span class="nav-dot" style="background:var(--c-gen-surg)"></span>General Surgery</a>
-        <a class="nav-link" href="neurology.html"><span class="nav-dot" style="background:var(--c-neuro)"></span>Neurology</a>
-        <a class="nav-link" href="oncology.html"><span class="nav-dot" style="background:var(--c-onco)"></span>Oncology</a>
-        <a class="nav-link" href="orthopedics.html"><span class="nav-dot" style="background:var(--c-ortho)"></span>Orthopedics</a>
-        <a class="nav-link" href="pain.html"><span class="nav-dot" style="background:var(--c-pain)"></span>Pain Management</a>
-        <a class="nav-link" href="pt-ot.html"><span class="nav-dot" style="background:var(--c-pt-ot)"></span>PT / OT</a>
-        <a class="nav-link active" href="pulmonary.html"><span class="nav-dot" style="background:var(--c-pulm)"></span>Pulmonary</a>
-      </div>
-
-      <hr class="sidebar-divider" />
-
-      <div class="sidebar-section">
-        <span class="sidebar-label">Special Processing</span>
-        <a class="nav-link special" href="../special/va.html"><span class="nav-dot"></span>VA Referrals</a>
-        <a class="nav-link special" href="../special/workers-comp.html"><span class="nav-dot"></span>Workers&rsquo; Comp</a>
-      </div>
-
-      <hr class="sidebar-divider" />
-
-      <div class="sidebar-section">
-        <span class="sidebar-label">Resources</span>
-        <a class="nav-link" href="../workflow.html"><span class="nav-dot" style="background:var(--teal)"></span>Workflow Overview</a>
-        <a class="nav-link" href="../inbound-referrals.html"><span class="nav-dot" style="background:var(--teal)"></span>Inbound Referrals</a>
-        <a class="nav-link" href="../daily-fax-report.html"><span class="nav-dot" style="background:var(--teal)"></span>Daily Fax Report</a>
-        <a class="nav-link" href="../report-request.html"><span class="nav-dot" style="background:var(--teal)"></span>Report Request</a>
-        <a class="nav-link" href="../outbound-worklist.html"><span class="nav-dot" style="background:var(--teal)"></span>Outbound Worklist</a>
-        <a class="nav-link" href="../home-health.html"><span class="nav-dot" style="background:var(--teal)"></span>Home Health</a>
-        <a class="nav-link" href="../job-aid.html"><span class="nav-dot" style="background:var(--teal)"></span>Job Aid</a>
-      </div>
-      <hr class="sidebar-divider" />
-
-      <!-- On-page anchor nav -->
+    <nav class="sidebar" id="site-nav" aria-label="Site navigation" data-root="../">
       <div class="page-nav">
         <span class="page-nav-label">On this page</span>
         <a class="page-nav-link" href="#worklist">Worklist Assignments</a>
@@ -313,8 +278,8 @@
         <a class="page-nav-link" href="#followup">ER / Discharge Follow-Up</a>
         <a class="page-nav-link" href="#contact">Contact</a>
       </div>
-
     </nav>
+    <script src="../assets/site.js"></script>
 
     <!-- Main -->
     <main class="main">
@@ -328,7 +293,6 @@
 
       <!-- Specialty header -->
       <div class="spec-header">
-        <div class="spec-icon">🫁</div>
         <div class="spec-header-body">
           <div class="spec-eyebrow">Specialty Referral Guidelines</div>
           <div class="spec-title">Pulmonary</div>
@@ -337,7 +301,7 @@
             Confirm all required testing is complete and attached before submitting. Incomplete referrals may delay scheduling.
           </div>
           <div class="spec-contact">
-            📞 970-731-3700 &nbsp;›&nbsp; Option 2, 2, 2 &nbsp;&mdash;&nbsp; Specialty Team
+            970-731-3700 &nbsp;›&nbsp; Option 2, 2, 2 &nbsp;&mdash;&nbsp; Specialty Team
           </div>
         </div>
       </div>
@@ -422,7 +386,7 @@
 
               <tr>
                 <td>Sleep Apnea</td>
-                <td><span class="pill pill-not-required">✓ Not needed</span></td>
+                <td><span class="pill pill-not-required">Not needed</span></td>
                 <td>
                   Sleep study required before visit<br>
                   <span class="fn-note">ONO, HST, or in-lab sleep study</span>
@@ -435,16 +399,16 @@
 
               <tr>
                 <td>Asthma</td>
-                <td><span class="pill pill-not-required">✓ Not required</span><div class="fn-note">May be ordered after visit at provider's discretion</div></td>
-                <td><span class="pill pill-na">— None required</span></td>
-                <td><span class="pill pill-na">—</span></td>
+                <td><span class="pill pill-not-required">Not required</span><div class="fn-note">May be ordered after visit at provider's discretion</div></td>
+                <td><span class="pill pill-na">None required</span></td>
+                <td><span class="pill pill-na">N/A</span></td>
               </tr>
 
               <tr>
                 <td>COPD</td>
-                <td><span class="pill pill-required">⚠ Required before appt.</span></td>
+                <td><span class="pill pill-required">Required before appt.</span></td>
                 <td>
-                  <span class="pill pill-required">⚠ Chest X-ray required</span><br>
+                  <span class="pill pill-required">Chest X-ray required</span><br>
                   <span class="fn-note">Must be completed before appointment</span>
                 </td>
                 <td>Within past 6 months</td>
@@ -452,7 +416,7 @@
 
               <tr>
                 <td>Pulmonary Hypertension</td>
-                <td><span class="pill pill-required">⚠ Required before appt.</span></td>
+                <td><span class="pill pill-required">Required before appt.</span></td>
                 <td>
                   Copy of recent ECHO if available
                   <div class="fn-note">Attach if on file; not a hard requirement</div>
@@ -462,30 +426,30 @@
 
               <tr>
                 <td>Interstitial Lung Disease (ILD)</td>
-                <td><span class="pill pill-optional">~ May be done after visit</span><div class="fn-note">Unless otherwise directed</div></td>
-                <td><span class="pill pill-na">— None required</span></td>
-                <td><span class="pill pill-na">—</span></td>
+                <td><span class="pill pill-optional">May be done after visit</span><div class="fn-note">Unless otherwise directed</div></td>
+                <td><span class="pill pill-na">None required</span></td>
+                <td><span class="pill pill-na">N/A</span></td>
               </tr>
 
               <tr>
                 <td>Pulmonary Embolism</td>
-                <td><span class="pill pill-not-required">✓ Not needed before appt.</span></td>
-                <td><span class="pill pill-na">— None required</span></td>
-                <td><span class="pill pill-na">—</span></td>
+                <td><span class="pill pill-not-required">Not needed before appt.</span></td>
+                <td><span class="pill pill-na">None required</span></td>
+                <td><span class="pill pill-na">N/A</span></td>
               </tr>
 
               <tr>
                 <td>Bronchiectasis</td>
-                <td><span class="pill pill-not-required">✓ Not required before appt.</span></td>
-                <td><span class="pill pill-na">— None required</span></td>
-                <td><span class="pill pill-na">—</span></td>
+                <td><span class="pill pill-not-required">Not required before appt.</span></td>
+                <td><span class="pill pill-na">None required</span></td>
+                <td><span class="pill pill-na">N/A</span></td>
               </tr>
 
               <tr>
                 <td>Chronic Cough</td>
-                <td><span class="pill pill-required">⚠ Required before appt.</span></td>
+                <td><span class="pill pill-required">Required before appt.</span></td>
                 <td>
-                  <span class="pill pill-required">⚠ Chest X-ray required</span><br>
+                  <span class="pill pill-required">Chest X-ray required</span><br>
                   <span class="fn-note">Must be completed before appointment</span>
                 </td>
                 <td>Within past 6 months</td>
@@ -497,10 +461,10 @@
 
         <!-- Pill legend -->
         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px;">
-          <span class="pill pill-required">⚠ Required before appointment</span>
-          <span class="pill pill-not-required">✓ Not required</span>
-          <span class="pill pill-optional">~ May be done after visit</span>
-          <span class="pill pill-na">— Not applicable</span>
+          <span class="pill pill-required">Required before appointment</span>
+          <span class="pill pill-not-required">Not required</span>
+          <span class="pill pill-optional">May be done after visit</span>
+          <span class="pill pill-na">Not applicable</span>
         </div>
       </section>
 
@@ -551,11 +515,11 @@
       <section id="ops">
         <p class="section-heading">Operational Notes</p>
         <div class="info-card">
-          <h3>📋 PFT Availability</h3>
+          <h3>PFT Availability</h3>
           <p>Patients referred for COPD or Pulmonary Hypertension sometimes struggle to complete PFT quickly due to scheduling availability. Dr. Holcomb has coordinated with Vicki and the RTs to increase PFT capacity. If a patient is unable to complete PFT before the referral appointment window, contact the specialty team to discuss alternatives.</p>
         </div>
         <div class="info-card">
-          <h3>📨 Incomplete Referral Response</h3>
+          <h3>Incomplete Referral Response</h3>
           <p>When a referral is received without required testing, a standard notification is sent back to the referring provider. A formal return form is in development. Until then, contact the specialty team directly if you receive an incomplete referral rejection.</p>
         </div>
       </section>
@@ -564,7 +528,7 @@
       <section id="contact">
         <p class="section-heading">Contact</p>
         <div class="info-card">
-          <h3>📞 Specialty Team</h3>
+          <h3>Specialty Team</h3>
           <p style="font-size:1rem; font-weight:600; color:var(--accent);">970-731-3700 &nbsp;&rsaquo;&nbsp; Option 2, 2, 2</p>
           <ul style="margin-top:10px;">
             <li>Referral submission questions</li>
@@ -583,16 +547,6 @@
     Referral Management Resource &nbsp;|&nbsp;
     <a href="https://jblaise1310.github.io/rhc-today">RHC Today</a>
   </footer>
-
-  <script>
-    // Active nav link
-    const links = document.querySelectorAll('.nav-link');
-    const current = window.location.pathname.split('/').pop();
-    links.forEach(link => {
-      const href = link.getAttribute('href').split('/').pop();
-      if (href === current) link.classList.add('active');
-    });
-  </script>
 
 </body>
 </html>

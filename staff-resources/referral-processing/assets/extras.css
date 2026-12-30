@@ -1,0 +1,18 @@
+/* Shared callout and list styles for pages that add workflow material. */
+:root { --red:#C0392B; --red-light:#FDECEA; }
+.callout .label { display:block; font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:3px; }
+.callout.tip { border-left:4px solid #028090; background:#E1F5F7; }
+.callout.tip .label { color:#01606D; }
+.callout.important { border-left:4px solid #C0392B; background:#FDECEA; }
+.callout.important .label { color:#C0392B; }
+.callout.stop { border-left:4px solid #C0392B; background:#FDECEA; }
+.callout.stop .label { color:#C0392B; }
+.callout.provisional { border:1px dashed #C9982A; border-left:4px solid #C9982A; background:#FDF6E3; }
+.callout.provisional .label { color:#A87C1E; }
+.callout a { color:inherit; font-weight:600; }
+ol.howto { list-style:none; counter-reset:h; display:flex; flex-direction:column; gap:8px; margin:0 0 18px; padding:0; }
+ol.howto li { counter-increment:h; position:relative; padding-left:38px; font-size:.86rem; color:#3D5363; line-height:1.6; }
+ol.howto li::before { content:counter(h); position:absolute; left:0; top:0; width:26px; height:26px; border-radius:50%; background:#0D2B45; color:#fff; font-size:.74rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+ul.bul { padding-left:20px; margin:0 0 18px; display:flex; flex-direction:column; gap:5px; }
+ul.bul li { font-size:.86rem; color:#3D5363; line-height:1.6; }
+.sec-title { font-family:'DM Serif Display',serif; font-weight:400; font-size:1.4rem; color:#0D2B45; margin-bottom:14px; padding-bottom:8px; border-bottom:1px solid #D5DDE2; }

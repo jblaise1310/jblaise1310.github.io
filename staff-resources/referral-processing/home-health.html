@@ -116,6 +116,7 @@
       .wl-table td:first-child { width: auto; }
     }
   </style>
+  <link rel="stylesheet" href="assets/theme.css" />
 </head>
 <body>
   <header class="topbar">
@@ -126,36 +127,7 @@
     <div class="topbar-right"><a class="topbar-back" href="index.html">&#8592; Home</a></div>
   </header>
   <div class="layout">
-    <nav class="sidebar" aria-label="Site navigation">
-      <div class="sidebar-section">
-        <span class="sidebar-label">Specialties</span>
-        <a class="nav-link" href="specialties/bh.html"><span class="nav-dot" style="background:var(--c-bh)"></span>Behavioral Health</a>
-        <a class="nav-link" href="specialties/general-surgery.html"><span class="nav-dot" style="background:var(--c-gen-surg)"></span>General Surgery</a>
-        <a class="nav-link" href="specialties/neurology.html"><span class="nav-dot" style="background:var(--c-neuro)"></span>Neurology</a>
-        <a class="nav-link" href="specialties/oncology.html"><span class="nav-dot" style="background:var(--c-onco)"></span>Oncology</a>
-        <a class="nav-link" href="specialties/orthopedics.html"><span class="nav-dot" style="background:var(--c-ortho)"></span>Orthopedics</a>
-        <a class="nav-link" href="specialties/pain.html"><span class="nav-dot" style="background:var(--c-pain)"></span>Pain Management</a>
-        <a class="nav-link" href="specialties/pt-ot.html"><span class="nav-dot" style="background:var(--c-pt-ot)"></span>PT / OT</a>
-        <a class="nav-link" href="specialties/pulmonary.html"><span class="nav-dot" style="background:var(--c-pulm)"></span>Pulmonary</a>
-      </div>
-      <hr class="sidebar-divider" />
-      <div class="sidebar-section">
-        <span class="sidebar-label">Special Processing</span>
-        <a class="nav-link special" href="special/va.html"><span class="nav-dot" style="background:var(--gold)"></span>VA Referrals</a>
-        <a class="nav-link special" href="special/workers-comp.html"><span class="nav-dot" style="background:var(--gold)"></span>Workers&rsquo; Comp</a>
-      </div>
-      <hr class="sidebar-divider" />
-      <div class="sidebar-section">
-        <span class="sidebar-label">Resources</span>
-        <a class="nav-link" href="workflow.html"><span class="nav-dot" style="background:var(--teal)"></span>Workflow Overview</a>
-        <a class="nav-link" href="inbound-referrals.html"><span class="nav-dot" style="background:var(--teal)"></span>Inbound Referrals</a>
-        <a class="nav-link" href="daily-fax-report.html"><span class="nav-dot" style="background:var(--teal)"></span>Daily Fax Report</a>
-        <a class="nav-link" href="report-request.html"><span class="nav-dot" style="background:var(--teal)"></span>Report Request</a>
-        <a class="nav-link" href="outbound-worklist.html"><span class="nav-dot" style="background:var(--teal)"></span>Outbound Worklist</a>
-        <a class="nav-link active" href="home-health.html"><span class="nav-dot" style="background:var(--teal)"></span>Home Health</a>
-        <a class="nav-link" href="job-aid.html"><span class="nav-dot" style="background:var(--teal)"></span>Job Aid</a>
-      </div>
-      <hr class="sidebar-divider" />
+    <nav class="sidebar" id="site-nav" aria-label="Site navigation" data-root="">
       <div class="page-nav">
         <span class="page-nav-label">On this page</span>
         <a class="page-nav-link" href="#services">Services</a>
@@ -167,6 +139,7 @@
         <a class="page-nav-link" href="#checklist">Checklist</a>
       </div>
     </nav>
+    <script src="assets/site.js"></script>
     <main class="main">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="index.html">Referral Management</a>
@@ -250,7 +223,7 @@
 
       <p class="section-heading" id="checklist">Quick Reference Checklist</p>
       <div class="qr-card">
-        <h3>&#9997; Home Health Checklist</h3>
+        <h3>Home Health Checklist</h3>
         <ul><li>Patient is homebound and has been seen face to face in the last 90 days</li><li>Condition qualifies (not frail elderly, weakness, deconditioning, or fatigue)</li><li>Send the referral with the office visit note</li><li>After Home Health accepts: complete the Certification and Face to Face form</li><li>Provider signs, then scan into the chart</li><li>Send the signed Face to Face to Home Health and close the referral</li></ul>
       </div>
     </main>

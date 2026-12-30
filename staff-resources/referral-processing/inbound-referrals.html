@@ -140,6 +140,8 @@
       .finish-grid { grid-template-columns: 1fr 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="assets/extras.css" />
+  <link rel="stylesheet" href="assets/theme.css" />
 </head>
 <body>
 
@@ -154,36 +156,7 @@
   </header>
 
   <div class="layout">
-    <nav class="sidebar" aria-label="Site navigation">
-      <div class="sidebar-section">
-        <span class="sidebar-label">Specialties</span>
-        <a class="nav-link" href="specialties/bh.html"><span class="nav-dot" style="background:var(--c-bh)"></span>Behavioral Health</a>
-        <a class="nav-link" href="specialties/general-surgery.html"><span class="nav-dot" style="background:var(--c-gen-surg)"></span>General Surgery</a>
-        <a class="nav-link" href="specialties/neurology.html"><span class="nav-dot" style="background:var(--c-neuro)"></span>Neurology</a>
-        <a class="nav-link" href="specialties/oncology.html"><span class="nav-dot" style="background:var(--c-onco)"></span>Oncology</a>
-        <a class="nav-link" href="specialties/orthopedics.html"><span class="nav-dot" style="background:var(--c-ortho)"></span>Orthopedics</a>
-        <a class="nav-link" href="specialties/pain.html"><span class="nav-dot" style="background:var(--c-pain)"></span>Pain Management</a>
-        <a class="nav-link" href="specialties/pt-ot.html"><span class="nav-dot" style="background:var(--c-pt-ot)"></span>PT / OT</a>
-        <a class="nav-link" href="specialties/pulmonary.html"><span class="nav-dot" style="background:var(--c-pulm)"></span>Pulmonary</a>
-      </div>
-      <hr class="sidebar-divider" />
-      <div class="sidebar-section">
-        <span class="sidebar-label">Special Processing</span>
-        <a class="nav-link special" href="special/va.html"><span class="nav-dot" style="background:var(--gold)"></span>VA Referrals</a>
-        <a class="nav-link special" href="special/workers-comp.html"><span class="nav-dot" style="background:var(--gold)"></span>Workers' Comp</a>
-      </div>
-      <hr class="sidebar-divider" />
-      <div class="sidebar-section">
-        <span class="sidebar-label">Resources</span>
-        <a class="nav-link" href="workflow.html"><span class="nav-dot" style="background:var(--teal)"></span>Workflow Overview</a>
-        <a class="nav-link active" href="inbound-referrals.html"><span class="nav-dot" style="background:var(--teal)"></span>Inbound Referrals</a>
-        <a class="nav-link" href="daily-fax-report.html"><span class="nav-dot" style="background:var(--teal)"></span>Daily Fax Report</a>
-        <a class="nav-link" href="report-request.html"><span class="nav-dot" style="background:var(--teal)"></span>Report Request</a>
-        <a class="nav-link" href="outbound-worklist.html"><span class="nav-dot" style="background:var(--teal)"></span>Outbound Worklist</a>
-        <a class="nav-link" href="home-health.html"><span class="nav-dot" style="background:var(--teal)"></span>Home Health</a>
-        <a class="nav-link" href="job-aid.html"><span class="nav-dot" style="background:var(--teal)"></span>Job Aid</a>
-      </div>
-      <hr class="sidebar-divider" />
+    <nav class="sidebar" id="site-nav" aria-label="Site navigation" data-root="">
       <div class="page-nav">
         <span class="page-nav-label">On this page</span>
         <a class="page-nav-link" href="#overview">Overview</a>
@@ -192,9 +165,11 @@
         <a class="page-nav-link" href="#step3">Step 3 &mdash; Build Referral</a>
         <a class="page-nav-link" href="#step4">Step 4 &mdash; Scheduling</a>
         <a class="page-nav-link" href="#step5">Step 5 &mdash; Finalize</a>
+        <a class="page-nav-link" href="#step6">Step 6 &mdash; Patient Seen</a>
         <a class="page-nav-link" href="#quickref">Quick Reference</a>
       </div>
     </nav>
+    <script src="assets/site.js"></script>
 
     <main class="main">
 
@@ -207,7 +182,7 @@
       <div class="page-header">
         <div class="page-eyebrow">Referral Specialist Workflow</div>
         <h1>Inbound Referrals</h1>
-        <p>For referrals received from outside providers to Primary Care Clinic. Inbound referral faxes are found in the <strong style="color:#B2EBF2">Specialist Referrals Fax Folder</strong> on the Z: Shared Drive.</p>
+        <p>For referrals received from outside providers to Primary Care Clinic. Inbound referral faxes are found in the <strong style="color:#C8DDE8">Specialist Referrals Fax Folder</strong> on the Z: Shared Drive.</p>
       </div>
 
       <div class="callout info" id="overview">
@@ -234,10 +209,10 @@
           </div>
 
           <div class="decision-box" style="margin-top:20px;">
-            <div class="decision-box-title">&#9660; Based on your search result, follow the correct path:</div>
+            <div class="decision-box-title">Based on your search result, follow the correct path:</div>
             <div class="decision-paths">
               <div class="decision-path existing">
-                <div class="decision-path-label">&#10003; Patient Found (Established)</div>
+                <div class="decision-path-label">Patient Found (Established)</div>
                 <p>Open the patient's chart by selecting an encounter and clicking <strong>OK.</strong> Select <strong>Chart Review</strong> and click <strong>OK.</strong></p>
                 <p style="margin-top:8px;">Then scan the referral into the chart:</p>
                 <ul style="padding-left:16px;margin-top:6px;display:flex;flex-direction:column;gap:4px;">
@@ -249,12 +224,12 @@
                   <li style="font-size:0.8rem;color:var(--text-mid);">Click <strong>Import</strong> &rarr; find referral in fax folder &rarr; double-click to attach</li>
                   <li style="font-size:0.8rem;color:var(--text-mid);">Click <strong>Sign</strong> and close the box</li>
                 </ul>
-                <p style="margin-top:10px;font-size:0.8rem;font-weight:600;color:var(--teal-dim);">Referral is now scanned in. Proceed to Step 3.</p>
+                <p style="margin-top:10px;font-size:0.8rem;font-weight:600;color:var(--navy);">Referral is now scanned in. Proceed to Step 3.</p>
               </div>
               <div class="decision-path new-pt">
-                <div class="decision-path-label">&#9888; Patient Not Found (New)</div>
+                <div class="decision-path-label">Patient Not Found (New)</div>
                 <p>The patient will need a new profile built before you can scan in the referral.</p>
-                <p style="margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--gold-dim);">Proceed to Step 2 to build the patient profile first.</p>
+                <p style="margin-top:8px;font-size:0.8rem;font-weight:600;color:var(--navy);">Proceed to Step 2 to build the patient profile first.</p>
                 <p style="margin-top:8px;font-size:0.78rem;color:var(--slate);font-style:italic;">Note: You will not be able to scan the referral into the chart until after the referral is built for new patients.</p>
               </div>
             </div>
@@ -319,7 +294,7 @@
 
           <p style="margin-top:14px;">Complete the <strong>Case Details</strong> fields:</p>
           <ul>
-            <li><strong>Medical Service:</strong> Select <span class="field-ref">RM (Specialty)</span> <span class="tag tag-glitch">&#9888; Known Glitch</span> &mdash; you will need to do this step twice due to a system glitch</li>
+            <li><strong>Medical Service:</strong> Select <span class="field-ref">RM (Specialty)</span> <span class="tag tag-glitch">Known Glitch</span> &mdash; you will need to do this step twice due to a system glitch</li>
             <li><strong>Referral Reason:</strong> Found on the referral document</li>
             <li><strong>Codified Reason:</strong> Enter the ICD-10 code and select the data</li>
             <li><strong>Referred From:</strong> Outside provider &mdash; most often not in the system; leave blank or use the magnifying glass to search by last name</li>
@@ -355,14 +330,14 @@
             <li>Check whether the patient already has an appointment scheduled for this specialty</li>
           </ul>
           <div class="decision-box" style="margin-top:16px;margin-bottom:0;">
-            <div class="decision-box-title">&#9660; Does the patient have an existing appointment?</div>
+            <div class="decision-box-title">Does the patient have an existing appointment?</div>
             <div class="decision-paths">
               <div class="decision-path existing">
-                <div class="decision-path-label">&#10003; Appointment Exists</div>
+                <div class="decision-path-label">Appointment Exists</div>
                 <p>Attach the appointment to the referral. Status will change to <strong>Scheduled.</strong></p>
               </div>
               <div class="decision-path new-pt">
-                <div class="decision-path-label">&#9472; No Appointment Yet</div>
+                <div class="decision-path-label">No Appointment Yet</div>
                 <p>Leave the status as-is. The referral remains in queue for scheduling.</p>
               </div>
             </div>
@@ -387,7 +362,7 @@
           </div>
 
           <div class="sub-section extra" style="background:#FFF8E1;border-left:3px solid var(--gold);margin-top:12px;">
-            <div class="sub-section-label" style="color:var(--gold-dim);">Existing Patient &mdash; Orthopedics</div>
+            <div class="sub-section-label" style="color:var(--navy);">Existing Patient &mdash; Orthopedics</div>
             <ul>
               <li>Go to the <strong>Provider Process</strong> screen and find the patient</li>
               <li>Status will show <strong>Pending Acceptance</strong></li>
@@ -431,10 +406,26 @@
         </div>
       </div>
 
+      <!-- Step 6 -->
+      <div class="step-card" id="step6">
+        <div class="step-card-header">
+          <div class="step-card-num">6</div>
+          <div>
+            <div class="step-card-title">Complete a Patient Seen Referral</div>
+            <div class="step-card-subtitle">After the specialty visit, send the documentation back and close the referral</div>
+          </div>
+        </div>
+        <div class="step-card-body">
+          <div class="callout tip" style="margin-bottom:16px;"><span class="label">Workflow Tip</span>For daily completion work, <strong>Patient Seen</strong> is actionable. <strong>Scheduled</strong> is not. To set up your list, see <a href="work-lists.html" style="color:var(--teal-dim);font-weight:600;">Work Lists</a>.</div>
+          <ol class="howto"><li>Open the <strong>Patient Seen</strong> item.</li><li>Confirm the originating outside organization.</li><li>Confirm the completed specialty visit.</li><li>Find and attach the completed provider note.</li><li>Attach relevant imaging or results when appropriate.</li><li>Confirm the referring organization&rsquo;s verified fax number.</li><li>Send the documentation back.</li><li>Confirm the transmission was successful.</li><li>Change the referral status to <strong>Completed</strong>.</li><li>Add a brief completion comment.</li></ol>
+          <div class="autotext" data-id="REFRETURNED"></div>
+        </div>
+      </div>
+
       <!-- Quick Reference -->
       <p class="section-heading" id="quickref">Quick Reference</p>
       <div class="qr-card">
-        <h3>&#9997; Inbound Referral Checklist</h3>
+        <h3>Inbound Referral Checklist</h3>
         <ul>
           <li>Locate referral in <strong>Specialist Referrals Fax Folder</strong> on Z: Drive</li>
           <li><strong>Step 1:</strong> Search patient by DOB in PowerChart (Patient &rarr; Search)</li>
@@ -444,6 +435,7 @@
           <li><strong>Step 3:</strong> Add Inbound Referral in RM &rarr; enter DOB &rarr; complete Case Details &rarr; Next &rarr; Previous &rarr; Next (glitch workaround) &rarr; Submit</li>
           <li><strong>Step 4:</strong> Provider Process &rarr; check Scheduling tab &rarr; attach existing appointment if found</li>
           <li><strong>Step 5:</strong> Finalize per specialty / patient type (see table above)</li>
+          <li><strong>Step 6:</strong> After the visit, return the completed provider note to the referring organization, then set the status to Completed</li>
           <li><strong>Last step for new patients:</strong> Delete referral from Z: Drive Specialist Referral Folder</li>
         </ul>
       </div>
@@ -461,5 +453,6 @@
     <a href="https://jblaise1310.github.io/rhc-today">RHC Today</a>
   </footer>
 
+  <script src="assets/autotext.js"></script>
 </body>
 </html>

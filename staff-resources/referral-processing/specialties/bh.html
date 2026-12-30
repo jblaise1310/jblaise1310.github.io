@@ -99,6 +99,7 @@
     .wl-card-name.pending { color: var(--slate); font-style: italic; font-weight: 400; }
     @media (max-width: 700px) { .worklist-strip { grid-template-columns: 1fr 1fr; } }
   </style>
+  <link rel="stylesheet" href="../assets/theme.css" />
 </head>
 <body>
   <header class="topbar">
@@ -109,36 +110,7 @@
     <div class="topbar-right"><a class="topbar-back" href="../index.html">&#8592; All Specialties</a></div>
   </header>
   <div class="layout">
-    <nav class="sidebar" aria-label="Specialty navigation">
-      <div class="sidebar-section">
-        <span class="sidebar-label">Specialties</span>
-        <a class="nav-link active" href="bh.html" style="border-left-color:var(--c-bh)"><span class="nav-dot" style="background:var(--c-bh)"></span>Behavioral Health</a>
-        <a class="nav-link" href="general-surgery.html"><span class="nav-dot" style="background:var(--c-gen-surg)"></span>General Surgery</a>
-        <a class="nav-link" href="neurology.html"><span class="nav-dot" style="background:var(--c-neuro)"></span>Neurology</a>
-        <a class="nav-link" href="oncology.html"><span class="nav-dot" style="background:var(--c-onco)"></span>Oncology</a>
-        <a class="nav-link" href="orthopedics.html"><span class="nav-dot" style="background:var(--c-ortho)"></span>Orthopedics</a>
-        <a class="nav-link" href="pain.html"><span class="nav-dot" style="background:var(--c-pain)"></span>Pain Management</a>
-        <a class="nav-link" href="pt-ot.html"><span class="nav-dot" style="background:var(--c-pt-ot)"></span>PT / OT</a>
-        <a class="nav-link" href="pulmonary.html"><span class="nav-dot" style="background:var(--c-pulm)"></span>Pulmonary</a>
-      </div>
-      <hr class="sidebar-divider" />
-      <div class="sidebar-section">
-        <span class="sidebar-label">Special Processing</span>
-        <a class="nav-link special" href="../special/va.html"><span class="nav-dot" style="background:var(--gold)"></span>VA Referrals</a>
-        <a class="nav-link special" href="../special/workers-comp.html"><span class="nav-dot" style="background:var(--gold)"></span>Workers&rsquo; Comp</a>
-      </div>
-      <hr class="sidebar-divider" />
-      <div class="sidebar-section">
-        <span class="sidebar-label">Resources</span>
-        <a class="nav-link" href="../workflow.html"><span class="nav-dot" style="background:var(--teal)"></span>Workflow Overview</a>
-        <a class="nav-link" href="../inbound-referrals.html"><span class="nav-dot" style="background:var(--teal)"></span>Inbound Referrals</a>
-        <a class="nav-link" href="../daily-fax-report.html"><span class="nav-dot" style="background:var(--teal)"></span>Daily Fax Report</a>
-        <a class="nav-link" href="../report-request.html"><span class="nav-dot" style="background:var(--teal)"></span>Report Request</a>
-        <a class="nav-link" href="../outbound-worklist.html"><span class="nav-dot" style="background:var(--teal)"></span>Outbound Worklist</a>
-        <a class="nav-link" href="../home-health.html"><span class="nav-dot" style="background:var(--teal)"></span>Home Health</a>
-        <a class="nav-link" href="../job-aid.html"><span class="nav-dot" style="background:var(--teal)"></span>Job Aid</a>
-      </div>
-      <hr class="sidebar-divider" />
+    <nav class="sidebar" id="site-nav" aria-label="Site navigation" data-root="../">
       <div class="page-nav">
         <span class="page-nav-label">On this page</span>
         <a class="page-nav-link" href="#worklist">Worklist</a>
@@ -149,6 +121,7 @@
         <a class="page-nav-link" href="#contact">Contact</a>
       </div>
     </nav>
+    <script src="../assets/site.js"></script>
     <main class="main">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="../index.html">Referral Management</a>
@@ -156,12 +129,11 @@
         <span>Behavioral Health</span>
       </nav>
       <div class="spec-header">
-        <div class="spec-icon">🧠</div>
         <div>
           <div class="spec-eyebrow">Specialty Referral Guidelines</div>
           <div class="spec-title">Behavioral Health</div>
           <div class="spec-subtitle">Outpatient mental health and professional counseling referrals. Includes BH Specialists and Outpatient Mental Health.</div>
-          <div class="spec-contact">&#128222; Contact information to be confirmed</div>
+          <div class="spec-contact">Contact information to be confirmed</div>
         </div>
       </div>
 
@@ -201,7 +173,7 @@
       <section id="reasons">
         <p class="section-heading">Common Referral Reasons</p>
         <div class="info-card">
-          <h3>&#128203; Typical Reasons for Referral</h3>
+          <h3>Typical Reasons for Referral</h3>
           <ul><li>Depression / anxiety screening with need for outpatient therapy</li><li>PTSD evaluation and treatment</li><li>Substance use disorder counseling referral</li><li>Mood disorder management</li><li>ADHD evaluation (adult)</li><li>Grief counseling or adjustment disorder</li><li>Chronic pain with psychological component</li></ul>
         </div>
       </section>
@@ -217,7 +189,7 @@
             <section id="docs">
         <p class="section-heading">Commonly Attached Documents</p>
         <div class="info-card">
-          <h3>&#128196; Documents to Gather</h3>
+          <h3>Documents to Gather</h3>
           <ul><li>Office visit note</li></ul>
         </div>
       </section>
@@ -225,7 +197,7 @@
       <section id="notes">
         <p class="section-heading">Processing Notes</p>
         <div class="info-card">
-          <h3>&#9998; Notes &amp; Reminders</h3>
+          <h3>Notes &amp; Reminders</h3>
           <ul><li>BH Specialists handle both Review and Process stages internally</li><li>PSR completes scheduling (3A) and referral completion (3B)</li><li>Professional Counseling referrals follow the same worklist path as BH</li><li>Outpatient Mental Health referrals are handled separately by Marcia Newth — verify current assignment</li><li>Confirm insurance authorization requirements before submitting; some plans require prior auth for BH</li></ul>
         </div>
       </section>

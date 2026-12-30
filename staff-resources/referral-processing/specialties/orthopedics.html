@@ -99,6 +99,7 @@
     .wl-card-name.pending { color: var(--slate); font-style: italic; font-weight: 400; }
     @media (max-width: 700px) { .worklist-strip { grid-template-columns: 1fr 1fr; } }
   </style>
+  <link rel="stylesheet" href="../assets/theme.css" />
 </head>
 <body>
   <header class="topbar">
@@ -109,36 +110,7 @@
     <div class="topbar-right"><a class="topbar-back" href="../index.html">&#8592; All Specialties</a></div>
   </header>
   <div class="layout">
-    <nav class="sidebar" aria-label="Specialty navigation">
-      <div class="sidebar-section">
-        <span class="sidebar-label">Specialties</span>
-        <a class="nav-link" href="bh.html"><span class="nav-dot" style="background:var(--c-bh)"></span>Behavioral Health</a>
-        <a class="nav-link" href="general-surgery.html"><span class="nav-dot" style="background:var(--c-gen-surg)"></span>General Surgery</a>
-        <a class="nav-link" href="neurology.html"><span class="nav-dot" style="background:var(--c-neuro)"></span>Neurology</a>
-        <a class="nav-link" href="oncology.html"><span class="nav-dot" style="background:var(--c-onco)"></span>Oncology</a>
-        <a class="nav-link active" href="orthopedics.html" style="border-left-color:var(--c-ortho)"><span class="nav-dot" style="background:var(--c-ortho)"></span>Orthopedics</a>
-        <a class="nav-link" href="pain.html"><span class="nav-dot" style="background:var(--c-pain)"></span>Pain Management</a>
-        <a class="nav-link" href="pt-ot.html"><span class="nav-dot" style="background:var(--c-pt-ot)"></span>PT / OT</a>
-        <a class="nav-link" href="pulmonary.html"><span class="nav-dot" style="background:var(--c-pulm)"></span>Pulmonary</a>
-      </div>
-      <hr class="sidebar-divider" />
-      <div class="sidebar-section">
-        <span class="sidebar-label">Special Processing</span>
-        <a class="nav-link special" href="../special/va.html"><span class="nav-dot" style="background:var(--gold)"></span>VA Referrals</a>
-        <a class="nav-link special" href="../special/workers-comp.html"><span class="nav-dot" style="background:var(--gold)"></span>Workers&rsquo; Comp</a>
-      </div>
-      <hr class="sidebar-divider" />
-      <div class="sidebar-section">
-        <span class="sidebar-label">Resources</span>
-        <a class="nav-link" href="../workflow.html"><span class="nav-dot" style="background:var(--teal)"></span>Workflow Overview</a>
-        <a class="nav-link" href="../inbound-referrals.html"><span class="nav-dot" style="background:var(--teal)"></span>Inbound Referrals</a>
-        <a class="nav-link" href="../daily-fax-report.html"><span class="nav-dot" style="background:var(--teal)"></span>Daily Fax Report</a>
-        <a class="nav-link" href="../report-request.html"><span class="nav-dot" style="background:var(--teal)"></span>Report Request</a>
-        <a class="nav-link" href="../outbound-worklist.html"><span class="nav-dot" style="background:var(--teal)"></span>Outbound Worklist</a>
-        <a class="nav-link" href="../home-health.html"><span class="nav-dot" style="background:var(--teal)"></span>Home Health</a>
-        <a class="nav-link" href="../job-aid.html"><span class="nav-dot" style="background:var(--teal)"></span>Job Aid</a>
-      </div>
-      <hr class="sidebar-divider" />
+    <nav class="sidebar" id="site-nav" aria-label="Site navigation" data-root="../">
       <div class="page-nav">
         <span class="page-nav-label">On this page</span>
         <a class="page-nav-link" href="#worklist">Worklist</a>
@@ -149,6 +121,7 @@
         <a class="page-nav-link" href="#contact">Contact</a>
       </div>
     </nav>
+    <script src="../assets/site.js"></script>
     <main class="main">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="../index.html">Referral Management</a>
@@ -156,12 +129,11 @@
         <span>Orthopedics</span>
       </nav>
       <div class="spec-header">
-        <div class="spec-icon">🦴</div>
         <div>
           <div class="spec-eyebrow">Specialty Referral Guidelines</div>
           <div class="spec-title">Orthopedics</div>
           <div class="spec-subtitle">Musculoskeletal and joint referrals including fractures, arthritis, sports injuries, and surgical evaluation.</div>
-          <div class="spec-contact">&#128222; Contact information to be confirmed</div>
+          <div class="spec-contact">Contact information to be confirmed</div>
         </div>
       </div>
 
@@ -201,7 +173,7 @@
       <section id="reasons">
         <p class="section-heading">Common Referral Reasons</p>
         <div class="info-card">
-          <h3>&#128203; Typical Reasons for Referral</h3>
+          <h3>Typical Reasons for Referral</h3>
           <ul><li>Joint pain — knee, hip, shoulder, or ankle</li><li>Fracture evaluation or follow-up</li><li>Rotator cuff injury</li><li>ACL or ligament injury</li><li>Osteoarthritis management / surgical evaluation</li><li>Back or spine surgical consultation</li><li>Carpal tunnel release evaluation</li><li>Joint replacement consultation</li></ul>
         </div>
       </section>
@@ -217,7 +189,7 @@
             <section id="docs">
         <p class="section-heading">Commonly Attached Documents</p>
         <div class="info-card">
-          <h3>&#128196; Documents to Gather</h3>
+          <h3>Documents to Gather</h3>
           <ul><li>Office visit note</li><li>Imaging reports if available (X-ray, MRI)</li></ul>
         </div>
       </section>
@@ -225,7 +197,7 @@
       <section id="notes">
         <p class="section-heading">Processing Notes</p>
         <div class="info-card">
-          <h3>&#9998; Notes &amp; Reminders</h3>
+          <h3>Notes &amp; Reminders</h3>
           <ul><li>Referral Specialist manages all four stages for Orthopedics referrals</li><li>Orthopedic Surgery (e.g., Sarah Kinser) is a separate worklist from general Orthopedics — confirm the correct referral destination with the provider</li><li>X-rays are typically required before the orthopedic visit — confirm imaging has been completed and attach results</li><li>For inbound referrals to Orthopedics, the finalization path requires Accept &rarr; Preadmit &rarr; Call Patient to Schedule</li><li>Physical therapy is often ordered concurrently or as a first step before orthopedic consultation</li></ul>
         </div>
       </section>
@@ -233,7 +205,7 @@
       <section id="contact">
         <p class="section-heading">Contact</p>
         <div class="info-card">
-          <h3>&#128222; Team RN &mdash; Tori &nbsp; x3919</h3>
+          <h3>Team RN &mdash; Tori &nbsp; x3919</h3>
           <ul>
             <li>Referral submission questions</li>
             <li>Incomplete referral follow-up</li>

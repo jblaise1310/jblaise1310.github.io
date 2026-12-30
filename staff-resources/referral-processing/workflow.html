@@ -185,6 +185,8 @@
       .main { padding: 24px 20px 60px; }
     }
   </style>
+  <link rel="stylesheet" href="assets/extras.css" />
+  <link rel="stylesheet" href="assets/theme.css" />
 </head>
 <body>
 
@@ -201,45 +203,18 @@
   <div class="layout">
 
     <!-- Sidebar -->
-    <nav class="sidebar" aria-label="Site navigation">
-      <div class="sidebar-section">
-        <span class="sidebar-label">Specialties</span>
-        <a class="nav-link" href="specialties/bh.html"><span class="nav-dot" style="background:var(--c-bh)"></span>Behavioral Health</a>
-        <a class="nav-link" href="specialties/general-surgery.html"><span class="nav-dot" style="background:var(--c-gen-surg)"></span>General Surgery</a>
-        <a class="nav-link" href="specialties/neurology.html"><span class="nav-dot" style="background:var(--c-neuro)"></span>Neurology</a>
-        <a class="nav-link" href="specialties/oncology.html"><span class="nav-dot" style="background:var(--c-onco)"></span>Oncology</a>
-        <a class="nav-link" href="specialties/orthopedics.html"><span class="nav-dot" style="background:var(--c-ortho)"></span>Orthopedics</a>
-        <a class="nav-link" href="specialties/pain.html"><span class="nav-dot" style="background:var(--c-pain)"></span>Pain Management</a>
-        <a class="nav-link" href="specialties/pt-ot.html"><span class="nav-dot" style="background:var(--c-pt-ot)"></span>PT / OT</a>
-        <a class="nav-link" href="specialties/pulmonary.html"><span class="nav-dot" style="background:var(--c-pulm)"></span>Pulmonary</a>
-      </div>
-      <hr class="sidebar-divider" />
-      <div class="sidebar-section">
-        <span class="sidebar-label">Special Processing</span>
-        <a class="nav-link special" href="special/va.html"><span class="nav-dot" style="background:var(--gold)"></span>VA Referrals</a>
-        <a class="nav-link special" href="special/workers-comp.html"><span class="nav-dot" style="background:var(--gold)"></span>Workers&rsquo; Comp</a>
-      </div>
-      <hr class="sidebar-divider" />
-      <div class="sidebar-section">
-        <span class="sidebar-label">Resources</span>
-        <a class="nav-link active" href="workflow.html"><span class="nav-dot" style="background:var(--teal)"></span>Workflow Overview</a>
-        <a class="nav-link" href="inbound-referrals.html"><span class="nav-dot" style="background:var(--teal)"></span>Inbound Referrals</a>
-        <a class="nav-link" href="daily-fax-report.html"><span class="nav-dot" style="background:var(--teal)"></span>Daily Fax Report</a>
-        <a class="nav-link" href="report-request.html"><span class="nav-dot" style="background:var(--teal)"></span>Report Request</a>
-        <a class="nav-link" href="outbound-worklist.html"><span class="nav-dot" style="background:var(--teal)"></span>Outbound Worklist</a>
-        <a class="nav-link" href="home-health.html"><span class="nav-dot" style="background:var(--teal)"></span>Home Health</a>
-        <a class="nav-link" href="job-aid.html"><span class="nav-dot" style="background:var(--teal)"></span>Job Aid</a>
-      </div>
-      <hr class="sidebar-divider" />
+    <nav class="sidebar" id="site-nav" aria-label="Site navigation" data-root="">
       <div class="page-nav">
         <span class="page-nav-label">On this page</span>
         <a class="page-nav-link" href="#stages">The Three Stages</a>
+        <a class="page-nav-link" href="#stopask">Stop and Ask</a>
         <a class="page-nav-link" href="#statuses">Referral Statuses</a>
-        <a class="page-nav-link" href="#worklist">Worklist Managers</a>
         <a class="page-nav-link" href="#previsit">Pre-Visit Order Workflow</a>
+        <a class="page-nav-link" href="#urgent">Urgent Referrals</a>
         <a class="page-nav-link" href="#mpage">mPage Setup</a>
       </div>
     </nav>
+    <script src="assets/site.js"></script>
 
     <!-- Main -->
     <main class="main">
@@ -343,18 +318,39 @@
         </div>
       </section>
 
+
+      <section id="stopask" style="margin-bottom:36px;">
+        <p class="section-heading">Stop and Ask</p>
+        <div class="callout stop"><span class="label">Stop and ask</span>Pause and get help before sending when the referral involves any of these:</div>
+        <ul class="bul"><li>Workers&rsquo; compensation (see <a href="special/workers-comp.html" style="color:var(--teal-dim);font-weight:600;">Workers&rsquo; Comp</a>)</li><li>VA or TriWest (see <a href="special/va.html" style="color:var(--teal-dim);font-weight:600;">VA Referrals</a>)</li><li>UnitedHealthcare Dual Complete/HMO, or another plan known to require authorization</li><li>Missing or conflicting authorization information</li><li>Missing frequency and duration for treatment</li><li>Missing adjuster contact information</li><li>A claim or authorization denial</li><li>An authorization that does not match the requested diagnosis or body part</li><li>An ED-originated VA or workers&rsquo; compensation specialty referral</li><li>An unverified external fax number (see <a href="external-referrals.html" style="color:var(--teal-dim);font-weight:600;">External Referrals</a>)</li><li>Inactive coverage being considered as an alternate payer</li><li>Repeated Cerner fax transmission failures</li></ul>
+        <p style="font-size:.82rem;color:var(--slate);">Ready-made wording for these situations is in the <a href="autotext-library.html" style="color:var(--teal-dim);font-weight:600;">AutoText Library</a>.</p>
+      </section>
+
       <!-- Status quick reference -->
       <section id="statuses">
         <p class="section-heading">Referral Status Quick Reference</p>
         <div class="callout info">
-          <strong>Where to view referral status:</strong> Turn on the <strong>Referrals Component</strong> on your mPage. Click the hamburger icon and select Referrals. Referrals display under <em>In-Progress</em> or <em>Historical</em> filters — check both if you can&rsquo;t find a record. Click the row to open the side panel.
+          <strong>Where to view referral status:</strong> Turn on the <strong>Referrals Component</strong> on your mPage. Click the hamburger icon and select Referrals. Referrals display under <em>In-Progress</em> or <em>Historical</em> filters: check both if you cannot find a record. Click the row to open the side panel.
         </div>
-</section>
-
-      <!-- Worklist managers -->
-      <section id="worklist">
-        <p class="section-heading">Worklist Managers by Referral Type</p>
-</section>
+        <div class="wl-table-wrap">
+          <table class="wl-table">
+            <thead><tr><th>Status</th><th>Stage</th><th>What it means</th><th>Sub-statuses?</th></tr></thead>
+            <tbody>
+              <tr><td>Not Started</td><td><span class="stage-badge b-review">Review</span></td><td>New referral order on the worklist; not yet opened by a manager</td><td>No</td></tr>
+              <tr><td>Prep for Send</td><td><span class="stage-badge b-review">Review</span></td><td>Manager has begun gathering documents and processing the referral</td><td>Yes, for example <em>Additional information needed</em></td></tr>
+              <tr><td>Cancelled</td><td><span class="stage-badge b-review">Review</span></td><td>Duplicate order, or referred-to provider unavailable; a new order may be placed</td><td>No</td></tr>
+              <tr><td>Pending Acceptance</td><td><span class="stage-badge b-process">Process</span></td><td>Referral is in the Process worklist but awaiting an accept or reject decision</td><td>No</td></tr>
+              <tr><td>Accepted</td><td><span class="stage-badge b-process">Process</span></td><td>Referral accepted and ready to move into scheduling</td><td>No</td></tr>
+              <tr><td>Hold</td><td><span class="stage-badge b-process">Process</span></td><td>Processor has placed the referral on hold awaiting information</td><td>No</td></tr>
+              <tr><td>Rejected</td><td><span class="stage-badge b-process">Process</span></td><td>Referral rejected and handled by the processing provider</td><td>No</td></tr>
+              <tr><td>Pending Reschedule</td><td><span class="stage-badge b-process">Process</span></td><td>Patient no-showed or cancelled; scheduler attempts contact up to 3 times</td><td>No</td></tr>
+              <tr><td>Scheduled</td><td><span class="stage-badge b-sched">Schedule 3A</span></td><td>Appointment scheduled and associated with the referral</td><td>No</td></tr>
+              <tr><td>Patient Seen</td><td><span class="stage-badge b-sched">Schedule 3B</span></td><td>Set automatically when the patient checks in to the appointment</td><td>No</td></tr>
+              <tr><td>Completed</td><td><span class="stage-badge b-sched">Schedule 3B</span></td><td>Set by the worklist manager; referral is removed from the active worklist</td><td>No</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <!-- Pre-visit order workflow -->
       <section id="previsit">
@@ -411,7 +407,7 @@
                 <ul>
                   <li>Attach results to the referral</li>
                   <li>Remove the <em>Additional information needed</em> substatus</li>
-                  <li>Reassign the referral to Vickie Perales</li>
+                  <li>Reassign the referral to the Referral Specialist</li>
                 </ul>
               </div>
             </div>
@@ -423,7 +419,7 @@
               <div class="wf-step-line"></div>
             </div>
             <div class="wf-step-content">
-              <div class="wf-step-role">Vickie Perales — Referral Specialist</div>
+              <div class="wf-step-role">Referral Specialist (final review)</div>
               <div class="wf-step-title">Final review and send</div>
               <div class="wf-step-body">
                 Review the referral for accuracy and completeness. If all documents are correct, send the referral and continue processing. If an issue is found:
@@ -438,12 +434,19 @@
 
         </div>
       </section>
+      <section id="urgent" style="margin-bottom:36px;">
+        <p class="section-heading">Urgent Referral Without a New Office Note</p>
+        <div class="callout tip"><span class="label">Workflow Tip</span>An urgent referral does not always need a newly completed office note. First find out what triggered the referral and whether existing chart documentation already supports it.</div>
+        <ol class="howto"><li>Review the written date, urgency, referral reason, and ordering provider.</li><li>Check the patient&rsquo;s recent visits.</li><li>Decide whether the referral is connected to a recent visit, a result received after the visit, a prior provider&rsquo;s plan, or an existing referral.</li><li>Review relevant notes, pathology, laboratory results, and imaging.</li><li>Search Referral Management history for a prior referral to the same specialty or facility.</li><li>If existing documentation supports the referral, attach it and proceed.</li><li>If the clinical basis is still unclear, message the ordering provider before sending.</li></ol>
+        <div class="autotext" data-id="REFURGCLARIFY"></div>
+      </section>
+
 
       <!-- mPage setup -->
       <section id="mpage">
         <p class="section-heading">Viewing Referrals on Your mPage</p>
         <div class="info-card">
-          <h3>⚙ Enable the Referrals Component</h3>
+          <h3>Enable the Referrals Component</h3>
           <ul>
             <li>Click the <strong>hamburger icon</strong> on your mPage and select <strong>Referrals</strong></li>
             <li>Once loaded, referrals display under <strong>In-Progress</strong> or <strong>Historical</strong> filters</li>
@@ -452,7 +455,7 @@
           </ul>
         </div>
         <div class="info-card">
-          <h3>🔍 Finding a Referral with "Refer To" Binoculars</h3>
+          <h3>Finding a Referral with "Refer To" Binoculars</h3>
           <p>When placing a referral order, use the <strong>binoculars icon</strong> next to the <em>Refer To</em> field to search for and select the correct receiving provider or team. Selecting the wrong destination is one of the most common causes of referral delays.</p>
         </div>
       </section>
@@ -466,5 +469,6 @@
     <a href="https://jblaise1310.github.io/rhc-today">RHC Today</a>
   </footer>
 
+  <script src="assets/autotext.js"></script>
 </body>
 </html>
