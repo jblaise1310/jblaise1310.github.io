@@ -25,7 +25,10 @@
     ['home-health.html', 'Home Health']
   ];
   var TRAINING = [      // [file, label]
-    ['va-rfs-training.html', 'VA RFS Training']
+    ['va-rfs-training/overview.html', 'VA RFS Training']
+  ];
+  var TRAINING_SUB = [  // sub-pages of the VA RFS module (not in the sidebar; search only)
+    ['form-fields','Form Fields 1 to 22'],['field-18-justification','Field 18 Justification'],['supporting-documents','Supporting Documents'],['submission-followup','Submission and Follow-Up'],['checklist-errors','Checklist and Common Errors'],['sample-forms','Sample Forms'],['practice-check','Practice Check']
   ];
   var REFERENCE = [     // [file, label]
     ['outbound-worklist.html', 'Outbound Worklist'],
@@ -39,7 +42,8 @@
     .concat(SPECIALTIES.map(function (s) { return { href: 'specialties/' + s[0] + '.html', title: s[1], type: 'Specialty' }; }))
     .concat(SPECIAL.map(function (s) { return { href: 'special/' + s[0] + '.html', title: plain(s[1]), type: 'Special Processing' }; }))
     .concat(WORKFLOWS.map(function (r) { return { href: r[0], title: r[1], type: 'Workflow' }; }))
-    .concat(TRAINING.map(function (r) { return { href: r[0], title: r[1], type: 'Training' }; }))
+    .concat(TRAINING.map(function (r) { return { href: r[0], title: 'VA RFS Training: Overview', type: 'Training' }; }))
+    .concat(TRAINING_SUB.map(function (r) { return { href: 'va-rfs-training/' + r[0] + '.html', title: 'VA RFS Training: ' + r[1], type: 'Training' }; }))
     .concat(REFERENCE.map(function (r) { return { href: r[0], title: r[1], type: 'Reference' }; }));
 
   var nav = document.getElementById('site-nav');
