@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekday Walk-In Workflow | RHC PSR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Mulish:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FBF6EE; --paper-raised: #FFFFFF; --ink: #2E2A24; --ink-soft: #6B6459; --line: #E3D9C6;
+    --coral: #C2604A; --coral-dark: #A84B37; --coral-tint: #F9E9E3; --amber-dark: #8F5317; --amber-tint: #FBEEDD;
+    --teal: #3D7A72; --teal-tint: #E4F0EC; --blue: #3E6B8C; --blue-tint: #E6EEF3;
+    --radius: 14px; --shadow: 0 1px 2px rgba(46,42,36,0.04), 0 8px 24px -8px rgba(46,42,36,0.10);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Mulish', sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 40px 24px 80px; }
+  header.top { padding: 8px 0 24px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
+  h1 { font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(28px, 4vw, 40px); margin: 8px 0 12px; line-height: 1.2; }
+  .lede { font-size: 17px; color: var(--ink-soft); max-width: 640px; margin: 0; }
+  .actions { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+  .print-btn { font: 700 13px 'Mulish', sans-serif; color: var(--blue); background: var(--blue-tint); border: none; border-radius: 8px; padding: 9px 14px; cursor: pointer; }
+  .print-btn:hover { background: var(--blue); color: #fff; }
+  .print-btn:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  .phase { background: var(--paper-raised); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 26px 26px; margin-bottom: 22px; }
+  .phase h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: 22px; margin: 0 0 4px; }
+  .phase .who { margin: 0 0 18px; color: var(--ink-soft); font-size: 15px; }
+
+  ol.flow { list-style: none; margin: 0; padding: 0; }
+  .step { display: grid; grid-template-columns: minmax(0, 1fr) 74px minmax(0, 1fr); align-items: center; }
+  .box { border-radius: 12px; padding: 14px 16px; font-size: 15.5px; }
+  .ask { border: 2px solid var(--blue); background: var(--blue-tint); font-weight: 700; }
+  .ask.first { border: 3px solid var(--coral); background: var(--coral-tint); }
+  .act { border: 1px solid var(--line); background: var(--paper); font-weight: 600; }
+  .start { border: 2px solid var(--teal); background: var(--teal-tint); font-weight: 700; }
+  .end { border: 2px solid var(--amber-dark); background: var(--amber-tint); }
+  .tag { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 3px; }
+  .end .tag { color: var(--amber-dark); }
+  .start .tag { color: var(--teal); }
+  .first .tag { color: var(--coral-dark); }
+  .yes { text-align: center; font-weight: 800; font-size: 13px; color: var(--ink); white-space: nowrap; }
+  .down { display: block; width: calc((100% - 74px) / 2); text-align: center; font-weight: 800; font-size: 13px; padding: 7px 0; }
+  .down small { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+  .down.full, .split .down { width: 100%; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .lane { display: flex; flex-direction: column; }
+  .lane .answer { text-align: center; font-weight: 800; font-size: 13px; padding: 7px 0; }
+
+  .callout { border-left: 4px solid var(--blue); background: var(--blue-tint); border-radius: 0 10px 10px 0; padding: 14px 18px; font-size: 15px; margin-bottom: 22px; }
+  .callout a { color: var(--blue); font-weight: 700; }
+  .back { text-align: center; margin-top: 36px; }
+  .back a { display: inline-block; font-weight: 700; font-size: 14px; color: var(--blue); background: var(--blue-tint); padding: 10px 18px; border-radius: 10px; text-decoration: none; }
+  footer.foot { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-soft); text-align: center; }
+
+  @media screen and (max-width: 640px) {
+    .wrap { padding: 28px 16px 60px; }
+    .phase { padding: 20px 16px; }
+    .step { grid-template-columns: 1fr; }
+    .yes { padding: 6px 0; }
+    .yes .r { display: none; }
+    .down { width: 100%; }
+    .step .yes + .box { margin-left: 24px; }
+    .split { grid-template-columns: 1fr; }
+  }
+  @media print {
+    @page { size: letter portrait; margin: 0.35in; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fff; line-height: 1.22; }
+    .wrap { padding: 0; max-width: none; }
+    .actions, .back, .lede { display: none; }
+    header.top { padding: 0 0 6px; margin-bottom: 8px; }
+    h1 { font-size: 23px; margin: 2px 0 0; }
+    .phase { box-shadow: none; padding: 7px 14px 8px; margin-bottom: 6px; break-inside: avoid; }
+    .phase h2 { font-size: 16px; }
+    .phase .who { margin-bottom: 7px; font-size: 12px; }
+    .box { padding: 4px 10px; font-size: 12px; }
+    .tag { font-size: 9.5px; margin-bottom: 0; }
+    .down, .lane .answer { padding: 1px 0; font-size: 11.5px; }
+    .down small { font-size: 11.5px; }
+    .callout { padding: 7px 12px; font-size: 12px; margin-bottom: 6px; }
+    footer.foot { margin-top: 6px; padding-top: 6px; font-size: 10.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">RHC · PSR Reference Tool</div>
+    <h1>Weekday Walk-In Workflow</h1>
+    <p class="lede">Start at the top and answer one question at a time. A gold box means you have reached the last step.</p>
+  </header>
+
+  <div class="actions"><button class="print-btn" type="button" onclick="window.print()">Print this workflow</button></div>
+
+  <section class="phase" aria-labelledby="p1">
+    <h2 id="p1">At the Front Desk</h2>
+    <p class="who">The PSR works through these steps.</p>
+    <ol class="flow">
+      <li>
+        <div class="step"><div class="box start"><span class="tag">Start here</span>Receive the request to schedule an appointment</div></div>
+        <span class="down">↓</span>
+      </li>
+      <li>
+        <div class="step">
+          <div class="box ask first"><span class="tag">Always ask first</span>Is the Triage Form positive?</div>
+          <div class="yes">YES <span class="r">→</span></div>
+          <div class="box end"><span class="tag">Last step</span><strong>Inform the Triage Nurse</strong> and follow the process for nurse triage scheduling.</div>
+        </div>
+        <span class="down">NO ↓</span>
+      </li>
+      <li>
+        <div class="step">
+          <div class="box ask">Does the patient have a PCP at our clinic?</div>
+          <div class="yes">NO <span class="r">→</span></div>
+          <div class="box act">Skip ahead to <strong>"Is a walk-in slot available?"</strong></div>
+        </div>
+        <span class="down">YES ↓</span>
+      </li>
+      <li>
+        <div class="step">
+          <div class="box ask">Is there an open slot on the PCP's schedule today?</div>
+          <div class="yes">YES <span class="r">→</span></div>
+          <div class="box end"><span class="tag">Last step</span><strong>Offer the PCP appointment</strong> and schedule it.</div>
+        </div>
+        <span class="down">NO ↓</span>
+      </li>
+      <li>
+        <div class="step">
+          <div class="box ask">Is a walk-in slot available?</div>
+          <div class="yes">YES <span class="r">→</span></div>
+          <div class="box end"><span class="tag">Last step</span><strong>Schedule the patient and check them in.</strong> Advise the patient to remain in the waiting room.</div>
+        </div>
+        <span class="down">NO ↓</span>
+      </li>
+      <li>
+        <div class="step"><div class="box act"><strong>Inform the Lead RN</strong></div></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="phase" aria-labelledby="p2">
+    <h2 id="p2">After the Lead RN Is Informed</h2>
+    <p class="who">Nursing guides these steps. The PSR schedules when instructed.</p>
+    <ol class="flow">
+      <li>
+        <div class="step"><div class="box act">Check the status of all providers and review all booking options</div></div>
+        <span class="down">↓</span>
+      </li>
+      <li>
+        <div class="step">
+          <div class="box ask">Is any appointment available with any provider?</div>
+          <div class="yes">YES <span class="r">→</span></div>
+          <div class="box end"><span class="tag">Last step</span><strong>The PSR is instructed to schedule</strong> with the available provider. The provider and MA are informed.</div>
+        </div>
+        <span class="down">NO ↓</span>
+      </li>
+      <li>
+        <div class="step"><div class="box act">The Triage Nurse speaks with the patient</div></div>
+        <span class="down">↓</span>
+      </li>
+      <li>
+        <div class="box ask" style="text-align:center;">Is the patient's concern EMERGENT?</div>
+        <div class="split">
+          <div class="lane">
+            <div class="answer">YES ↓</div>
+            <div class="box act">Triage the patient, advise the walk-in provider, and have the provider assess the patient</div>
+            <span class="down">↓</span>
+            <div class="box act">The clinic provider calls the ED provider with a report <strong>before transfer</strong></div>
+            <span class="down">↓</span>
+            <div class="box end"><span class="tag">Last step</span>Document the interaction in the patient's chart</div>
+          </div>
+          <div class="lane">
+            <div class="answer">NO ↓</div>
+            <div class="box act">Advise the patient on scheduling options, such as returning later for walk-in or scheduling with the PCP or a PCP team member at a later date</div>
+            <span class="down">↓</span>
+            <div class="box end"><span class="tag">Last step</span>Document the interaction in the patient's chart</div>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <div class="callout"><strong>Who is the attending?</strong> For a walk-in clinic visit, list the walk-in provider seeing the patient. See the <a href="psr_reference_scheduling.html">Scheduling Reference</a>.</div>
+
+  <div class="back"><a href="psr_onboarding_home.html">← Back to Onboarding Home</a></div>
+  <footer class="foot">RHC · PSR Reference Tool · Weekday Walk-In Workflow · Based on the process map revised February 19</footer>
+</div>
+</body>
+</html>
