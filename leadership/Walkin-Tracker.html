@@ -72,8 +72,8 @@ let w=innerWidth,t;addEventListener('resize',()=>{if(innerWidth===w)return;w=inn
 <div class="wk-card wk-kpi" id="k-aspen" data-embeddable><h3>Aspen Room per day</h3><div class="wk-num" data-draw="kpi" data-f="aspen_day">—</div><div class="wk-delta" data-draw="delta" data-f="aspen_day"></div></div>
 <div class="wk-card wk-kpi" id="k-nurse" data-embeddable><h3>Nurse visits per day</h3><div class="wk-num" data-draw="kpi" data-f="nurse_day">—</div><div class="wk-delta" data-draw="delta" data-f="nurse_day"></div></div>
 <div class="wk-card wk-kpi" id="k-busy" data-embeddable><h3>Days with 25+ visits</h3><div class="wk-num" data-draw="kpi" data-f="busy">—</div><div class="wk-delta" data-draw="delta" data-f="busy"></div></div>
-<div class="wk-card wk-kpi" id="k-peak-day" data-embeddable><h3>Busiest day, 3-year average</h3><div class="wk-num" data-draw="peak" data-f="weekday">—</div><div class="wk-delta"><span data-draw="peak" data-f="weekday_avg">—</span> visits per day, all years</div></div>
-<div class="wk-card wk-kpi" id="k-peak-month" data-embeddable><h3>Busiest month, 3-year average</h3><div class="wk-num" data-draw="peak" data-f="month">—</div><div class="wk-delta"><span data-draw="peak" data-f="month_avg">—</span> visits per day, all years</div></div>
+<div class="wk-card wk-kpi" id="k-peak-day" data-embeddable><h3>Busiest day</h3><div class="wk-num" data-draw="peak" data-f="day">—</div><div class="wk-delta" data-draw="peak-sub" data-f="day_visits" data-n="day_note"></div></div>
+<div class="wk-card wk-kpi" id="k-peak-month" data-embeddable><h3>Busiest month</h3><div class="wk-num" data-draw="peak" data-f="month">—</div><div class="wk-delta" data-draw="peak-sub" data-f="month_visits" data-n="month_note"></div></div>
 </section>
 <section class="wk-card" id="weekday" data-embeddable>
 <h2>Mondays need the most capacity, Fridays come next</h2>
@@ -121,12 +121,17 @@ dash.calc('yearly',{inputs:['daily'],title:'Yearly summary',description:'Totals 
   return {year:y,days:o.length,total:sum('total'),total_day:r1(sum('total')/n('total')),walk_day:r1(sum('walk_in')/n('walk_in')),aspen_day:r1(sum('aspen')/n('aspen')),nurse_day:r1(sum('nurse')/n('nurse')),busy:busy.length,busy_mon:busy.filter(d=>d.weekday==='Monday').length};});
  out.forEach((r,i)=>['total','total_day','walk_day','aspen_day','nurse_day','busy'].forEach(k=>{r[k+'_chg']=i&&r.year!=='all'?r1(r[k]-out[i-1][k]):null;}));
  return out;}});
-dash.calc('busiest',{inputs:['daily'],title:'Busiest weekday and month, 3-year average',description:'The weekday and the calendar month with the highest average total visits per clinic day, 2024 to 2026 combined.',fn:(daily)=>{
+dash.calc('busiest',{inputs:['daily'],title:'Busiest day and month',description:'For one year: the date and month with the most total visits, ties listed. For all years: the weekday and calendar month with the highest average visits per clinic day.',fn:(daily)=>{
  const M=['January','February','March','April','May','June','July','August','September','October','November','December'];
- const top=name=>{const m={};daily.filter(d=>+d.open===1).forEach(d=>{const r=m[name(d)]??={n:0,v:0};r.n++;r.v+=+d.total;});
-  return Object.entries(m).map(([k,r])=>[k,r.v/r.n]).sort((a,b)=>b[1]-a[1])[0];};
- const w=top(d=>d.weekday),m=top(d=>M[+d.month-1]),r1=x=>Math.round(x*10)/10;
- return [{weekday:w[0],weekday_avg:r1(w[1]),month:m[0],month_avg:r1(m[1])}];}});
+ const r1=x=>Math.round(x*10)/10,open=daily.filter(d=>+d.open===1);
+ const sums=(list,name)=>{const m={};list.forEach(d=>{const r=m[name(d)]??={n:0,v:0};r.n++;r.v+=+d.total;});return Object.entries(m);};
+ const out=[2024,2025,2026].map(y=>{const o=open.filter(d=>+d.year===y),top=Math.max(...o.map(d=>+d.total)),days=o.filter(d=>+d.total===top);
+  const ms=sums(o,d=>M[+d.month-1]),best=Math.max(...ms.map(e=>e[1].v)),months=ms.filter(e=>e[1].v===best).map(e=>e[0]);
+  return {year:y,day:days.map(d=>M[+d.month-1].slice(0,3)+' '+ +d.date.slice(8)).join(' & '),day_visits:top,day_note:days.length>1?'visits each day':'visits',
+   month:months.join(' & '),month_visits:best,month_note:months.length>1?'visits each month':'visits'};});
+ const avg=name=>sums(open,name).map(([k,r])=>[k,r.v/r.n]).sort((a,b)=>b[1]-a[1])[0],w=avg(d=>d.weekday),m=avg(d=>M[+d.month-1]);
+ out.push({year:'all',day:w[0],day_visits:r1(w[1]),day_note:'visits per day, 3-year average',month:m[0],month_visits:r1(m[1]),month_note:'visits per day, 3-year average'});
+ return out;}});
 dash.calc('weekdays',{inputs:['daily'],title:'Visits by weekday',description:'Average, busy-day level (9 in 10 days at or below), highest day and days with 25 or more visits.',fn:(daily)=>{
  const out=[];for(const y of [2024,2025,2026,'all'])for(const w of ['Monday','Tuesday','Wednesday','Thursday','Friday']){
   const v=daily.filter(d=>(y==='all'||+d.year===y)&&+d.open===1&&d.weekday===w).map(d=>+d.total).sort((a,b)=>a-b);
@@ -155,7 +160,9 @@ dash.draw('kpi',el=>{const d=ready(el,'yearly');if(!d)return;const f=el.dataset.
 dash.draw('delta',el=>{const g=dash.data('yearly');if(g.status!=='ok'){el.replaceChildren();return;}const f=el.dataset.f,v=g.data.find(r=>r.year===yr)[f+'_chg'];
  if(v===null){el.textContent=yr==='all'?'2024 to 2026':'First year on file';return;}
  el.replaceChildren(mark(el,'yearly',f+'_chg','year='+yr,(v>0?'+':v<0?'\u2212':'')+fmt(Math.abs(v),f)),' vs '+(yr-1));});
-dash.draw('peak',el=>{const d=ready(el,'busiest');if(!d)return;const f=el.dataset.f,v=d[0][f],s=mark(el,'busiest',f,'',typeof v==='number'?d3.format('.1f')(v):v);delete s.dataset.where;s.dataset.row='0';el.replaceChildren(s);});
+dash.draw('peak',el=>{const d=ready(el,'busiest');if(!d)return;const f=el.dataset.f;el.replaceChildren(mark(el,'busiest',f,'year='+yr,d.find(r=>r.year===yr)[f]));});
+dash.draw('peak-sub',el=>{const g=dash.data('busiest');if(g.status!=='ok'){el.replaceChildren();return;}const r=g.data.find(r=>r.year===yr),f=el.dataset.f;
+ el.replaceChildren(mark(el,'busiest',f,'year='+yr,yr==='all'?d3.format('.1f')(r[f]):d3.format(',')(r[f])),' '+r[el.dataset.n]);});
 dash.draw('hol',el=>{const d=ready(el,'tuesday_avg');if(!d)return;const f=el.dataset.f,s=mark(el,'tuesday_avg',f,'',fmt(d[0][f],f));delete s.dataset.where;s.dataset.row='0';el.replaceChildren(s);});
 dash.draw('top3',el=>{const d=ready(el,'top_three');if(!d)return;el.replaceChildren(mark(el,'top_three','share','year='+yr,d3.format('.1f')(d.find(r=>r.year===yr).share)));});
 function rows(el,list,key,cells){el.replaceChildren(...list.map(r=>{const tr=document.createElement('tr');if(key)tr.dataset.key=key(r);cells(r).forEach(c=>{const td=document.createElement('td');td.textContent=c;tr.append(td);});return tr;}));}
@@ -207,7 +214,7 @@ dash.draw('holiday',el=>{const d=ready(el,'after_monday'),t=dash.data('tuesday_a
  g.append('text').attr('x',r=>x(r.visits)-7).attr('y',r=>y(r.date)+y.bandwidth()/2).attr('dy','.35em').attr('text-anchor','end').style('fill','#fff').style('font-weight',600).text(r=>r.visits);
  f.svg.append('line').attr('x1',x(avg)).attr('x2',x(avg)).attr('y1',0).attr('y2',h-4).style('stroke',C(1)).attr('stroke-width',2.5).attr('stroke-dasharray','5 4');
  g.append('rect').attr('x',0).attr('y',r=>y(r.date)-5).attr('width',f.w).attr('height',y.bandwidth()+10).attr('fill','transparent').on('pointermove',(e,r)=>f.show(d3.pointer(e)[0],y(r.date)+60,lab(r),[`${r.visits} visits`,`Other Tuesdays: ${f1(avg)} on average`])).on('pointerleave',f.hide);});
-document.querySelectorAll('#wk-year').forEach(s=>s.addEventListener('change',()=>{yr=s.value==='all'?'all':+s.value;['kpi','delta','weekday','weekday-rows','provider-rows','top3'].forEach(n=>dash.draw(n));}));
+document.querySelectorAll('#wk-year').forEach(s=>s.addEventListener('change',()=>{yr=s.value==='all'?'all':+s.value;['kpi','delta','peak','peak-sub','weekday','weekday-rows','provider-rows','top3'].forEach(n=>dash.draw(n));}));
 document.querySelectorAll('#wk-measure').forEach(s=>s.addEventListener('change',()=>{measure=s.value;dash.draw('lines-main');}));
 </script>
 </body>
